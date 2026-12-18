@@ -10,9 +10,13 @@ const issue=deviceIssuer(env,async()=>{count++;return {ok:true,json:async()=>({i
 globalThis.location=new URL('https://securebit.chat');
 globalThis.fetch=async(url,opts)=>{
     const req={method:opts.method,url,headers:{'content-type':opts.headers['Content-Type'],
-        host:location.host,origin:location.origin,'x-forwarded-proto':'https','x-device-ip':'192.0.2.11'}};
+        host:location.host,origin:location.origin,'x-forwarded-proto':'https','x-device-ip':url.endsWith('/enroll')?'192.0.2.11':'192.0.2.12'}};
     const data=JSON.parse(opts.body);
     last={req,data};
+    if (data.signature) {
+        const bad = {...data,signature:randomBytes(64).toString('base64')};
+        assert.equal((await issue(req,bad)).status,403);
+    }
     const browser = globalThis.window;
     delete globalThis.window;
     const {status,body}=await issue(req,data).finally(()=>{globalThis.window = browser});

@@ -35,7 +35,9 @@ export function deviceIssuer(env, request = fetch, clock = Date.now) {
         const region = mac(ip);
         const key = body?.key;
         if (typeof key !== 'string' || !/^[A-Za-z0-9+/]{122}==$/.test(key)) return failure(400);
-        const binding = [origin,region,key].join('|');
+        // The ingress may change between requests behind a reverse proxy.
+        // Rate limit each request at its observed IP, bind proof to origin and key.
+        const binding = [origin,key].join('|');
         if (url === '/audio-lab/api/enroll') {
             if (!consume('enroll'+region,20,60000,now)) return failure(429);
             const nonce = (now+60000)+'.'+randomBytes(16).toString('hex');
