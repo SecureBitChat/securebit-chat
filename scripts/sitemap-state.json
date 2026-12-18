@@ -56,12 +56,12 @@
     "date": "2026-12-15"
   },
   "/docs/faq/": {
-    "digest": "19b66a0fc0b3b488097c2db96eb90893b1bde4fbdadfdc19a100e8c01b3e0fc2",
+    "digest": "3bdb976337655c5c4a71cc02716bd41912eb93266574c9fb456bea5f02a5a4f6",
     "date": "2026-12-18"
   },
   "/docs/architecture/": {
-    "digest": "2cbfebd1d99a82ffa7dd5cc850ef547c861e9dc3cf7909125790e8cc5e45be55",
-    "date": "2026-12-15"
+    "digest": "13e4033a0adf64b9dce1d01b0093530ed2a5ccc892b72a5abf7e4e7dcb2b39c0",
+    "date": "2026-12-18"
   },
   "/docs/cryptography/": {
     "digest": "ad804f089800f23f249cf4e97ff5b5a38ff29a52d135795e962e5763dbd4aae2",
@@ -72,7 +72,7 @@
     "date": "2026-12-15"
   },
   "/docs/configuration/": {
-    "digest": "21fe0ffa37836e028d981d27703773f24c739db5f7adfeac1d98e1708a8b8db9",
+    "digest": "06b792b3bc5743e9506a94762aabe25bb287110d2013a4c9b7c74a1a8d1f5ae5",
     "date": "2026-12-18"
   },
   "/docs/calls/": {

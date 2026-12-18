@@ -53,3 +53,19 @@ await prepareHostedIce(list);
 assert.deepEqual(list,[{urls:'stun:stun.example.org'}]);
 Date.now = originalNow;
 console.log('Hosted TURN, custom override, concurrent requests, renewal and outage OK');
+
+let proofs = 0;
+const challengeSet = new Set();
+globalThis.fetch = async (url, options) => {
+    if (url.endsWith('/enroll')) {
+        const challenge = Date.now()+'.'+randomBytes(16).toString('hex')+'.'+randomBytes(32).toString('hex');
+        return {ok:true,json:async()=>({challenge})};
+    }
+    challengeSet.add(JSON.parse(options.body).challenge);
+    proofs++;
+    return {status:403};
+};
+assert.equal((await fetchDeviceTurn()).status,403);
+assert.equal(proofs,2);
+assert.equal(challengeSet.size,2);
+console.log('Proof retry uses one new challenge and stops on repeated rejection');
