@@ -1,0 +1,33 @@
+.faq { overflow-wrap: anywhere }
+.faq details {
+    background: var(--sb-surface);
+    border: 1px solid rgba(var(--sb-ink), .08);
+    border-radius: 13px;
+    padding-inline: 20px;
+    scroll-margin-top: 80px;
+}
+.faq details + details { margin-top: 10px }
+.faq summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 18px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: var(--sb-text-1);
+}
+.faq summary h2 { margin: 0; padding: 0; border: 0; font: inherit; letter-spacing: inherit; color: inherit }
+.faq summary::-webkit-details-marker { display: none }
+.faq summary::after { content: '+'; flex: none; color: var(--sb-orange); font-size: 20px; line-height: 1.2 }
+.faq details[open] summary::after { content: '−' }
+.faq summary:focus-visible { outline: 2px solid var(--sb-orange); outline-offset: 3px; border-radius: 4px }
+.faq details p { margin: 0; padding-bottom: 18px; color: var(--sb-text-5b); font-size: 15px; line-height: 1.65 }
+.faq details:hover, .faq details:target { border-color: rgba(var(--sb-orange-rgb), .45) }
+@media(max-width: 600px) {
+    .faq details { padding-inline: 16px }
+    .faq summary { padding-block: 15px; gap: 12px }
+}

@@ -1,0 +1,13 @@
+.advice section { display: none; background: var(--sb-bg-deep); border: 1px solid rgba(var(--sb-ink),.07); border-radius: 12px; padding: 18px; min-height: 216px }
+.demo:has([value="0"]:checked) #case-0,
+.demo:has([value="1"]:checked) #case-1,
+.demo:has([value="2"]:checked) #case-2 { display: block }
+.advice h3 { display: inline-block; margin: 0 0 12px; padding: 5px 12px; border-radius: 16px; font-size: 12.5px; letter-spacing: normal; color: var(--sb-orange); background: rgba(var(--sb-orange-rgb),.14) }
+#case-2 h3 { color: rgb(var(--sb-blue-rgb)); background: rgba(var(--sb-blue-rgb),.13) }
+.advice p { font-size: 14.5px }
+@media(max-width:900px) {
+    .advice section { min-height: 160px }
+}
+@media(max-width:380px) {
+    .tabs { grid-template-columns: 1fr }
+}

@@ -1,0 +1,35 @@
+.doc { overflow-wrap:anywhere; color:var(--sb-text-3); line-height:1.7 }
+.doc h1, .doc h2, .doc h3, .doc h4, .doc strong { color:var(--sb-text-1) }
+.doc > p:first-of-type { font-size:18px; color:var(--sb-text-5) }
+.doc a { color:var(--sb-orange) }
+.doc a:not(.eyebrow) { text-decoration:underline; text-underline-offset:3px }
+.chapter {
+    margin-top:22px; padding:clamp(20px,3vw,32px);
+    background:var(--sb-surface); border:1px solid var(--line); border-radius:16px;
+}
+.chapter > :first-child { margin-top:0 }
+.chapter > :last-child { margin-bottom:0 }
+.chapter h2 { font-size:clamp(21px,3vw,26px); letter-spacing:-.015em; line-height:1.3; margin-bottom:16px }
+.doc h3, .doc h4 { margin:24px 0 8px; line-height:1.4 }
+.doc ul, .doc ol { padding-inline-start:22px }
+.doc li + li { margin-top:6px }
+.doc li::marker { color:var(--sb-orange) }
+.doc code { font: .88em/1.6 ui-monospace,Menlo,monospace }
+.doc :not(pre) > code { background:var(--sb-surface-2); border:1px solid var(--line); border-radius:6px; padding:1px 4px }
+.doc pre, .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:18px 0 }
+.doc pre { padding:16px; background:var(--sb-bg-deep); font-size:15px }
+.doc table { border-collapse:collapse; width:100%; min-width:32rem; font-size:14px; overflow-wrap:normal }
+.doc th, .doc td { text-align:start; padding:10px 14px; vertical-align:top }
+.doc th { background:var(--sb-surface-2); color:var(--sb-text-1) }
+.doc td { border-top:1px solid var(--line) }
+.doc blockquote { margin:18px 0; padding-inline-start:16px; border-inline-start:3px solid var(--sb-orange-solid) }
+.doc hr { border:0; border-top:1px solid var(--line) }
+.doc img { max-width:100%; height:auto }
+.doc .faq { margin-top:28px }
+.doc + .cta { margin-top:32px }
+.doc + .cta .btn { white-space:normal }
+@media(max-width:560px){
+    .doc { font-size:15px }
+    .doc > p:first-of-type { font-size:16px }
+    .chapter { padding:16px }
+}

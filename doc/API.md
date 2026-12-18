@@ -1,5 +1,9 @@
 # API Notes
 
+## Hosted relay access
+
+The hosted browser calls POST /audio-lab/api/enroll with its public key and signs the returned challenge for POST /audio-lab/api/turn-credentials. Responses are private and uncached. Treat 403 as a rejected proof, 429 as a rate limit and 503 as disabled access. Keep the selected ICE policy on every error. These endpoints handle connectivity only. The peer verification gate remains independent.
+
 ## EnhancedSecureWebRTCManager
 
 ### Verification

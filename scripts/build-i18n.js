@@ -13,10 +13,12 @@
  */
 
 const fs = require('fs');
+const { createHash } = require('node:crypto');
 const path = require('path');
 
 const { prerenderShell } = require('./prerender-shell');
 const { docPages } = require('./build-docs');
+const { buildGuides } = require('./build-guides');
 
 const ROOT = path.join(__dirname, '..');
 const TEMPLATE = path.join(ROOT, 'templates', 'index.template.html');
@@ -153,6 +155,8 @@ function loadSite() {
         const file = path.join(LOCALES_DIR, `${code}.json`);
         if (!fs.existsSync(file)) throw new Error(`locale listed in site.json has no file: locales/${code}.json`);
         site.byCode[code] = readJson(file);
+        const guides = path.join(LOCALES_DIR, 'guides', code + '.json');
+        if (fs.existsSync(guides)) site.byCode[code].guides = readJson(guides);
     }
     if (!site.locales.includes(site.defaultLocale)) {
         throw new Error(`defaultLocale "${site.defaultLocale}" is not in the locales list`);
@@ -420,16 +424,29 @@ import ${JSON.stringify(`./${site.defaultLocale}.js`)};
     return written;
 }
 
-function buildSitemap(site, version) {
-    // <lastmod> from the build stamp rather than the clock: the sitemap is regenerated
-    // by `npm run build` and committed with the release, so the date it carries is the
-    // date the pages actually changed. A W3C date (no time) is what Google reads here.
-    const stamp = Number(version);
-    const lastmod = Number.isFinite(stamp) && stamp > 0
-        ? new Date(stamp).toISOString().slice(0, 10)
-        : new Date().toISOString().slice(0, 10);
+// Keep this small state file under version control alongside the sitemap.
+// Rebuilding bundles or changing a cache stamp must not redate every page.
+function buildSitemap(site, guides) {
+    const statePath = path.join(OUT_ROOT, 'scripts', 'sitemap-state.json');
+    const previous = fs.existsSync(statePath) ? readJson(statePath) : {};
+    const state = {};
+    const today = new Date().toISOString().slice(0, 10);
+    function lastModified(url, content) {
+        const digest = createHash('sha256').update(content).digest('hex');
+        const date = previous[url]?.digest === digest ? previous[url].date : today;
+        state[url] = { digest, date };
+        return date;
+    }
+
+    function pageContent(file) {
+        return read(file)
+            .replace(/<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '')
+            .replace(/\?v=\d+/g, '');
+    }
+
     const entries = site.locales
         .map((code) => {
+            const content = pageContent(outputPath(site, code));
             const alternates = site.locales.length < 2
                 ? ''
                 : '\n' + site.locales
@@ -438,7 +455,7 @@ function buildSitemap(site, version) {
                   + `\n        <xhtml:link rel="alternate" hreflang="x-default" href="${attr(localeUrl(site, site.defaultLocale))}"/>`;
             return `    <url>
         <loc>${attr(localeUrl(site, code))}</loc>${alternates}
-        <lastmod>${lastmod}</lastmod>
+        <lastmod>${lastModified(localeUrl(site, code), content)}</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>`;
@@ -451,19 +468,34 @@ function buildSitemap(site, version) {
     const docs = docPages()
         .map((page) => `    <url>
         <loc>${attr(site.baseUrl + page.url)}</loc>
-        <lastmod>${lastmod}</lastmod>
+        <lastmod>${lastModified(page.url, read(path.join(ROOT, 'doc', page.file)) + (page.summary || ''))}</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>`)
         .join('\n');
+
+    const guideEntries = guides.map(({ file, alternates }) => {
+        const url = site.baseUrl + '/' + path.dirname(file).split(path.sep).join('/') + '/';
+        const links = alternates.map(([lang, href]) =>
+            `        <xhtml:link rel="alternate" hreflang="${attr(lang)}" href="${attr(href)}"/>`).join('\n');
+        const date = lastModified(url, pageContent(path.join(OUT_ROOT, file)));
+        return `    <url>
+        <loc>${attr(url)}</loc>
+${links}
+        <lastmod>${date}</lastmod>
+    </url>`;
+    }).join('\n');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries}
 ${docs}
+${guideEntries}
 </urlset>
 `;
+    fs.mkdirSync(path.dirname(statePath), { recursive: true });
+    fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
     fs.writeFileSync(path.join(OUT_ROOT, 'sitemap.xml'), xml, 'utf8');
     return 'sitemap.xml';
 }
@@ -492,12 +524,18 @@ function main() {
     const template = read(TEMPLATE);
     const version = buildVersion();
 
+    const guideLocales = site.locales.filter(code => code === 'en' || site.byCode[code].guides);
+    const guides = buildGuides(site, OUT_ROOT, version, slug => [
+        ...guideLocales.map(code => [site.byCode[code].htmlLang, localeUrl(site, code) + slug + '/']),
+        ['x-default', localeUrl(site, site.defaultLocale) + slug + '/']
+    ]);
     const written = [
+        ...guides.map(guide => guide.file),
         ...buildPages(site, template, version),
         ...buildManifests(site),
         ...buildDictionaries(site),
         ...stampServiceWorker(site),
-        buildSitemap(site, version),
+        buildSitemap(site, guides),
         buildRobots(site),
     ];
 

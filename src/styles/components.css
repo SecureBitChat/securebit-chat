@@ -807,6 +807,13 @@ button i {
 @media (max-width: 560px) { .sb-start-left { padding: 30px 22px !important; } }
 /* PWA install pill belongs to the landing page only — hide it inside the chat. */
 body.sb-in-chat #pwa-install-button { display: none !important; }
+.sb-language-suggestion { bottom: 24px; }
+/* On phones the two fixed corners overlap when both prompts are visible. */
+@media (max-width: 740px) {
+    body:not(.sb-in-chat):has(#pwa-install-button:not(.hidden)) .sb-language-suggestion {
+        bottom: 100px;
+    }
+}
 /* The online/offline toast is `fixed top-4 left-1/2`, which inside the chat puts it
    squarely on top of the 64px header — it covered the peer name. Drop it below the
    header there, and keep it clear of the notch. It stays where it is on the landing
@@ -817,3 +824,5 @@ body.sb-in-chat #pwa-connection-status {
 /* The new design spaces icons with flex gap, not icon margins — neutralise the
    global `button i { margin-inline-end: .5rem }` so icons stay centered in their tiles. */
 .sb-start button i, .sb-ice-overlay button i { margin-inline-end: 0; vertical-align: baseline; }
+
+body.sb-footer-visible :is(#pwa-install-button, .sb-language-suggestion) { visibility: hidden }

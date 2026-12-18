@@ -1,0 +1,76 @@
+* { box-sizing: border-box }
+body {
+    --rule: 1px solid rgba(var(--sb-ink), .1);
+    margin: 0;
+    font: 16px/1.65 Inter, system-ui, sans-serif;
+    background: var(--sb-bg);
+    color: var(--sb-text-5);
+}
+.wrap { width: min(1120px, 90%); margin-inline: auto }
+a { color: var(--sb-orange); text-underline-offset: 4px; font-weight: 600 }
+a:hover { color: var(--sb-text-1) }
+:focus-visible { outline: 3px solid var(--sb-orange); outline-offset: 4px }
+
+main { --space: clamp(42px, 6vw, 84px); --gap: clamp(22px, 4vw, 60px); overflow-wrap: anywhere }
+main * { min-width: 0 }
+main svg { width: 100%; display: block; height: auto; direction: ltr }
+.hero { padding-block: var(--space) }
+.hero .lead { text-wrap: pretty }
+h1, h2, h3 { text-wrap: balance }
+.eyebrow {
+    font: 600 12px/1.5 ui-monospace, monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+h1, h2, h3 { color: var(--sb-text-1); margin: 0; line-height: 1.15; letter-spacing: -.035em }
+h1 { font-size: clamp(38px, 4.65vw, 62px); line-height: 1.03; font-weight: 800; margin: 16px 0 22px; letter-spacing: -.055em }
+h1 span { color: var(--sb-orange) }
+.hero .lead { font-size: clamp(16px, 1.45vw, 18px); max-width: 47ch; margin: 0 0 30px }
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 14px 23px;
+    text-decoration: none;
+    color: var(--sb-on-accent);
+    background: var(--sb-orange-solid);
+    border-radius: 13px;
+    font-weight: 750;
+    box-shadow: 0 8px 24px rgba(var(--sb-orange-rgb), .18);
+}
+.button span { font-size: 1.3em; line-height: 1 }
+.button:hover { background: var(--sb-orange-hi); color: var(--sb-on-accent) }
+@media (prefers-reduced-motion:no-preference) {
+    .button:active { transform: scale(.97) }
+    .button { transition: transform .12s, background .18s }
+}
+h2 { font-size: clamp(26px, 2.5vw, 34px); margin-bottom: 30px }
+h3 { font-size: 18px; letter-spacing: -.02em; line-height: 1.4 }
+ol { margin: 0; padding: 0; list-style: none }
+.guide-body p { margin: 9px 0 0 }
+aside { background: var(--sb-surface); border: var(--rule); border-radius: 22px; padding: clamp(22px, 3vw, 40px) }
+aside h2 { font-size: 25px; margin-bottom: 16px }
+aside a { display: inline-block; margin-top: 6px }
+.wrap.faq { width: min(760px, 100% - 48px); padding-block: 56px; scroll-margin-top: 72px }
+.faq h2 { font-size: clamp(25px, 3.2vw, 34px); text-align: center; margin-bottom: 28px; font-weight: 800; letter-spacing: -.025em }
+@media (max-width: 600px) {
+    .wrap.faq { width: calc(100% - 32px); padding-block: 40px }
+}
+@media (max-width: 800px) {
+    .hero .lead { max-width: 55ch }
+    .button { width: min(100%, 360px) }
+
+}
+@media (max-width: 380px) {
+    main .hero h1 { font-size: 9.6vw }
+}
+
+h1, h2, h3, a, .faq summary, p { overflow-wrap: anywhere }
+[dir=rtl] h1, [dir=rtl] h2, [dir=rtl] h3, [dir=rtl] .faq summary,
+:lang(hi) h1, :lang(hi) h2 { line-height: 1.38; letter-spacing: normal }
+html:lang(ur) body { line-height: 2 }
+html:lang(ur) h1, html:lang(ur) h2, html:lang(ur) .faq summary { line-height: 1.85 }
+.sources { margin-top: 24px; border-top: var(--rule); padding-top: 20px; font-size: 14px }
+.sources h3 { margin-bottom: 6px }

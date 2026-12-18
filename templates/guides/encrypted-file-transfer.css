@@ -1,0 +1,46 @@
+.demo .demo-head { margin: 0 0 14px }
+.sample { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sb-bg-deep); border: 1px solid rgba(var(--sb-ink),.07); border-radius: 11px; padding: 12px 14px }
+.sample + .sample { margin-top: 8px }
+.sample input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer }
+.sample:has(:focus-visible) { outline: 2px solid var(--sb-orange); outline-offset: 2px }
+.sample:has(:checked) { border-color: var(--sb-orange); background: color-mix(in srgb,var(--sb-orange-solid) 8%,var(--sb-bg-deep)) }
+.sample b { font-size: 14px; color: var(--sb-text-1) }
+.sample small { font: 500 12px ui-monospace,Menlo,monospace; color: var(--muted); flex: none }
+.verdict { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 14px; background: color-mix(in srgb,var(--sb-green) 12%,transparent) }
+.verdict.fail { background: color-mix(in srgb,var(--sb-red) 12%,transparent) }
+.verdict b { color: var(--sb-text-1) }
+.demo:has([value="0"]:checked) #result-0,
+.demo:has([value="1"]:checked) #result-1,
+.demo:has([value="2"]:checked) #result-2,
+.demo:has([value="3"]:checked) #result-3 { display: block }
+.sizes { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px }
+.size { padding: 22px; color: var(--muted); font-size: 13px }
+.size b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.03em; color: var(--sb-text-1); margin: 6px 0 10px }
+.size b small { font-size: 14px; color: var(--muted); margin-inline-start: 4px; letter-spacing: normal }
+.size .meter { height: 6px; border-radius: 3px; background: var(--sb-surface-2); margin-bottom: 14px; fill: var(--sb-orange-solid) }
+[dir=rtl] .meter { transform: scaleX(-1) }
+.size p { font-size: 12.5px }
+[dir=rtl] .size p { text-align: right }
+.preview { min-height: 128px; background: var(--sb-bg-deep); border-radius: 12px; padding: 16px; display: grid; gap: 9px; align-content: center; margin-bottom: 18px }
+.mock { font-size: 13px; font-weight: 600; text-align: center; border-radius: 9px; padding: 9px 6px; border: var(--rule); color: var(--sb-text-2); line-height: 1.4 }
+.mock.on { background: var(--sb-orange-solid); border-color: transparent; color: var(--sb-on-accent) }
+.file { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; color: var(--sb-text-1) }
+.file small { color: var(--muted); font-weight: 500; flex: none }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.progress { height: 7px; border-radius: 4px; background: var(--sb-surface-2) }
+.progress::before { content: ""; display: block; width: 72%; height: 100%; border-radius: inherit; background: var(--sb-green) }
+.split a { display: inline-block; margin-top: 16px; font-size: 14.5px }
+.split .todo { margin: 0 }
+@media(max-width:900px) {
+    .sizes { grid-template-columns: 1fr 1fr }
+    .preview { grid-row: 1 / 4; align-self: center; margin: 0 }
+    .guide-body li { grid-template-columns: minmax(220px,40%) 1fr }
+    .actions .button { width: auto }
+}
+@media(max-width:600px) {
+    .size { padding: 16px }
+    .size b { font-size: 28px }
+    .preview { margin-bottom: 18px }
+    .actions .button { width: 100% }
+    .sample { padding: 12px 10px; flex-wrap: wrap; gap: 4px 8px }
+}

@@ -1,0 +1,809 @@
+{
+  "open": "Abrir SecureBit",
+  "faq": "Preguntas frecuentes",
+  "more": "Más guías",
+  "topics": {
+    "encrypted-chat": {
+      "heading": [
+        "Coinciden seis cifras.",
+        "¿Basta con eso?"
+      ],
+      "lead": "SecureBit muestra un código de seguridad de siete cifras en ambas pantallas. Hay que comprobarlas todas. Prueba con este ejemplo.",
+      "focus": "«Solo cambia la última cifra».",
+      "description": "Tu navegador cifra cada mensaje antes de enviarlo. Compara el código de seguridad con la otra persona antes de compartir archivos o hacer una llamada.",
+      "stepsTitle": "Cómo verificar el código",
+      "steps": [
+        [
+          "Compara las pantallas",
+          "¿Están en el mismo lugar? Coloquen los dispositivos juntos y comparen cifra por cifra."
+        ],
+        [
+          "O llama tú",
+          "Marca un número que ya hayas usado para hablar con esa persona. Mientras lee el código, comprueba cada cifra."
+        ],
+        [
+          "Confirmen ambos",
+          "Introduzcan el código verificado. Cuando ambos confirmen, podrán enviar mensajes y archivos."
+        ]
+      ],
+      "paragraphs": [
+        "No confirmes la conexión. Podrían estar en dos sesiones separadas con un tercero en medio."
+      ],
+      "faq": [
+        [
+          "¿Y si solo cambia una cifra?",
+          "Corta la conexión. Llama al número de siempre, inicia otra sesión y compara el nuevo código completo."
+        ],
+        [
+          "¿Por qué comparar por separado?",
+          "El código depende de las claves de sesión. Un canal independiente ayuda a detectar una invitación sustituida."
+        ],
+        [
+          "¿Cómo cambian las claves?",
+          "Los navegadores acuerdan claves de sesión y derivan nuevas claves para los mensajes con Double Ratchet. La clave privada permanece en tu dispositivo.",
+          "cryptography"
+        ]
+      ],
+      "sample": "Código de ejemplo",
+      "eyebrow": "Chat cifrado en el navegador",
+      "facts": [
+        "Sin cuenta",
+        "Sin número de teléfono",
+        "Claves Double Ratchet"
+      ],
+      "ask": "¿Coinciden los códigos?",
+      "options": [
+        "Coinciden",
+        "Son distintos"
+      ],
+      "wrong": [
+        "Mira la última cifra.",
+        "Tú ves un 3 y tu contacto un 8. No confirmes la conexión."
+      ],
+      "correct": [
+        "Correcto.",
+        "Una sola diferencia basta. Desconéctate y vuelve a empezar."
+      ],
+      "sub": "Tras intercambiar la invitación y la respuesta, cada navegador muestra un código.",
+      "warning": "Si no coinciden",
+      "todo": [
+        "Desconéctate.",
+        "Contacta con la otra persona por un canal de confianza.",
+        "Vuelve a empezar y compara el nuevo código completo."
+      ],
+      "session": "Sesión",
+      "caption": "Dos sesiones generan dos códigos. Compararlos fuera del chat revela la diferencia.",
+      "crypto": "Cómo se cifran los mensajes"
+    },
+    "chat-without-registration": {
+      "heading": [
+        "Chat sin registro",
+        "desde el navegador"
+      ],
+      "lead": "¿Los dos habéis creado una invitación y seguís esperando? Conservad una sola. La otra persona debe elegir la opción de unirse.",
+      "focus": "Envía este mensaje con tu invitación",
+      "description": "Abre una pestaña para hablar sin crear una cuenta. Ninguno de los dos necesita correo electrónico, contraseña ni instalar una aplicación.",
+      "stepsTitle": "Dos pantallas, dos funciones",
+      "steps": [
+        [
+          "Crea una invitación",
+          "Uno de los dos crea el canal, genera las claves y comparte la invitación en privado. Deja la pestaña abierta."
+        ],
+        [
+          "Devuelve la respuesta",
+          "La otra persona elige unirse, escanea el QR o pega el texto y devuelve la respuesta. Quien creó el canal la introduce en la pestaña original."
+        ],
+        [
+          "Verifica el código",
+          "Al final, comparad el código de seguridad en persona o en una llamada aparte. Confirmad solo si coincide por completo."
+        ]
+      ],
+      "paragraphs": [
+        "Abre SecureBit, elige «Unirse a un canal» y pega mi invitación. Envíame la respuesta que aparece y deja la pestaña abierta.",
+        "No hay una cuenta para recuperar la conversación. Guarda los archivos que necesites y acuerda cómo intercambiar una nueva invitación para volver a hablar."
+      ],
+      "faq": [
+        [
+          "¿Por qué falla la invitación?",
+          "Caduca a los 30 minutos. Crea otra y utiliza la respuesta correspondiente."
+        ],
+        [
+          "¿Puedo hacerlo sin cámara?",
+          "Sí. Copia la invitación y la respuesta completas en sus campos."
+        ],
+        [
+          "¿Hace falta una aplicación?",
+          "No. Basta un navegador con WebRTC y Web Crypto."
+        ]
+      ],
+      "eyebrow": "Sin cuenta ni descargas",
+      "how": "Ver los tres pasos",
+      "facts": [
+        "Sin correo",
+        "Sin contraseña",
+        "En el navegador"
+      ],
+      "roles": [
+        "Anfitrión",
+        "Invitado",
+        "Ambos"
+      ],
+      "subtitle": "Una persona envía la invitación y la otra devuelve la respuesta. Después comparan los códigos.",
+      "safety": "Cómo comprobar el código de seguridad",
+      "hint": "Selecciona el mensaje para copiarlo."
+    },
+    "p2p-chat": {
+      "heading": [
+        "Chat P2P",
+        "con WebRTC"
+      ],
+      "lead": "En casa funcionaba. En la oficina, el chat sigue esperando después de recibir la respuesta. ¿Dónde se ha detenido la conexión?",
+      "focus": "¿Conexión directa o retransmisión?",
+      "description": "Dos navegadores pueden intercambiar mensajes directamente. Si la red bloquea esa ruta, un servidor TURN puede retransmitir el tráfico cifrado.",
+      "stepsTitle": "Cuando la conexión no avanza",
+      "steps": [
+        [
+          "Invitación rechazada",
+          "Comprueba que la invitación esté completa y tenga menos de 30 minutos."
+        ],
+        [
+          "La respuesta llegó pero sigues esperando",
+          "Si está permitido, abre una sesión nueva con datos móviles. Si funciona, revisa las restricciones de la primera red."
+        ],
+        [
+          "Solo falla el modo de relé",
+          "Comprueba el acceso a TURN desde ambos dispositivos. Tras cualquier cambio, intercambia códigos nuevos."
+        ]
+      ],
+      "paragraphs": [
+        "Configura TURN y elige el modo de solo relé antes de crear una sesión o unirte a ella."
+      ],
+      "faq": [
+        [
+          "¿En qué se diferencian STUN y TURN?",
+          "STUN ayuda a descubrir la dirección pública. TURN retransmite los paquetes cifrados."
+        ],
+        [
+          "¿Se entregan mensajes sin conexión?",
+          "Ambos navegadores deben estar conectados. No hay buzón central."
+        ],
+        [
+          "¿Por qué falla el modo de solo retransmisión?",
+          "Este modo excluye las rutas directas. Comprueba el acceso al servidor TURN y la vigencia de las credenciales."
+        ]
+      ],
+      "eyebrow": "Conexión P2P en el navegador",
+      "cta": "Localiza el fallo",
+      "facts": [
+        "Sin buzón central",
+        "Directa o por relé",
+        "Contenido cifrado"
+      ],
+      "routeTitle": "Ruta de conexión",
+      "tabs": [
+        "Directa",
+        "Solo relé",
+        "Bloqueada"
+      ],
+      "nodes": [
+        "casa",
+        "otra red",
+        "relé",
+        "ruta directa"
+      ],
+      "routes": [
+        [
+          "Los navegadores se conectan directamente.",
+          "Cada persona podría ver la IP pública de la otra."
+        ],
+        [
+          "La otra persona no ve tu IP.",
+          "El relé ve direcciones y horarios, pero el contenido sigue cifrado."
+        ],
+        [
+          "La red bloquea la conexión directa.",
+          "Revisa TURN en los ajustes avanzados."
+        ]
+      ],
+      "subtitle": "Busca el punto en el que se detuvo la conexión.",
+      "settings": "Ajustes de red",
+      "comparison": [
+        [
+          "Recorrido",
+          "Entre navegadores",
+          "Por un servidor TURN"
+        ],
+        [
+          "Tu IP pública",
+          "La otra persona podría verla",
+          "Oculta a la otra persona"
+        ],
+        [
+          "Datos de red",
+          "Sin relé",
+          "El relé ve direcciones y horarios"
+        ],
+        [
+          "Mensajes",
+          "Cifrados",
+          "Siguen cifrados"
+        ],
+        [
+          "Requisitos",
+          "Tráfico directo permitido",
+          "TURN accesible para ambos"
+        ]
+      ]
+    },
+    "chat-without-phone-number": {
+      "heading": [
+        "Chat sin número",
+        "de teléfono"
+      ],
+      "lead": "Al terminar un taller quieres llevarte dos fotos sin dar tu número al fotógrafo. Basta con una tableta conectada a la red wifi.",
+      "focus": "¿Otra foto mañana?",
+      "description": "Habla desde un portátil o una tableta por wifi. Basta con intercambiar una invitación y una respuesta, sin tarjeta SIM ni verificación por SMS.",
+      "stepsTitle": "¿Qué puede revelar tu identidad?",
+      "steps": [
+        [
+          "En la misma mesa",
+          "Muestra el QR de la invitación, escanea la respuesta y compara los códigos de seguridad en ambas pantallas."
+        ],
+        [
+          "Al volver a casa",
+          "Tu correo de trabajo puede revelar la empresa y tu firma puede incluir tu móvil."
+        ],
+        [
+          "Dentro de la foto",
+          "Quita las coordenadas de la copia y busca acreditaciones visibles en la imagen."
+        ]
+      ],
+      "paragraphs": [
+        "Antes de despedirte, acuerda cómo pedir el original. No hay búsqueda por número.",
+        "En una conexión directa, la otra persona podría ver tu dirección IP."
+      ],
+      "faq": [
+        [
+          "¿Cuándo llega el SMS?",
+          "No se envía ningún SMS. Cada dispositivo calcula el código de la sesión."
+        ],
+        [
+          "¿Funciona una tableta sin SIM?",
+          "Sí, con internet y un navegador compatible."
+        ],
+        [
+          "¿Pueden buscarme por mi número?",
+          "SecureBit no tiene directorio telefónico. Intercambia los códigos en privado."
+        ]
+      ],
+      "eyebrow": "Sin SIM ni código SMS",
+      "cta": "Qué puede identificarte",
+      "facts": [
+        "Sin directorio",
+        "Funciona con wifi",
+        "Invitación por QR"
+      ],
+      "question": "Tu número es privado. ¿Y esto?",
+      "hint": "Quita los datos personales de este ejemplo.",
+      "fields": [
+        "Dirección del remitente",
+        "Firma automática",
+        "Ubicación de la foto",
+        "En la imagen"
+      ],
+      "badge": "Acreditación con nombre",
+      "remove": "Quitar",
+      "removed": "Quitado",
+      "subtitle": "El número no es la única pista.",
+      "limit": "Límites de privacidad",
+      "policy": "Más sobre privacidad",
+      "ip": "En una conexión directa, la otra persona podría ver tu dirección IP."
+    },
+    "encrypted-file-transfer": {
+      "heading": [
+        "Enviar archivos",
+        "sin subirlos a la nube"
+      ],
+      "description": "Tu editora espera el manuscrito. Envíale el PDF desde el navegador mientras estáis en línea, sin dejar un enlace de descarga.",
+      "lead": "Tu editora espera el manuscrito. Envíale el PDF desde el navegador mientras estáis en línea, sin dejar un enlace de descarga.",
+      "stepsTitle": "Qué verá la editora",
+      "steps": [
+        [
+          "La invitación",
+          "Envíala en privado, pega la respuesta y compara el código de seguridad por otra vía."
+        ],
+        [
+          "El nombre y el tamaño",
+          "Comprueba la versión. Antes de aceptar, la editora verá los datos del archivo."
+        ],
+        [
+          "El contenido",
+          "La transferencia empieza con su permiso. Mantened las pestañas abiertas y comprobad la última página."
+        ]
+      ],
+      "focus": "¿Por qué falla un PDF de 60 MB?",
+      "paragraphs": [
+        "El límite para PDF es de 50 MB. Divide el escaneo o reduce su resolución. Conserva intacto cualquier original con firma digital."
+      ],
+      "faq": [
+        [
+          "¿Puede recogerlo mañana?",
+          "Tendréis que volver a conectaros. No hay buzón en el servidor."
+        ],
+        [
+          "¿Y si se corta?",
+          "Confirma la recepción. Si hace falta, conecta de nuevo, verifica el código y repite el envío."
+        ],
+        [
+          "¿Se borra la copia?",
+          "La descarga permanece en el dispositivo de destino."
+        ]
+      ],
+      "table": [
+        [
+          "Formato",
+          "Ejemplo",
+          "Límite"
+        ],
+        [
+          "PDF",
+          "Contrato",
+          "50 MB"
+        ],
+        [
+          "JPG, PNG",
+          "Foto",
+          "25 MB"
+        ],
+        [
+          "TXT",
+          "Notas",
+          "10 MB"
+        ],
+        [
+          "ZIP",
+          "Archivo",
+          "100 MB"
+        ]
+      ],
+      "eyebrow": "Transferencia cifrada de archivos",
+      "facts": [
+        "Sin cuenta",
+        "Sin copia en la nube",
+        "Con aceptación previa"
+      ],
+      "ask": "¿Se puede enviar este archivo?",
+      "limits": "Límites de tamaño",
+      "limitNote": "El límite depende del formato.",
+      "allowed": "Se puede enviar.",
+      "rejected": "Archivo rechazado.",
+      "reasons": [
+        "El PDF pesa menos de 50 MB.",
+        "El PDF supera los 50 MB. Reduce la resolución o divide el documento.",
+        "El ZIP pesa menos de 100 MB.",
+        "Los programas y scripts se bloquean sin importar su tamaño."
+      ],
+      "subtitle": "Antes de aceptar, la otra persona ve el nombre y el tamaño del archivo.",
+      "warning": "Archivo rechazado",
+      "todo": [
+        "Comprueba que las firmas y la letra pequeña se lean bien.",
+        "No vuelvas a exportar un original con firma digital.",
+        "Acuerda otra forma de enviar el original sin cambios."
+      ]
+    },
+    "video-call-without-registration": {
+      "heading": [
+        "Videollamada",
+        "sin registro"
+      ],
+      "description": "Tu abuela ya tiene la página abierta en la tableta. Sigue al teléfono para guiarla hasta que pueda verte.",
+      "lead": "Tu abuela ya tiene la página abierta en la tableta. Sigue al teléfono para guiarla hasta que pueda verte.",
+      "stepsTitle": "Tres frases para empezar",
+      "steps": [
+        [
+          "«Devuélveme la respuesta»",
+          "Crea una invitación. Ella elige unirse y pega tu código. Introduce su respuesta en la pestaña original."
+        ],
+        [
+          "«Léeme el código»",
+          "Compara todos los caracteres y confirmad la coincidencia. Cuelga para liberar el micrófono."
+        ],
+        [
+          "«Ahora te llamo»",
+          "Inicia el vídeo. Permitid el acceso a la cámara y al micrófono. Ella también debe aceptar la llamada."
+        ]
+      ],
+      "focus": "¿Te ve pero no te oye?",
+      "paragraphs": [
+        "Comprueba el silencio, los permisos y el micrófono de los auriculares."
+      ],
+      "faq": [
+        [
+          "¿Basta con el enlace?",
+          "La persona que invita necesita también la respuesta."
+        ],
+        [
+          "¿Podemos escribir antes?",
+          "Sí, tras verificar el código, sin usar la cámara."
+        ],
+        [
+          "¿Pantalla negra?",
+          "Cierra otras aplicaciones de vídeo y revisa los permisos."
+        ]
+      ],
+      "eyebrow": "Videollamadas en el navegador",
+      "facts": [
+        "Sin cuenta",
+        "Primero el chat, luego el vídeo",
+        "Cámara a petición"
+      ],
+      "tablet": "En su tableta",
+      "invite": "Invitación",
+      "readCode": "Lee en voz alta cada dígito en orden",
+      "subtitle": "Tres frases para pasar del teléfono a la videollamada.",
+      "stepTitles": [
+        "Envía una invitación",
+        "Compara el código",
+        "Activa el vídeo"
+      ],
+      "fixTitle": "Si algo falla",
+      "fixes": [
+        [
+          "La pantalla se queda en negro",
+          "Cierra las demás aplicaciones que estén usando la cámara."
+        ],
+        [
+          "La imagen se congela",
+          "Desactiva el vídeo y sigue hablando por voz."
+        ]
+      ],
+      "faqTitle": "Antes de activar la cámara"
+    },
+    "securebit-vs-signal": {
+      "heading": [
+        "¿SecureBit o Signal?",
+        "Si tu invitado no tiene cuenta"
+      ],
+      "description": "Abre SecureBit en el navegador. Tu invitado puede entrar sin instalar nada ni dar su número. Intercambiad la invitación y la respuesta y verificad el código.",
+      "lead": "Abre SecureBit en el navegador. Tu invitado puede entrar sin instalar nada ni dar su número. Intercambiad la invitación y la respuesta y verificad el código.",
+      "stepsTitle": "¿Cómo vais a trabajar?",
+      "steps": [
+        [
+          "SecureBit para una consulta",
+          "Envía una página del contrato a la traductora por privado. Solo vosotros podéis leerla. El servidor no guarda una copia."
+        ],
+        [
+          "SecureBit con invitados",
+          "Hasta ocho personas pueden comparar el código común y pasar a una conferencia de voz o vídeo en el navegador."
+        ],
+        [
+          "Signal para responder después",
+          "Si la traductora vuelve mañana, Signal permite escribirle hoy. Con SecureBit debéis coincidir en línea."
+        ]
+      ],
+      "focus": "¿Dónde espera el mensaje?",
+      "faq": [
+        [
+          "¿Ya usamos Signal?",
+          "Para el día a día es práctico. SecureBit permite invitar a alguien sin cuenta."
+        ],
+        [
+          "¿En el trabajo?",
+          "Si está permitido, basta el navegador. Signal Desktop se vincula al dispositivo principal."
+        ],
+        [
+          "¿Qué guardo?",
+          "Descarga el documento corregido antes de salir. La siguiente sesión empieza sin historial."
+        ]
+      ],
+      "choices": [
+        "Una consulta",
+        "En equipo",
+        "A distintas horas"
+      ],
+      "sourceLabels": [
+        "Privacidad",
+        "Dispositivos vinculados",
+        "Registro sin número"
+      ],
+      "eyebrow": "Comparativa de mensajería",
+      "cta": "Comparar opciones",
+      "comparisonTitle": "Comparación",
+      "sub": "Ambos cifran de extremo a extremo. La diferencia aparece cuando alguien se desconecta.",
+      "send": [
+        "Pulsas Enviar",
+        "Tu dispositivo cifra el mensaje."
+      ],
+      "delivery": [
+        [
+          [
+            "Ambos estáis en línea",
+            "El mensaje se entrega durante la sesión."
+          ],
+          [
+            "Termina la sesión",
+            "SecureBit no guarda copias en el servidor para enviarlas después."
+          ]
+        ],
+        [
+          [
+            "El teléfono está apagado",
+            "El mensaje espera cifrado en una cola. Signal no puede leerlo."
+          ],
+          [
+            "Se conecta de nuevo",
+            "Llega el mensaje. El historial queda en los dispositivos."
+          ]
+        ]
+      ],
+      "comparison": [
+        [
+          "El invitado necesita una app",
+          "No, basta el navegador",
+          "Sí"
+        ],
+        [
+          "Registro",
+          "Ninguno",
+          "Número de teléfono o pago único sin número en la beta de Android"
+        ],
+        [
+          "Entrega diferida",
+          "No, ambos deben estar en línea",
+          "Sí"
+        ],
+        [
+          "Historial",
+          "Sin archivo en el servidor",
+          "En tus dispositivos"
+        ],
+        [
+          "En el trabajo",
+          "Abrir en un navegador compatible",
+          "Vincular Signal Desktop al dispositivo principal"
+        ],
+        [
+          "Cifrado de extremo a extremo",
+          "Sí",
+          "Sí"
+        ]
+      ],
+      "checked": "Datos de Signal revisados en diciembre de 2026."
+    },
+    "securebit-vs-telegram": {
+      "heading": [
+        "¿SecureBit o Telegram?",
+        "Una conversación privada entre tres"
+      ],
+      "description": "Los chats secretos de Telegram son para dos. SecureBit ofrece cifrado de extremo a extremo para grupos de hasta ocho personas sin historial en el servidor.",
+      "lead": "Los chats secretos de Telegram son para dos. SecureBit ofrece cifrado de extremo a extremo para grupos de hasta ocho personas sin historial en el servidor.",
+      "stepsTitle": "Cómo negociar un precio",
+      "steps": [
+        [
+          "Invita a la abogada",
+          "Abrid un grupo nuevo y comparad el código sin reenviar los mensajes anteriores."
+        ],
+        [
+          "Negociad la oferta",
+          "Pasad a videoconferencia para discutir cifras. SecureBit no guarda la negociación en el servidor."
+        ],
+        [
+          "Envía el contrato",
+          "Comparte el PDF definitivo con la abogada en privado. El resto del grupo no recibe una copia."
+        ]
+      ],
+      "focus": "¿Cuándo conviene Telegram?",
+      "paragraphs": [
+        "El historial en la nube ayuda a reconstruir la negociación más tarde.",
+        "SecureBit no guarda un archivo en el servidor. Guarda el acuerdo antes de salir."
+      ],
+      "faq": [
+        [
+          "¿Puede leerlo el relé?",
+          "TURN ve direcciones y horarios, pero recibe paquetes cifrados."
+        ],
+        [
+          "¿Sin instalar nada?",
+          "Sí. En Linux usa el navegador para llamar."
+        ],
+        [
+          "¿Quedan copias?",
+          "Un participante puede guardar archivos o capturar la pantalla."
+        ]
+      ],
+      "caption": "Un código común para el grupo",
+      "sourceLabels": [
+        "Chats en la nube",
+        "Chats secretos",
+        "Llamadas grupales"
+      ],
+      "eyebrow": "Comparativa de mensajería",
+      "cta": "Comparar opciones",
+      "comparisonTitle": "Comparación",
+      "checked": "Datos de Telegram revisados en diciembre de 2026.",
+      "group": "Un grupo de tres",
+      "nodes": [
+        "Tú",
+        "Socio",
+        "Abogada",
+        "Servidor"
+      ],
+      "routes": [
+        [
+          "Solo vosotros tres podéis leerlo.",
+          "SecureBit no guarda el historial en sus servidores."
+        ],
+        [
+          "Cifrado hasta el servidor.",
+          "Los grupos normales se guardan en la nube de Telegram sin cifrado de extremo a extremo."
+        ]
+      ],
+      "visit": "Una negociación con un socio y una abogada en tres pasos.",
+      "codes": "Compara el código en las tres pantallas",
+      "offer": "Ofrecemos 48 000.",
+      "reply": "Hablemos de la contraoferta por teléfono.",
+      "send": "Enviar en privado",
+      "comparison": [
+        [
+          "Mensajes de grupo cifrados de extremo a extremo",
+          "Sí",
+          "No, cifrado hasta el servidor"
+        ],
+        [
+          "Chats cifrados de extremo a extremo",
+          "Privados y grupales",
+          "Chats secretos de dos personas"
+        ],
+        [
+          "Tamaño del grupo con texto cifrado de extremo a extremo",
+          "Hasta 8 en la web",
+          "No disponible"
+        ],
+        [
+          "Historial en el servidor",
+          "Ninguno",
+          "En la nube"
+        ],
+        [
+          "Llamadas de grupo cifradas de extremo a extremo",
+          "Sí, en la web",
+          "Sí, hasta 200 personas"
+        ],
+        [
+          "Acceso",
+          "Navegador sin registro",
+          "Cuenta con número de teléfono"
+        ]
+      ]
+    },
+    "securebit-vs-whatsapp": {
+      "heading": [
+        "¿SecureBit o WhatsApp?",
+        "Envía un documento sin dar tu número"
+      ],
+      "description": "En la copistería puedes pasar un PDF con SecureBit sin registrarte ni dejar una copia esperando en el servidor.",
+      "lead": "En la copistería puedes pasar un PDF con SecureBit sin registrarte ni dejar una copia esperando en el servidor.",
+      "stepsTitle": "Un único destinatario",
+      "steps": [
+        [
+          "Muestra la invitación",
+          "Abrid la web en ambos dispositivos, intercambiad los códigos y comparad las pantallas."
+        ],
+        [
+          "Espera la aceptación",
+          "El archivo viaja cifrado tras la aceptación. Solo tú y el destinatario podéis leerlo."
+        ],
+        [
+          "Después de imprimir",
+          "Pide que borren la descarga local. Cerrar la pestaña no la elimina."
+        ]
+      ],
+      "focus": "¿Qué cambia en WhatsApp?",
+      "faq": [
+        [
+          "¿A distancia?",
+          "Usa un canal privado que oculte tu número."
+        ],
+        [
+          "¿Con compañeros?",
+          "Organiza una llamada grupal y envía el archivo por separado."
+        ],
+        [
+          "¿Qué versiones hay?",
+          "Web, Windows, Linux, macOS y aplicaciones nativas para Android e iOS."
+        ]
+      ],
+      "sourceLabels": [
+        "Privacidad",
+        "Política para el EEE",
+        "Nombres de usuario"
+      ],
+      "eyebrow": "Comparativa de mensajería",
+      "cta": "Comparar opciones",
+      "comparisonTitle": "Comparación",
+      "checked": "Datos de WhatsApp revisados en diciembre de 2026.",
+      "pdf": "Después de enviar un PDF",
+      "summary": [
+        [
+          "Tu número",
+          "No se solicita",
+          "Un nombre de usuario puede ocultarlo a contactos nuevos"
+        ],
+        [
+          "Copia en el servidor para entrega",
+          "Ninguna",
+          "Cifrada hasta 30 días (EEE)"
+        ],
+        [
+          "Copia descargada",
+          "Permanece hasta borrarla",
+          "Permanece hasta borrarla"
+        ]
+      ],
+      "visit": "Tu visita a la copistería paso a paso.",
+      "codes": "Compara ambos códigos",
+      "folder": "Descargas",
+      "remove": "Pide que lo borren",
+      "unit": "MB",
+      "sub": "Ambos cifran los mensajes personales de extremo a extremo. Cambia la forma de entregar el archivo.",
+      "delivery": [
+        [
+          [
+            "Tú eliges el momento",
+            "Ambos estáis en línea."
+          ],
+          [
+            "Se transfiere el archivo",
+            "No hay cola de entrega."
+          ],
+          [
+            "Se corta la conexión",
+            "Vuelve a conectar y envía el archivo de nuevo."
+          ]
+        ],
+        [
+          [
+            "Envía cuando quieras",
+            "El destinatario puede estar desconectado."
+          ],
+          [
+            "El archivo puede esperar",
+            "La política del EEE permite guardar los archivos multimedia cifrados hasta 30 días para su entrega."
+          ],
+          [
+            "Al volver a conectarse",
+            "Puede recibir el archivo sin que lo reenvíes."
+          ]
+        ]
+      ],
+      "comparison": [
+        [
+          "Cuenta",
+          "Ninguna",
+          "Requiere número de teléfono"
+        ],
+        [
+          "Número al iniciar contacto",
+          "No se solicita",
+          "Un nombre de usuario puede ocultarlo a contactos nuevos"
+        ],
+        [
+          "Copia en el servidor para entrega",
+          "Ninguna",
+          "Cifrada hasta 30 días (EEE)"
+        ],
+        [
+          "Destinatario sin conexión",
+          "Reconectar y reenviar",
+          "Entrega posterior"
+        ],
+        [
+          "Mensajes personales",
+          "Cifrado de extremo a extremo",
+          "Cifrado de extremo a extremo"
+        ]
+      ]
+    }
+  },
+  "otherTopics": "Otros temas"
+}

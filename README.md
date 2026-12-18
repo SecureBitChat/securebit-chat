@@ -9,10 +9,10 @@
 No accounts. No servers storing your messages. No installation required.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f0892a.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-6.8.15-3ecf8e.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-6.9.0-3ecf8e.svg)](CHANGELOG.md)
 [![Get it from the Snap Store](https://snapcraft.io/securebit-chat/badge.svg)](https://snapcraft.io/securebit-chat)
 [![PWA](https://img.shields.io/badge/PWA-installable-3ecf8e.svg)](#install-as-an-app)
-[![Encryption](https://img.shields.io/badge/crypto-ECDH%20P--384%20%C2%B7%20AES--256--GCM-blue.svg)](#security-model)
+[![Encryption](https://img.shields.io/badge/crypto-ECDH%20%2B%20ML--KEM--1024%20%C2%B7%20AES--256--GCM-blue.svg)](#security-model)
 [![Forward secrecy](https://img.shields.io/badge/forward%20secrecy-Double%20Ratchet-3ecf8e.svg)](#forward-secrecy)
 
 [Features](#features) · [How it works](#how-it-works) · [Security](#security-model) · [Quick start](#quick-start) · [Documentation](#documentation)
@@ -21,7 +21,7 @@ No accounts. No servers storing your messages. No installation required.
 
 ---
 
-SecureBit.chat is a browser-based, peer-to-peer messenger built on **WebRTC** and the **Web Crypto API**. Two people establish a direct, end-to-end encrypted channel and verify each other in person. There is no registration, no central server relaying or storing messages, and no account whose metadata can leak. Everything cryptographic happens locally in the two browsers.
+SecureBit.chat is a browser-based, peer-to-peer messenger built on **WebRTC** and the **Web Crypto API**. Two browsers establish an end-to-end encrypted channel and both people compare a safety code. The connection can be direct or run through a TURN relay. The relay forwards encrypted packets. SecureBit has no account database or message archive.
 
 It is designed for people who need a small, auditable, zero-infrastructure way to talk privately: journalists and sources, security researchers, or anyone who simply wants a conversation that leaves nothing behind.
 
@@ -32,7 +32,7 @@ From the web app at [securebit.chat](https://securebit.chat) — no install, no 
 | Open a channel | Verify the safety code |
 | :---: | :---: |
 | ![The landing page, with the option to create a channel or join one with an invitation](assets/screenshots/web-start.png) | ![The Verify your peer screen: a seven-digit safety code to read aloud, boxes to type it in, and You and Peer confirmation marks](assets/screenshots/web-verification.png) |
-| Your device generates the keys and a one-time invitation. Nothing touches a server. | Compare the code out of band. Until both sides confirm, the chat stays locked. |
+| Your device generates the keys and a one-time invitation. Only your device holds the private keys. | Compare the code out of band. Until both sides confirm, the chat stays locked. |
 
 | Encrypted conversation | Voice and video |
 | :---: | :---: |
@@ -53,17 +53,17 @@ From the web app at [securebit.chat](https://securebit.chat) — no install, no 
 - Replay protection, message integrity (HMAC), and a live security report you can open at any time during a call.
 
 **Privacy by design**
-- Direct peer-to-peer connection. Messages never touch a SecureBit server.
+- WebRTC prefers direct paths and can use a relay across restrictive networks.
 - No accounts, no phone numbers, no message history on disk.
-- Optional **relay-only mode** routes traffic through your own TURN server so your IP is never exposed to the peer.
+- Optional **relay-only mode** routes traffic through a TURN relay so your IP is never exposed to the peer.
 - Local key metadata is stored encrypted in IndexedDB; disconnecting cleans up session state.
 
 **Encrypted calls**
-- **One-to-one voice and video calls** over the same verified connection. Media rides the verified DTLS-SRTP transport, so calls inherit the session's end-to-end encryption and never traverse a SecureBit server.
+- **One-to-one voice and video calls** over the same verified connection. Media rides the verified DTLS-SRTP transport, so calls inherit the session's end-to-end encryption even when TURN forwards the traffic.
 - **Adaptive audio**: Opus with in-band FEC, DTX and RED redundancy for intelligible speech at 15 to 20 percent packet loss; audio is prioritised and never throttled by the network controller.
 - **Adaptive video**: VP9/AV1 single-encoding SVC (H.264/VP8 fallback) that degrades by spatial/temporal layer, with a runtime controller that trims video bitrate on loss/RTT and recovers as the link clears.
 - **Live connection-quality indicator** (Excellent, Good, Fair, Weak) shown during a call, plus in-call mute and video controls.
-- **Group voice and video calls**, built as one encrypted call per member rather than a conference server: media flows directly between each pair over the link they already verified, so no machine in the middle ever holds the room. Who opened a call and who is in it is signed with each member's group key, so a member relaying that message for two people who cannot reach each other can drop it but never forge it.
+- **Group voice and video calls**, built as one encrypted call per member rather than a conference server: media flows between each pair over the link they already verified, so no machine in the middle ever holds the room. Who opened a call and who is in it is signed with each member's group key, so a member relaying that message for two people who cannot reach each other can drop it but never forge it.
 - **One microphone capture for the whole group call**, shared across every leg, released the moment you leave — you are asked for the microphone once, not once per participant.
 
 **Messaging**
@@ -214,11 +214,20 @@ SecureBit is a progressive web app. Open it in a supported browser and choose **
 
 ## Configuration
 
+### Web 6.9.0
+
+Open [the messenger](https://securebit.chat/) and exchange the invitation and answer as usual. Compatible web peers add ML-KEM-1024 to ECDH. Compare the SAS over a trusted channel before sharing anything sensitive. Enable **Require post-quantum encryption** to reject older handshakes.
+
+Ordinary audio and video use DTLS-SRTP. Both participants can try the [separate one-to-one audio preview](https://securebit.chat/audio-lab/chat/) for SFrame on top of DTLS-SRTP. It requires a verified hybrid session. [Call protection](doc/CALLS.md) explains what happens when a phone locks.
+
+The [guides](https://securebit.chat/p2p-chat/) cover invitations, encrypted files and calls. The redesigned documentation, FAQ and roadmap share the site's navigation.
+
 ### TURN / privacy mode
 
 Direct WebRTC connections can reveal IP addresses to the peer. SecureBit supports a relay-only privacy mode:
 
-- **Default** keeps standard WebRTC behavior with public STUN.
+- **Default** on securebit.chat gathers direct and Cloudflare TURN candidates together. ICE normally prefers a direct route. If NAT blocks it, the same invitation can work through a relay. A relay can see network addresses, timing and traffic volume.
+- **Custom servers** replace the hosted list. Switch back to defaults to use the hosted relay.
 - **Relay-only** sets `iceTransportPolicy: "relay"` and requires a configured TURN server.
 - STUN alone does not hide IP addresses; public TURN credentials are never bundled.
 
@@ -278,5 +287,5 @@ Issues and pull requests are welcome. Read [`doc/CONTRIBUTING.md`](doc/CONTRIBUT
 Released under the [MIT License](LICENSE).
 
 <div align="center">
-<sub>Built with WebRTC and the Web Crypto API · No servers, no accounts, no compromises.</sub>
+<sub>Built with WebRTC and the Web Crypto API · No accounts or server-side message history.</sub>
 </div>

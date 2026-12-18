@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SecureBit · Аудіолабораторія</title>
+    <style>
+        body {
+            margin: 8vh auto;
+            padding: 0 20px;
+            max-width: 600px;
+            font: 16px/1.6 system-ui;
+            background: #101012;
+            color: #ededf0;
+        }
+        b,
+        output {
+            color: #ff9637;
+        }
+        button,
+        input,
+        textarea {
+            font: inherit;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #414144;
+            background: #202024;
+            color: inherit;
+            margin: 4px 0;
+        }
+        textarea {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button:enabled {
+            background: #f0892a;
+            color: #121212;
+            cursor: pointer;
+        }
+        button:disabled {
+            opacity: 0.55;
+        }
+    </style>
+    <b>SecureBit · Внутрішній тест</b>
+    <h1>Голосовий дзвінок 1:1</h1>
+    <p>
+        Лише для локальних тестів. Обміняйтеся запрошенням та відповіддю через окремий канал. Не публікуйте
+        їх.
+    </p>
+    <textarea id="remote" placeholder="Запрошення або відповідь іншої сторони"></textarea>
+    <button id="offer">Створити запрошення</button>
+    <button id="join">Прийняти запрошення</button>
+    <button id="finish" disabled>Застосувати відповідь</button>
+    <textarea readonly id="local" aria-label="Ваш код підключення"></textarea>
+    <p>Звірте цифри незалежним каналом. Якщо коди різні, завершіть сеанс.</p>
+    <output id="sas"></output
+    ><br />
+    <input id="code" inputmode="numeric" placeholder="Код співрозмовника" />
+    <button id="confirm" disabled>Підтвердити</button>
+    <p id="status" role="status">Очікування</p>
+    <button id="call" disabled>Увімкнути мікрофон</button>
+    <button id="resume" hidden>Відновити звук</button>
+    <button id="mute" disabled>Вимкнути мікрофон</button>
+    <button id="end">Завершити сеанс</button>
+    <audio controls autoplay></audio>
+    <script src="/lab.js"></script>
+</html>

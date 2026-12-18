@@ -1,0 +1,55 @@
+main { color: var(--sb-text-3); --section: clamp(40px,5vw,56px) }
+main .wrap:not(.faq) { width: min(1072px, 100% - 48px) }
+.hero { text-align: center; padding: clamp(40px,6vw,72px) 0 var(--section); background: radial-gradient(60% 85% at 50% 10%,rgba(var(--sb-orange-rgb),.09),transparent 75%) }
+.exchange .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; color: var(--sb-orange); margin: 0 }
+.exchange h1 { font-size: clamp(36px,5.4vw,58px); line-height: 1.12; letter-spacing: -.035em; margin: 16px 0 20px }
+.exchange .lead { font-size: 17.5px; color: var(--sb-text-5b); max-width: 37em; margin: auto }
+.actions,.facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; padding: 0 }
+.actions a { display: inline-flex; justify-content: center; align-items: center; gap: 8px; font-size: 15px; text-decoration: none; font-weight: 700; padding: 13px 20px; border-radius: 11px; border: 1px solid transparent; box-shadow: none }
+.actions .secondary { color: var(--sb-text-3); border-color: rgba(var(--sb-ink),.13) }
+.actions .secondary:hover { background: rgba(var(--sb-ink),.04); border-color: rgba(var(--sb-ink),.3) }
+.facts { list-style: none; gap: 8px 20px; font-size: 13.5px; color: var(--sb-text-7) }
+.facts li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sb-green); margin-inline-end: 8px; vertical-align: 2px }
+.walkthrough { padding-block: var(--section); scroll-margin-top: 64px }
+.walkthrough h2,.invitation h2 { font-size: clamp(25px,3.2vw,34px); font-weight: 800; letter-spacing: -.025em; margin: 0 0 12px }
+.sub { margin: 0 0 32px }
+.walkthrough ol { display: grid; gap: 14px }
+.walkthrough li,.invitation aside { background: var(--sb-surface); border: 1px solid rgba(var(--sb-ink),.08); border-radius: 16px; padding: 26px 30px }
+.walkthrough li { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: center }
+.num { font: 700 12px ui-monospace,Menlo,monospace; color: var(--sb-orange) }
+.walkthrough h3 { margin: 4px 0 8px; letter-spacing: -.01em }
+.walkthrough li p { font-size: 15px; margin: 0 }
+.preview { background: var(--sb-bg-deep); border-radius: 12px; padding: 16px; display: grid; gap: 9px }
+.mock { font-size: 13px; font-weight: 600; text-align: center; border-radius: 9px; padding: 9px 6px; border: 1px solid rgba(var(--sb-ink),.12); color: var(--sb-text-2); line-height: 1.4 }
+.mock.on { background: var(--sb-orange-solid); border-color: transparent; color: var(--sb-on-accent) }
+.field { font: 500 12.5px/1.5 ui-monospace,Menlo,monospace; color: var(--sb-text-5b); border: 1px dashed rgba(var(--sb-ink),.18); border-radius: 9px; padding: 10px 12px }
+.invitation { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-block: var(--section) }
+.invitation blockquote { -webkit-user-select: all; user-select: all; background: var(--sb-bg-deep); border-inline-start: 3px solid var(--sb-orange-solid); border-radius: 10px; padding: 18px 20px; margin: 16px 0 12px; font-size: 15.5px }
+.invitation small { display: block; color: var(--sb-text-7); font-size: 13.5px }
+.invitation aside p { margin: 18px 0 0 }
+.setup-link { text-align: center; margin: -24px 16px var(--section) }
+.thread { margin:0; display:flex; flex-direction:column; gap:12px; padding:clamp(14px,3vw,38px); border:var(--rule); background:var(--sb-bg-deep); border-radius:22px }
+.thread figcaption { align-self:center; color:var(--sb-text-7); font-size:12px; margin-bottom:10px }
+.bubble { max-width:74%; min-width:min(170px,100%); align-self:flex-start; border-radius:14px 14px 14px 4px; background:var(--sb-surface); border:1px solid rgba(var(--sb-ink),.06) }
+.bubble.sent { align-self:flex-end; border-radius:14px 14px 4px 14px; background:var(--sb-surface-3); border-color:rgba(var(--sb-ink),.10) }
+.bubble p { padding:12px 15px 10px; font:400 14px/20px Inter,system-ui,sans-serif; color:var(--sb-text-2); margin:0 }
+.bubble div,.bubble span { display:flex; align-items:center; gap:5px; color:var(--sb-green); font-size:10.5px; font-weight:600 }
+.bubble div { gap:9px; padding:0 15px 10px; flex-wrap:wrap }
+.bubble time { color:var(--sb-text-9); font:10.5px monospace }
+.bubble span { margin-inline-start:auto }
+.bubble svg { width:12px; flex:none; stroke-width:2.5 }
+@media(max-width:800px) {
+    .walkthrough li,.invitation { grid-template-columns: 1fr; gap: 18px }
+    .bubble { max-width: 88% }
+    .actions .button { width: auto }
+}
+@media(max-width:600px) {
+    main .wrap:not(.faq) { width: calc(100% - 32px) }
+    .hero { text-align: start }
+    .exchange .lead { font-size: 16px }
+    .actions { flex-direction: column }
+    .facts { justify-content: flex-start; font-size: 12px; gap: 6px 14px }
+    .walkthrough li,.invitation aside { padding: 18px }
+    .invitation blockquote { padding: 14px }
+    .preview { padding: 12px }
+}

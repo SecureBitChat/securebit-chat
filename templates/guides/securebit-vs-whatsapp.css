@@ -1,0 +1,17 @@
+.tabs { grid-template-columns: 1fr 1fr }
+.demo ul { display: none; list-style: none }
+.demo:has([value="0"]:checked) #copies-0,
+.demo:has([value="1"]:checked) #copies-1 { display: grid; gap: 8px }
+.demo li { display: flex; justify-content: space-between; align-items: center; gap: 14px; background: var(--sb-bg-deep); border: 1px solid rgba(var(--sb-ink),.07); border-radius: 11px; padding: 13px 14px; min-height: 64px }
+.demo li span { font-size: 14px; font-weight: 600; color: var(--sb-text-1) }
+.demo li b { padding: 5px 11px; border-radius: 22px; text-align: center; max-width: 55%; font-size: 12px; line-height: 1.45; color: var(--sb-orange); background: rgba(var(--sb-orange-rgb),.14) }
+#copies-0 li:not(:last-child) b { color: var(--sb-green); background: color-mix(in srgb,var(--sb-green) 13%,transparent) }
+.lane + .lane { --dot: var(--sb-green) }
+@media(max-width:600px) {
+    .demo li { gap: 8px; padding: 10px }
+    .demo li b { padding: 6px 9px; border-radius: 14px }
+}
+@media(max-width:380px) {
+    .demo li { align-items: flex-start; flex-direction: column }
+    .demo li b { max-width: 100%; text-align: start }
+}

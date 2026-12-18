@@ -1,0 +1,39 @@
+.demo-head button { background: none; border: 0; padding: 0; min-height: 40px; color: var(--muted); font: 600 13px Inter,system-ui,sans-serif; cursor: pointer; visibility: hidden }
+.demo:has(input:checked) button { visibility: visible }
+.demo-head button:hover { color: var(--sb-orange) }
+.wrap .sub { color: var(--muted); margin-bottom: 32px }
+.guide-body { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px }
+.guide-body li { padding: 18px 22px 24px }
+.guide-body p { color: var(--muted); font-size: 14.5px }
+.num { font: 700 12px ui-monospace,Menlo,monospace; color: var(--sb-orange) }
+.art { background: var(--sb-bg-deep); border-radius: 11px; margin-bottom: 18px }
+.art *,figure svg .s { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.s { stroke: rgba(var(--sb-ink),.28) }
+.art .g { stroke: var(--sb-green); stroke-width: 3.5 }
+.split .eyebrow { color: var(--sb-red) }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 40px; align-items: center }
+.split p { color: var(--muted) }
+@media (max-width: 900px) {
+    .vault .wrap, .split, .guide-body { grid-template-columns: 1fr }
+    .vault .wrap { max-width: 640px }
+    .vault { padding-top: 44px }
+    .guide-body li { display: grid; grid-template-columns: minmax(160px,32%) 1fr; column-gap: 22px; align-content: center }
+    .art { grid-row: 1 / 4; align-self: center; margin: 0 }
+    .split { gap: 20px; padding: 26px }
+}
+@media (max-width: 600px) {
+    main .wrap:not(.faq) { width: calc(100% - 32px) }
+    main section { padding-block: 32px }
+    .vault { padding-block: 36px 32px }
+    .vault .lead { font-size: 16px }
+    .actions a { width: 100%; padding-inline: 12px }
+    .vault .facts { margin-top: 20px; gap: 6px 12px; font-size: 13px }
+    .demo { padding: 16px }
+    .guide-body li { display: block; padding: 16px }
+    .art { margin-bottom: 14px; max-height: 148px }
+    .split { padding: 18px }
+}
+.todo { counter-reset: n; margin-top: 20px }
+.todo li { counter-increment: n; display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(var(--sb-ink),.08) }
+.todo li::before { content: counter(n); flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--sb-surface-2); font: 700 12px/24px ui-monospace,Menlo,monospace; text-align: center; color: var(--sb-orange) }

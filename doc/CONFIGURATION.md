@@ -3,7 +3,7 @@
 ## Requirements
 
 - A browser with WebRTC and Web Crypto support
-- Node.js 18 or later, for building
+- Node.js 22 for the deployment build
 - A TURN service, if you need relay-only privacy mode or you expect users behind
   strict NAT
 
@@ -21,8 +21,15 @@ mechanism compares, and it is also written into `sw.js` so the browser reinstall
 the service worker on each release. A deployment that skips `post-build` will not
 notify anyone that an update exists.
 
-The application is static. Any web server can host it, and there is no backend to
-run.
+A static HTTPS host can serve the client with your own ICE configuration. Managed relay access also needs a private credential issuer.
+
+## Hosted web defaults in 6.9.0
+
+The Fly deployment enables managed TURN in the production ICE configuration. When creating or restarting a connection, the browser obtains a 60-second challenge, signs it with a per-tab P-256 key and requests a five-minute credential. Parallel sessions share the request. A new connection renews it when less than 90 seconds remain. No renewal runs just because the homepage is open.
+
+Standard ICE gathers potential relay paths alongside direct ones so the invitation can carry both. This may contact the relay even when the selected route is direct. Standard mode can still connect directly during an issuer outage. Relay-only cannot. A custom list takes precedence. This setting applies to the web client and installed PWA.
+
+The private Node service runs behind nginx. The two HTTPS POST endpoints are /audio-lab/api/enroll and /audio-lab/api/turn-credentials. The shared path also serves the preview. Only short-lived ICE credentials reach the browser. Key possession does not identify a person. Limits apply per process and do not cap bandwidth. See the [operator guide](https://github.com/SecureBitChat/securebit-chat/blob/main/deploy/relay/README.md) for deployment requirements.
 
 ## ICE and TURN
 

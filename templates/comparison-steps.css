@@ -1,0 +1,16 @@
+.example-steps .sub { margin-bottom: 32px }
+.example-steps ol { display: grid; gap: 14px }
+.example-steps li { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: center; padding: 26px 30px }
+.example-steps li p { font-size: 15px }
+.num { font: 700 12px ui-monospace,Menlo,monospace; color: var(--sb-orange) }
+.preview { background: var(--sb-bg-deep); border-radius: 12px; padding: 16px; display: grid; gap: 9px }
+.mock { font-size: 13px; font-weight: 600; text-align: center; border-radius: 9px; padding: 9px 6px; border: var(--rule); color: var(--sb-text-2); line-height: 1.4 }
+.mock.on { background: var(--sb-orange-solid); border-color: transparent; color: var(--sb-on-accent) }
+.field { font: 500 12.5px/1.5 ui-monospace,Menlo,monospace; color: var(--muted); border: 1px dashed rgba(var(--sb-ink),.18); border-radius: 9px; padding: 10px 12px }
+@media(max-width:900px) {
+    .example-steps li { grid-template-columns: 1fr; gap: 18px; padding: 22px }
+}
+@media(max-width:600px) {
+    .example-steps li { padding: 18px }
+    .preview { padding: 12px }
+}

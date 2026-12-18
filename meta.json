@@ -1,10 +1,10 @@
 {
-  "version": "1790572497433",
-  "buildVersion": "1790572497433",
-  "appVersion": "6.8.15",
-  "buildTime": "2026-09-28T05:14:57.472Z",
-  "buildId": "1790572497433-02b007a",
-  "gitHash": "02b007a",
+  "version": "1797609673184",
+  "buildVersion": "1797609673184",
+  "appVersion": "6.9.0",
+  "buildTime": "2026-12-18T16:01:13.221Z",
+  "buildId": "1797609673184-bf5d43b",
+  "gitHash": "bf5d43b",
   "generated": true,
-  "generatedAt": "2026-09-28T05:14:57.473Z"
+  "generatedAt": "2026-12-18T16:01:13.222Z"
 }

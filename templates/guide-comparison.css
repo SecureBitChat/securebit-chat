@@ -1,0 +1,17 @@
+.compare h2 { margin-bottom: 28px }
+.compare .card { padding: 8px 24px }
+.compare table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14.5px }
+.compare :is(th,td) { text-align: start; padding: 15px 0; padding-inline-end: 12px; border-bottom: var(--rule); vertical-align: top }
+.compare th { color: var(--sb-text-1); font-weight: 600 }
+.compare thead th { font-size: 15px; font-weight: 700 }
+.compare thead td { width: 30% }
+.compare tbody tr:last-child > * { border: 0 }
+@media(max-width:600px) {
+    .compare .card { padding: 4px 14px }
+    .compare table { font-size: 13.5px }
+    .compare tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px }
+    .compare thead td { display: none }
+    .compare :is(th,td) { padding: 12px 0 }
+    .compare tbody th { grid-column: 1 / -1; border: 0; padding-bottom: 0 }
+    .compare tbody td { padding-top: 5px }
+}

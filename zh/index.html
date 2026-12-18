@@ -30,18 +30,21 @@
 
     <!-- PWA Manifest -->
 <link rel="manifest" href="/zh/manifest.json">
-<link rel="icon" type="image/x-icon" href="/logo/favicon.ico?v=1790572497433">
+<link rel="icon" type="image/x-icon" href="/logo/favicon.ico?v=1797609673184">
 
+<link rel="preload" href="/assets/app.css?v=1797609673184" as="style">
+<!-- Fetch both early scripts together, preserving their execution order. -->
+<link rel="preload" href="/src/scripts/pwa-install-capture.js?v=1797609673184" as="script">
 <!-- Blocking, and above the stylesheet on purpose: this stamps data-theme on <html>
      from localStorage while the parser is still in <head>, so the page paints in the
      chosen theme on the first frame instead of flashing dark and correcting itself.
      Cannot be inline (CSP is script-src 'self') and cannot be a module (deferred). -->
-<script src="/src/scripts/theme-boot.js?v=1790572497433"></script>
+<script src="/src/scripts/theme-boot.js?v=1797609673184"></script>
 
 <!-- Blocking, and in <head> on purpose: beforeinstallprompt fires once and is
      not replayed, so the listener has to exist before Chrome decides the page
      is installable. Deferred/module scripts are already too late. -->
-<script src="/src/scripts/pwa-install-capture.js?v=1790572497433"></script>
+<script src="/src/scripts/pwa-install-capture.js?v=1797609673184"></script>
 
 <!-- PWA Meta Tags -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -116,7 +119,7 @@
     <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/logo/splash/splash_screens/8.3__iPad_Mini_portrait.png">
     
 <!-- Apple Touch Icons -->
-<link rel="apple-touch-icon" href="/logo/icon-180x180.png?v=1790572497433">
+<link rel="apple-touch-icon" href="/logo/icon-180x180.png?v=1797609673184">
 <link rel="apple-touch-icon" sizes="57x57" href="/logo/icon-57x57.png">
 <link rel="apple-touch-icon" sizes="60x60" href="/logo/icon-60x60.png">
 <link rel="apple-touch-icon" sizes="72x72" href="/logo/icon-72x72.png">
@@ -125,7 +128,7 @@
 <link rel="apple-touch-icon" sizes="120x120" href="/logo/icon-120x120.png">
 <link rel="apple-touch-icon" sizes="144x144" href="/logo/icon-144x144.png">
 <link rel="apple-touch-icon" sizes="152x152" href="/logo/icon-152x152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/logo/icon-180x180.png?v=1790572497433">
+<link rel="apple-touch-icon" sizes="180x180" href="/logo/icon-180x180.png?v=1797609673184">
 
 <!-- Microsoft Tiles -->
 <meta name="msapplication-TileColor" content="#ff6b35">
@@ -149,8 +152,8 @@
 
 
     <!-- SEO -->
-    <title>SecureBit.chat - 私密的端到端加密通讯工具</title>
-    <meta name="description" content="SecureBit.chat 是一款免费的端到端加密点对点通讯工具，完全在浏览器中运行。无需账号，没有服务器保存你的消息 —— 采用 ECDH P-384、AES-256-GCM 与当面 SAS 校验。">
+    <title>免注册的端到端加密在线聊天 – SecureBit.chat</title>
+    <meta name="description" content="直接在浏览器中开启端到端加密聊天，分享文件，进行语音或视频通话。无需提供手机号码、创建账户或安装应用。">
     <meta name="author" content="Volodymyr">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://securebit.chat/zh/">
@@ -264,13 +267,9 @@
     <!-- Render-blocking JS is deferred: classic deferred scripts and module scripts
          both execute in document order after parsing, so React still runs before the
          app modules below, but the parser / first paint is no longer blocked. -->
-    <script defer src="/config/ice-servers.js?v=1790572497433"></script>
-    <script defer src="/libs/react/react.production.min.js"></script>
-    <script defer src="/libs/react-dom/react-dom.production.min.js"></script>
-    <!-- Prism syntax highlighting (vendored, offline). Tokenizes code as TEXT only —
-         it never executes the snippet. Loaded in manual mode (no auto-highlight).
-         Its CSS is loaded async via load-async-css.js (not paint-critical). -->
-    <script defer src="/libs/prism/prism.js"></script>
+    <script defer src="/config/ice-servers.js?v=1797609673184"></script>
+    <script defer fetchpriority="high" src="/libs/react/react.production.min.js"></script>
+    <script defer fetchpriority="high" src="/libs/react-dom/react-dom.production.min.js"></script>
     <!-- One render-blocking stylesheet, built by scripts/build-css.js from the Tailwind
          output, the Inter @font-face declarations and the five hand-written sheets, in
          that order — they argue with each other on source order, and concatenation
@@ -278,45 +277,39 @@
          the end of <body>: 21 KB of CSS in total, but eight round trips before the
          browser could paint, which GTmetrix measured at 441 ms on a throttled mobile
          connection. Bytes were never the problem; requests were. -->
-    <link rel="stylesheet" href="/assets/app.css?v=1790572497433">
-    <link rel="icon" type="image/x-icon" href="/logo/favicon.ico?v=1790572497433">
+    <link rel="stylesheet" href="/assets/app.css?v=1797609673184">
+    <link rel="icon" type="image/x-icon" href="/logo/favicon.ico?v=1797609673184">
     <!-- Preload only the fonts needed for first paint. Inter is one variable file that
          answers for every weight, so there is one to preload rather than the two of five
          copies this used to name. fa-solid covers the bulk of UI icons; fa-regular and
          fa-brands are loaded on demand by their CSS, rarely on the first screen. -->
     <link rel="preload" href="/assets/fontawesome/webfonts/fa-solid-900.subset.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <!-- Non-critical CSS (FontAwesome ~102KB, Prism) loaded async — no longer blocks paint. -->
-    <script defer src="/src/scripts/load-async-css.js?v=1790572497433"></script>
     <noscript>
         <link rel="stylesheet" href="/libs/prism/prism.css">
     </noscript>
-    <script defer src="/src/scripts/fa-check.js?v=1790572497433"></script>
+    <script defer fetchpriority="high" src="/src/scripts/fa-check.js?v=1797609673184"></script>
     <!-- This locale's dictionary, registered before anything can ask for a string.
          Only the default locale's is bundled (src/i18n/index.js imports it, because t()
          falls back to it); every other page loads its own here instead of all thirteen
          riding along inside dist/app.js. Absent on the default locale's own page. -->
-    <script type="module" src="/src/i18n/dict/zh.js?v=1790572497433"></script>
+    <script type="module" src="/src/i18n/dict/zh.js?v=1797609673184"></script>
     <!-- Update Manager - система принудительного обновления -->
-    <script defer src="/src/utils/updateManager.js?v=1790572497433"></script>
-    <script type="module" src="/src/components/UpdateChecker.jsx?v=1790572497433"></script>
-    <!-- /dist/qr-local.js is deliberately absent: app-boot.js fetches it once the
-         app has mounted and the browser is idle, so the 142 KB it weighs is off the
-         first load. src/components/QRScanner.js used to be here too and registered
-         window.QRScanner, which nothing has ever read. -->
+    <script defer fetchpriority="high" src="/src/utils/updateManager.js?v=1797609673184"></script>
 </head>
 <body>
     <div id="root">
 <style>
-.sb-pre{display:none}
-.sb-boot{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;margin:0;background:var(--sb-bg)}
+/* React removes this on mount. Reveal the static page if the bundle stalls. */
+.sb-boot{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:var(--sb-bg);animation:sbBootFallback 0s 5s forwards}
+@keyframes sbBootFallback{to{visibility:hidden}}
 .sb-boot svg{width:62px;height:auto;display:block;animation:sbBootPulse 1.8s ease-in-out infinite}
 @keyframes sbBootPulse{0%,100%{opacity:.32;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.sb-boot svg{animation:none;opacity:.75}}
 </style>
 <noscript><style>
-.sb-pre{display:block}
 .sb-boot{display:none}
+.sb-pre-badges{display:none}
 </style></noscript>
 <style>
 .sb-pre{background:var(--sb-bg);color:var(--sb-text-2);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding:56px 24px 72px;margin:0}
@@ -340,6 +333,25 @@
 .sb-pre .sb-pre-docs{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 24px}
 .sb-pre .sb-pre-docs li{padding:8px 0;border-top:1px solid rgba(var(--sb-ink),.06);font-size:14.5px}
 .sb-pre a{color:var(--sb-orange);text-underline-offset:2px}
+/* Match the React landing panel. Reserve the diagram log and badge rows
+   so the headline stays in place as the interactive view mounts. */
+@media (scripting:enabled){
+ .sb-pre{padding:0;font-family:inherit}
+ .sb-pre .sb-pre-in{max-width:none}
+ .sb-pre-in>header{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:100vh;padding:46px;width:calc(52.5% - 61px);background:radial-gradient(900px 600px at 25% 18%,rgba(var(--sb-orange-rgb),.07),transparent 62%),radial-gradient(800px 700px at 80% 92%,rgba(var(--sb-green-rgb),.06),transparent 60%),var(--sb-bg-deep)}
+ .sb-pre-hero{display:flex;flex:1;flex-direction:column;justify-content:center;max-width:560px}
+ .sb-pre-badges{display:flex;flex-wrap:wrap;gap:8px}
+ .sb-pre-badges span{display:inline-flex;gap:6px;align-items:center;padding:6px 11px;border-radius:8px;border:1px solid rgba(var(--sb-ink),.07);background:rgba(var(--sb-ink),.025);font:500 11px/1.6 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sb-text-6)}
+ .sb-pre-badges span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sb-green-solid)}
+ /* Mirror the taller Nastaliq line boxes in rtl.css, including three log rows. */
+ .sb-pre:lang(ur) .sb-pre-badges span{line-height:2}
+ .sb-pre .sb-pre-brand{display:none}
+ .sb-pre h1{font-size:34px;line-height:1.1;max-width:560px}
+ .sb-pre .sb-pre-lead{font-size:14.5px;max-width:390px;color:var(--sb-text-7);margin:0 0 38px}
+ .sb-pre-in>section{width:min(940px,92%);margin:auto}
+}
+@media (scripting:enabled) and (max-width:839px){.sb-pre-in>header{width:100%}}
+@media (scripting:enabled) and (max-width:560px){.sb-pre-in>header{padding:30px 22px}}
 @media (prefers-reduced-motion:reduce){.sb-pre *{animation:none!important;transition:none!important}}
 </style>
 <div class="sb-boot" aria-hidden="true">
@@ -357,9 +369,12 @@
 <div class="sb-pre">
   <div class="sb-pre-in">
   <header>
+    <div class="sb-pre-hero">
     <p class="sb-pre-brand">SecureBit.chat</p>
-    <h1>一条只有你们两人<br>才能读懂的直连线路。</h1>
+    <h1>私密聊天<br>无需注册</h1>
     <p class="sb-pre-lead">密钥在你的设备上生成，并在两端之间直接交换。无需账号，没有服务器保存你的消息。</p>
+    </div>
+    <div class="sb-pre-badges"><span>ECDH P-384</span><span>AES-256-GCM</span><span>完美前向保密</span></div>
   </header>
   <section>
     <p class="sb-pre-eyebrow">我们的不同之处</p>
@@ -443,14 +458,14 @@
         <p>在不牺牲隐私的前提下进行群聊</p>
       </li>
       <li>
-        <h3>Mobile Edition</h3>
+        <h3>抗量子版本</h3>
         <span class="sb-pre-when">当前</span>
-        <p>面向 iOS 与 Android 的原生移动应用</p>
+        <p>抵御量子计算机</p>
       </li>
       <li>
-        <h3>抗量子版本</h3>
-        <span class="sb-pre-when">2027</span>
-        <p>抵御量子计算机</p>
+        <h3>Mobile Edition</h3>
+        <span class="sb-pre-when">开发中 · 2027</span>
+        <p>面向 iOS 与 Android 的原生移动应用</p>
       </li>
       <li>
         <h3>去中心化网络</h3>
@@ -464,35 +479,61 @@
       </li>
     </ol>
   </section>
-  <section lang="en" dir="ltr">
-    <p class="sb-pre-eyebrow">Documentation</p>
-    <ul class="sb-pre-docs">
-      <li><a href="/docs/" hreflang="en">Documentation</a></li>
-      <li><a href="/docs/faq/" hreflang="en">Frequently asked questions</a></li>
-      <li><a href="/docs/architecture/" hreflang="en">Architecture</a></li>
-      <li><a href="/docs/cryptography/" hreflang="en">Cryptography</a></li>
-      <li><a href="/docs/descriptor-sbq2/" hreflang="en">SBQ2 — connection descriptor v2</a></li>
-      <li><a href="/docs/configuration/" hreflang="en">Configuration</a></li>
-      <li><a href="/docs/calls/" hreflang="en">Voice and video calls</a></li>
-      <li><a href="/docs/api/" hreflang="en">API Notes</a></li>
-      <li><a href="/docs/contributing/" hreflang="en">Contributing</a></li>
-      <li><a href="/docs/use-policy/" hreflang="en">Use policy and limitations</a></li>
-    </ul>
-  </section>
   <section>
     <h2>一起构筑隐私的未来</h2>
     <p>SecureBit 因社区而成长。你的想法与反馈塑造着安全通讯的未来 —— 开放开发，全程完整的 ASN.1 校验。</p>
     <p><a href="https://github.com/SecureBitChat/securebit-chat" rel="noopener">GitHub 仓库</a></p>
   </section>
+  <footer>
+  <section>
+    <h2>聊天指南</h2>
+    <ul class="sb-pre-docs">
+      <li><a href="/zh/encrypted-file-transfer/">加密文件传输</a></li>
+      <li><a href="/zh/p2p-chat/">基于 WebRTC 的P2P 聊天</a></li>
+      <li><a href="/zh/chat-without-registration/">免注册在线聊天</a></li>
+      <li><a href="/zh/chat-without-phone-number/">无需手机号在线聊天</a></li>
+      <li><a href="/zh/video-call-without-registration/">视频通话</a></li>
+      <li><a href="/zh/encrypted-chat/">浏览器中的端到端加密聊天</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>即时通讯工具对比</h2>
+    <ul class="sb-pre-docs">
+      <li><a href="/zh/securebit-vs-signal/">SecureBit 与 Signal</a></li>
+      <li><a href="/zh/securebit-vs-telegram/">SecureBit 与 Telegram</a></li>
+      <li><a href="/zh/securebit-vs-whatsapp/">SecureBit 与 WhatsApp</a></li>
+    </ul>
+  </section>
+  <section>
+    <p class="sb-pre-eyebrow">使用文档 (EN)</p>
+    <ul class="sb-pre-docs">
+      <li><a href="/docs/" hreflang="en">使用文档</a></li>
+      <li><a href="/docs/faq/" hreflang="en">常见问题</a></li>
+      <li><a href="/docs/architecture/" hreflang="en" lang="en" dir="ltr">Architecture</a></li>
+      <li><a href="/docs/cryptography/" hreflang="en">加密原理</a></li>
+      <li><a href="/docs/descriptor-sbq2/" hreflang="en" lang="en" dir="ltr">SBQ2 — connection descriptor v2</a></li>
+      <li><a href="/docs/configuration/" hreflang="en" lang="en" dir="ltr">Configuration</a></li>
+      <li><a href="/docs/calls/" hreflang="en">语音和视频通话</a></li>
+      <li><a href="/docs/api/" hreflang="en" lang="en" dir="ltr">API Notes</a></li>
+      <li><a href="/docs/contributing/" hreflang="en" lang="en" dir="ltr">Contributing</a></li>
+      <li><a href="/docs/use-policy/" hreflang="en" lang="en" dir="ltr">Use policy and limitations</a></li>
+    </ul>
+  </section>
+  </footer>
   </div>
 </div>
     </div>
-    <script type="module" src="/dist/app-boot.js?v=1790572497433"></script>
-    <script type="module" src="/dist/app.js?v=1790572497433"></script>
+    <script type="module" src="/dist/app-boot.js?v=1797609673184"></script>
+    <script type="module" src="/dist/app.js?v=1797609673184"></script>
 
-<script defer src="/src/scripts/pwa-register.js?v=1790572497433"></script>
-<script src="/src/pwa/install-prompt.js?v=1790572497433" type="module"></script>
-<script src="/src/pwa/pwa-manager.js?v=1790572497433" type="module"></script>
-<script defer src="/src/scripts/pwa-offline-test.js?v=1790572497433"></script>
+    <!-- Prism syntax highlighting (vendored, offline). Tokenizes code as TEXT only —
+         it never executes the snippet. Loaded in manual mode (no auto-highlight).
+         Its CSS is loaded async via load-async-css.js (not paint-critical). -->
+    <script defer src="/src/scripts/load-async-css.js?v=1797609673184"></script>
+    <script defer src="/libs/prism/prism.js"></script>
+<script defer src="/src/scripts/pwa-register.js?v=1797609673184"></script>
+<script src="/src/pwa/install-prompt.js?v=1797609673184" type="module"></script>
+<script src="/src/pwa/pwa-manager.js?v=1797609673184" type="module"></script>
+<script defer src="/src/scripts/pwa-offline-test.js?v=1797609673184"></script>
 </body>
 </html>

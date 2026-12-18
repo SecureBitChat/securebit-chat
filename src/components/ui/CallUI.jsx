@@ -5,8 +5,8 @@ import { t } from '../../i18n/index.js';
 // (expanded), video-call (expanded) and minimized-widget states use the exact
 // icons, sizes, colours and layout from that mockup. This component is a thin
 // presentational shell over the call subsystem in EnhancedSecureWebRTCManager —
-// all media and crypto live there. Media is DTLS-SRTP encrypted on the same
-// SAS-verified transport as the chat (see the manager's call section).
+// The protected voice build uses a separate SFrame media connection bound
+// to the verified chat. Default calls use the existing DTLS-SRTP transport.
 //
 // Loaded as a native ES module (no JSX compilation), so this file uses
 // React.createElement directly, mirroring the other components/ui modules.
@@ -95,9 +95,9 @@ const CallUIComponent = ({ webrtcManager, peerTitle }) => {
 
     const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     const ringing = phase === 'outgoing' || phase === 'connecting';
-    const callStatus = phase === 'outgoing' ? t('call.ringing')
+    const callStatus = (call.sframe ? 'SFrame · ' : '') + (phase === 'outgoing' ? t('call.ringing')
         : phase === 'connecting' ? t('call.connecting')
-            : phase === 'active' ? fmt(seconds) : t('call.ringing');
+            : phase === 'active' ? fmt(seconds) : t('call.ringing'));
     const name = peerTitle || t('call.peer');
 
     // ── shared styles (from the design) ──────────────────────────────────────
@@ -173,7 +173,7 @@ const CallUIComponent = ({ webrtcManager, peerTitle }) => {
             h('div', { key: 'mid', style: { flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' } }, [
                 avatarDisc(46, true),
                 h('div', { key: 'nm', style: { fontSize: '24px', fontWeight: 800, letterSpacing: '-0.5px', color: 'var(--sb-text-1)' } }, name),
-                h('div', { key: 'st', style: { fontFamily: MONO, fontSize: '14px', fontWeight: 500, color: 'var(--sb-text-6)', marginTop: '8px' } }, call.withVideo ? t('call.incomingVideo') : t('call.incoming'))
+                h('div', { key: 'st', style: { fontFamily: MONO, fontSize: '14px', fontWeight: 500, color: 'var(--sb-text-6)', marginTop: '8px' } }, call.withVideo ? t('call.incomingVideo') : (call.sframe ? 'SFrame · ' : '') + t('call.incoming'))
             ]),
             h('div', { key: 'ctrls', style: { flex: 'none', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: '48px', padding: '28px 24px 40px' } }, [
                 labeled('dec', h('button', { onClick: doDecline, title: t('call.decline'), style: { ...endBtn, width: '62px', height: '62px' } }, svg(ICON.phoneHangup, 24, 1.9)), t('call.decline')),
@@ -261,7 +261,7 @@ const CallUIComponent = ({ webrtcManager, peerTitle }) => {
         ]),
         h('div', { key: 'ctrls', style: { flex: 'none', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: '26px', padding: '28px 24px 34px' } }, [
             labeled('mute', h('button', { onClick: doMute, title: t('call.mute'), style: call.micEnabled ? ctrlBase : dangerCtrl }, svg(call.micEnabled ? ICON.micOn : ICON.micOff, 22, 1.9)), call.micEnabled ? 'Mute' : t('call.muted')),
-            labeled('video', h('button', { onClick: doUpgrade, title: t('call.addVideo'), style: ctrlBase }, svg(ICON.camOn, 22, 1.8)), t('call.video')),
+            !call.sframe && labeled('video', h('button', { onClick: doUpgrade, title: t('call.addVideo'), style: ctrlBase }, svg(ICON.camOn, 22, 1.8)), t('call.video')),
             labeled('end', h('button', { onClick: doEnd, title: t('call.end'), style: endBtn }, svg(ICON.phoneHangup, 22, 1.9)), t('call.endShort'))
         ])
     ]);

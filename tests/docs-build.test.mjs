@@ -33,6 +33,12 @@ for (const source of sources) {
     const rel = fileFor(url);
     assert.ok(existsSync(path.join(ROOT, rel)), `${source} has no page at ${url}`);
     const html = read(rel);
+    const navigation = html.match(/<nav class="side"[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(navigation?.includes(`aria-current="page" href="${url}"`), rel);
+    for (const file of sources) assert.ok(navigation.includes(`href="${urlFor(file)}"`), rel);
+    assert.ok(html.includes('<header class="sb-public">'));
+    assert.ok(html.includes('src="/src/scripts/public-header.js?v='));
+    assert.ok(html.includes('href="/src/styles/public-header.css?v='));
 
     // Every page must be addressable as itself. A shared canonical would collapse all
     // nine into one result, which is the failure this whole exercise is undoing.
@@ -48,6 +54,7 @@ for (const source of sources) {
     assert.ok(description && description[1].length > 40, `${rel}: description is missing or too thin`);
     assert.ok(description[1].length <= 170,
         `${rel}: description is ${description[1].length} chars — Google truncates near 155`);
+    assert.ok(!description[1].endsWith('…'), `${rel}: incomplete description`);
     assert.ok(!descriptions.has(description[1]), `${rel}: duplicate description`);
     descriptions.add(description[1]);
 
@@ -77,6 +84,9 @@ for (const source of sources) {
     const faq = read(fileFor('/docs/faq/'));
     const schemaOf = (html) => JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const faqSchema = schemaOf(faq);
+    assert.ok(faq.includes('/src/styles/public-faq.css?v='));
+    assert.equal((faq.match(/<details id="[^"]+"><summary><h2>/g) || []).length, faqSchema.mainEntity.length);
+    assert.ok(faq.includes('id="where-are-my-messages-stored"'));
     assert.equal(faqSchema['@type'], 'FAQPage', 'the FAQ must be marked up as one');
     assert.ok(faqSchema.mainEntity.length >= 5, 'the FAQ schema lost its questions');
     for (const entry of faqSchema.mainEntity) {

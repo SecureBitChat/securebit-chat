@@ -1,0 +1,25 @@
+.tabs { grid-template-columns: 1fr 1fr }
+.network { background: var(--sb-bg-deep); border-radius: 12px; padding: 8px }
+.network rect,.network circle { fill: var(--sb-surface); stroke: rgba(var(--sb-ink),.28); stroke-width: 2 }
+.network text { font: 700 13px Inter,system-ui,sans-serif; fill: var(--sb-text-1); text-anchor: middle }
+.network path { fill: none; stroke-width: 2.5; stroke-linecap: round }
+.network .direct { stroke: var(--sb-green) }
+.cloud path { stroke: rgb(var(--sb-blue-rgb)); stroke-dasharray: 5 7 }
+.network .cloud rect { fill: color-mix(in srgb,var(--sb-red) 13%,var(--sb-surface)); stroke: var(--sb-red) }
+.demo .route { font-size: 14px; margin-top: 14px; min-height: 4.8em }
+.route b { color: var(--sb-text-1) }
+.network .direct,.network .cloud,.route { display: none }
+.demo:has([value="0"]:checked) :is(.direct,#route-0),
+.demo:has([value="1"]:checked) :is(.cloud,#route-1) { display: block }
+.message { justify-self: start; max-width: 82%; padding: 10px 13px; border: var(--rule); border-radius: 14px; border-end-start-radius: 4px; font-size: 14px; line-height: 1.45; background: var(--sb-surface); color: var(--sb-text-2) }
+.message.sent { justify-self: end; background: var(--sb-surface-3); border-end-start-radius: 14px; border-end-end-radius: 4px }
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 40px }
+.split .guide-body { display: block }
+.split a { display: inline-block; margin-top: 14px; font-size: 14.5px }
+@media(max-width:900px) {
+    .split { grid-template-columns: 1fr; padding: 26px; gap: 20px }
+}
+@media(max-width:600px) {
+    .split { padding: 20px }
+    .network { padding: 2px }
+}

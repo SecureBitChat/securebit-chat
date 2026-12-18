@@ -1,41 +1,8 @@
-/**
- * prerender-shell.js — the static landing that ships inside <div id="root">.
- *
- * Why this exists: everything on the site is drawn by React after ~800 KB of JS has
- * downloaded and run, so until now a crawler fetching / got a <head> full of correct
- * metadata wrapped around an empty div. Search Console shows exactly what that costs —
- * the site ranks for the spelling of its domain (chatbit, chatyourbit, keepbit) rather
- * than for anything it does, and twelve of the thirteen localized pages have never been
- * shown to anyone, because a page whose only difference from the English one is its
- * <meta> tags gives Google no reason to swap it in.
- *
- * So each page is built carrying its own text: the same strings the app renders, from
- * the same locales/<code>.json, in real headings and paragraphs.
- *
- * It is never shown to a visitor who has JavaScript. The block defaults to display:none
- * and only a <noscript> stylesheet turns it back on, which means a browser that is going
- * to run the app never paints it for even one frame — an earlier version left it visible
- * until React mounted, and what that produced was a plain wall of English text on screen
- * for as long as the bundles took to arrive. Doing this in CSS rather than with a script
- * is deliberate: a script would have to be inline to beat first paint, and the page's CSP
- * allows no inline script.
- *
- * What a visitor does see is the mark, and only the mark. Hiding the text left nothing on
- * screen at all until React mounted, and "nothing" is not a first paint: Lighthouse put
- * First Contentful Paint at 6.3 s on mobile, because the first contentful thing was the
- * app itself. The shield below is the same one the header shows, inline so it costs no
- * request, and it is contentful the moment the stylesheet lands. React empties the
- * container on mount, so it leaves without being told to.
- *
- * What still reads it: every crawler that does not execute JavaScript, which is Bing,
- * Yandex, DuckDuckGo, the social unfurlers and the AI crawlers, plus Google's own first
- * pass over the raw HTML before it queues the page for rendering. Google's renderer sees
- * the same text a second time anyway, because the app itself draws these sections once
- * it mounts. Nothing here is hidden from a reader that is not also shown to them: the
- * block is a fallback for clients that cannot run the app, not a second version of the
- * page. Styling is inline and self-contained so it is carried away with the markup when
- * React empties the container, instead of lingering in the stylesheet.
- */
+const roadmap = require('../config/roadmap.json');
+// Localized HTML for the first paint and for visitors without JavaScript.
+// React replaces the entire root, including these scoped styles, on mount.
+
+const guideLabels = require('../config/chat-guides.json');
 
 /** Escape for HTML *text*, not attributes — build-i18n's attr() covers those. */
 const esc = (value) =>
@@ -44,20 +11,17 @@ const esc = (value) =>
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
-// Hidden first, shown only under <noscript>. Everything after that is scoped under
-// .sb-pre so nothing here can reach the app, and the whole subtree — rules included —
-// is removed when React empties the container. Spacing is logical (-inline-) so the
-// Arabic, Hebrew, Farsi and Urdu builds mirror correctly off the dir already on <html>.
 const STYLE = `<style>
-.sb-pre{display:none}
-.sb-boot{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;margin:0;background:var(--sb-bg)}
+/* React removes this on mount. Reveal the static page if the bundle stalls. */
+.sb-boot{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:var(--sb-bg);animation:sbBootFallback 0s 5s forwards}
+@keyframes sbBootFallback{to{visibility:hidden}}
 .sb-boot svg{width:62px;height:auto;display:block;animation:sbBootPulse 1.8s ease-in-out infinite}
 @keyframes sbBootPulse{0%,100%{opacity:.32;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.sb-boot svg{animation:none;opacity:.75}}
 </style>
 <noscript><style>
-.sb-pre{display:block}
 .sb-boot{display:none}
+.sb-pre-badges{display:none}
 </style></noscript>
 <style>
 .sb-pre{background:var(--sb-bg);color:var(--sb-text-2);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding:56px 24px 72px;margin:0}
@@ -81,6 +45,25 @@ const STYLE = `<style>
 .sb-pre .sb-pre-docs{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 24px}
 .sb-pre .sb-pre-docs li{padding:8px 0;border-top:1px solid rgba(var(--sb-ink),.06);font-size:14.5px}
 .sb-pre a{color:var(--sb-orange);text-underline-offset:2px}
+/* Match the React landing panel. Reserve the diagram log and badge rows
+   so the headline stays in place as the interactive view mounts. */
+@media (scripting:enabled){
+ .sb-pre{padding:0;font-family:inherit}
+ .sb-pre .sb-pre-in{max-width:none}
+ .sb-pre-in>header{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:100vh;padding:46px;width:calc(52.5% - 61px);background:radial-gradient(900px 600px at 25% 18%,rgba(var(--sb-orange-rgb),.07),transparent 62%),radial-gradient(800px 700px at 80% 92%,rgba(var(--sb-green-rgb),.06),transparent 60%),var(--sb-bg-deep)}
+ .sb-pre-hero{display:flex;flex:1;flex-direction:column;justify-content:center;max-width:560px}
+ .sb-pre-badges{display:flex;flex-wrap:wrap;gap:8px}
+ .sb-pre-badges span{display:inline-flex;gap:6px;align-items:center;padding:6px 11px;border-radius:8px;border:1px solid rgba(var(--sb-ink),.07);background:rgba(var(--sb-ink),.025);font:500 11px/1.6 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sb-text-6)}
+ .sb-pre-badges span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sb-green-solid)}
+ /* Mirror the taller Nastaliq line boxes in rtl.css, including three log rows. */
+ .sb-pre:lang(ur) .sb-pre-badges span{line-height:2}
+ .sb-pre .sb-pre-brand{display:none}
+ .sb-pre h1{font-size:34px;line-height:1.1;max-width:560px}
+ .sb-pre .sb-pre-lead{font-size:14.5px;max-width:390px;color:var(--sb-text-7);margin:0 0 38px}
+ .sb-pre-in>section{width:min(940px,92%);margin:auto}
+}
+@media (scripting:enabled) and (max-width:839px){.sb-pre-in>header{width:100%}}
+@media (scripting:enabled) and (max-width:560px){.sb-pre-in>header{padding:30px 22px}}
 @media (prefers-reduced-motion:reduce){.sb-pre *{animation:none!important;transition:none!important}}
 </style>`;
 
@@ -103,6 +86,19 @@ function prerenderShell(site, code, docs = []) {
         return Array.isArray(value) ? value : [];
     };
 
+    const boot = `<div class="sb-boot" aria-hidden="true">
+  <svg viewBox="276 240 700 760" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <defs>
+      <linearGradient id="sbBootSilver" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fdfdff"/><stop offset="0.20" stop-color="#e7e7ec"/><stop offset="0.46" stop-color="#c4c4cb"/><stop offset="0.72" stop-color="#a4a4ac"/><stop offset="1" stop-color="#86868d"/></linearGradient>
+      <linearGradient id="sbBootOrange" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#ffb84d"/><stop offset="0.27" stop-color="#ff9a33"/><stop offset="0.58" stop-color="#fb7d16"/><stop offset="1" stop-color="#db5d04"/></linearGradient>
+    </defs>
+    <path fill="url(#sbBootSilver)" fill-rule="nonzero" d="m 835.26446,352.56633 102.39051,-103.90366 -418.64101,1.00877 c 0,0 -171.69323,1.22309 -222.43455,167.96079 -52.34251,171.99925 77.67556,253.20215 77.67556,253.20215 0,0 35.54922,23.82856 79.77792,31.68982 15.73869,2.39372 79.16695,1.09532 79.16695,1.09532 54.47377,-10.08773 41.40629,-81.22528 -10.65516,-77.67557 C 492.06451,630.5166 372.5156,615.45079 386.86464,469.07968 415.02639,353.31661 520.52712,353.57511 520.52712,353.57511 Z"/>
+    <path fill="url(#sbBootOrange)" fill-rule="nonzero" d="m 289.24744,881.29522 95.22696,-95.94027 369.13823,1.06997 C 873.15229,774.31964 863.51011,647.63259 863.51011,647.63259 846.7608,546.1216 749.51871,545.49427 749.51871,545.49427 l -232.01791,0.25219 c -37.80546,-8.91638 -37.85435,-49.4299 -37.85435,-49.4299 0,0 -1.56131,-38.07813 40.52401,-46.63785 l 260.62023,-0.7745 c 170.83788,24.60922 185.61432,187.63187 185.61432,187.63187 0,0 18.85523,117.07655 -90.63794,200.89054 l -0.62454,154.4184 -144.79052,-110.68137 z"/>
+    <path fill="url(#sbBootOrange)" d="m 658.38568,658.74237 a 27.462458,27.462458 0 0 1 -27.43073,27.46244 27.462458,27.462458 0 0 1 -27.49412,-27.39898 27.462458,27.462458 0 0 1 27.36719,-27.52575 27.462458,27.462458 0 0 1 27.55736,27.33536 z"/>
+    <path fill="url(#sbBootOrange)" d="m 748.42871,659.07971 a 27.462458,27.462458 0 0 1 -27.43073,27.46244 27.462458,27.462458 0 0 1 -27.49412,-27.39898 27.462458,27.462458 0 0 1 27.36719,-27.52575 27.462458,27.462458 0 0 1 27.55736,27.33537 z"/>
+  </svg>
+</div>`;
+
     const out = [];
 
     // Hero. One <h1> per page, carrying the product's own claim rather than its name —
@@ -110,9 +106,12 @@ function prerenderShell(site, code, docs = []) {
     const headline = [s('hero.headlineTop'), s('hero.headlineBottom')].filter(Boolean);
     out.push(
         '  <header>',
+        '    <div class="sb-pre-hero">',
         `    <p class="sb-pre-brand">${esc(site.siteName)}</p>`,
         `    <h1>${headline.map(esc).join('<br>')}</h1>`,
         `    <p class="sb-pre-lead">${esc(s('hero.subheading'))}</p>`,
+        '    </div>',
+        `    <div class="sb-pre-badges">${['ECDH P-384', 'AES-256-GCM', s('sec.pfsShort')].map(label => `<span>${esc(label)}</span>`).join('')}</div>`,
         '  </header>'
     );
 
@@ -153,11 +152,12 @@ function prerenderShell(site, code, docs = []) {
     // Feature bullets are left to the app: thirteen releases of them would triple this
     // block's weight to say what the titles already say.
     const releases = [];
-    for (let i = 1; i <= 40; i += 1) {
-        const title = s(`roadmap.r${i}.title`);
-        if (!title) break;
-        const when = s(`roadmap.r${i}.date`);
-        const sub = s(`roadmap.r${i}.sub`);
+    for (const { k, status } of roadmap) {
+        const title = s(`roadmap.${k}.title`);
+        if (!title) continue;
+        const date = s(`roadmap.${k}.date`);
+        const when = status === 'dev' ? [s('roadmap.status.dev'), date].filter(Boolean).join(' · ') : date;
+        const sub = s(`roadmap.${k}.sub`);
         releases.push(
             [
                 '      <li>',
@@ -182,23 +182,6 @@ function prerenderShell(site, code, docs = []) {
         );
     }
 
-    // Internal links to the documentation. A sitemap tells Google the pages exist; a
-    // link from the site's most-crawled page is what actually gets them fetched and
-    // gives them anchor text to be ranked on. The whole block is marked lang="en"
-    // because the documents are English on every locale — an untagged English list
-    // inside a German page is a quality signal working against itself.
-    if (docs.length) {
-        out.push(
-            '  <section lang="en" dir="ltr">',
-            '    <p class="sb-pre-eyebrow">Documentation</p>',
-            '    <ul class="sb-pre-docs">',
-            ...docs.map((doc) =>
-                `      <li><a href="${esc(doc.url)}" hreflang="en">${esc(doc.title)}</a></li>`),
-            '    </ul>',
-            '  </section>'
-        );
-    }
-
     // One outbound link, to the repository. It is the site's only real corroboration —
     // the thing a reader checks when a privacy claim needs backing.
     out.push(
@@ -209,24 +192,40 @@ function prerenderShell(site, code, docs = []) {
         '  </section>'
     );
 
-    // The mark, and nothing else — logo/securebit-mark.svg, the same one the header
-    // shows, inlined so it costs no request and is contentful the moment the stylesheet
-    // lands. Its gradient ids are prefixed here: an inline <svg> puts them in the page's
-    // id namespace, and the app has SVGs of its own.
-    // aria-hidden because it says nothing a screen reader needs; the page it stands in
-    // for announces itself once it is there.
-    const boot = `<div class="sb-boot" aria-hidden="true">
-  <svg viewBox="276 240 700 760" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <defs>
-      <linearGradient id="sbBootSilver" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fdfdff"/><stop offset="0.20" stop-color="#e7e7ec"/><stop offset="0.46" stop-color="#c4c4cb"/><stop offset="0.72" stop-color="#a4a4ac"/><stop offset="1" stop-color="#86868d"/></linearGradient>
-      <linearGradient id="sbBootOrange" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#ffb84d"/><stop offset="0.27" stop-color="#ff9a33"/><stop offset="0.58" stop-color="#fb7d16"/><stop offset="1" stop-color="#db5d04"/></linearGradient>
-    </defs>
-    <path fill="url(#sbBootSilver)" fill-rule="nonzero" d="m 835.26446,352.56633 102.39051,-103.90366 -418.64101,1.00877 c 0,0 -171.69323,1.22309 -222.43455,167.96079 -52.34251,171.99925 77.67556,253.20215 77.67556,253.20215 0,0 35.54922,23.82856 79.77792,31.68982 15.73869,2.39372 79.16695,1.09532 79.16695,1.09532 54.47377,-10.08773 41.40629,-81.22528 -10.65516,-77.67557 C 492.06451,630.5166 372.5156,615.45079 386.86464,469.07968 415.02639,353.31661 520.52712,353.57511 520.52712,353.57511 Z"/>
-    <path fill="url(#sbBootOrange)" fill-rule="nonzero" d="m 289.24744,881.29522 95.22696,-95.94027 369.13823,1.06997 C 873.15229,774.31964 863.51011,647.63259 863.51011,647.63259 846.7608,546.1216 749.51871,545.49427 749.51871,545.49427 l -232.01791,0.25219 c -37.80546,-8.91638 -37.85435,-49.4299 -37.85435,-49.4299 0,0 -1.56131,-38.07813 40.52401,-46.63785 l 260.62023,-0.7745 c 170.83788,24.60922 185.61432,187.63187 185.61432,187.63187 0,0 18.85523,117.07655 -90.63794,200.89054 l -0.62454,154.4184 -144.79052,-110.68137 z"/>
-    <path fill="url(#sbBootOrange)" d="m 658.38568,658.74237 a 27.462458,27.462458 0 0 1 -27.43073,27.46244 27.462458,27.462458 0 0 1 -27.49412,-27.39898 27.462458,27.462458 0 0 1 27.36719,-27.52575 27.462458,27.462458 0 0 1 27.55736,27.33536 z"/>
-    <path fill="url(#sbBootOrange)" d="m 748.42871,659.07971 a 27.462458,27.462458 0 0 1 -27.43073,27.46244 27.462458,27.462458 0 0 1 -27.49412,-27.39898 27.462458,27.462458 0 0 1 27.36719,-27.52575 27.462458,27.462458 0 0 1 27.55736,27.33537 z"/>
-  </svg>
-</div>`;
+    out.push('  <footer>');
+    if (code === site.defaultLocale || site.byCode[code].guides) {
+        const base = code === site.defaultLocale ? '/' : '/' + code + '/';
+        for (const [key, comparison] of [['guides.title', false], ['guides.compare', true]]) {
+            const slugs = Object.keys(guideLabels).filter(slug => slug.startsWith('securebit-vs-') === comparison);
+            out.push(
+                '  <section>',
+                `    <h2>${esc(s(key))}</h2>`,
+                '    <ul class="sb-pre-docs">',
+                ...slugs.map(slug =>
+                    `      <li><a href="${base}${slug}/">${esc(s('guides.' + slug))}</a></li>`),
+                '    </ul>',
+                '  </section>'
+            );
+        }
+    }
+    // Use the same labels as the interactive footer for the main help topics.
+    if (docs.length) {
+        out.push(
+            '  <section>',
+            `    <p class="sb-pre-eyebrow">${esc(s('docs.home'))}${code === 'en' ? '' : ' (EN)'}</p>`,
+            '    <ul class="sb-pre-docs">',
+            ...docs.map((doc) => {
+                const topic = doc.url.split('/')[2] || 'home';
+                const label = s(`docs.${topic}`);
+                const lang = label ? '' : ' lang="en" dir="ltr"';
+                return `      <li><a href="${esc(doc.url)}" hreflang="en"${lang}>${esc(label || doc.title)}</a></li>`;
+            }),
+            '    </ul>',
+            '  </section>'
+        );
+    }
+
+    out.push('  </footer>');
 
     return `${STYLE}
 ${boot}

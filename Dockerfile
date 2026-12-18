@@ -1,10 +1,21 @@
-# SecureBit.chat is a static PWA (no backend). The committed build artifacts in
-# dist/ are served as-is by nginx — matching the project's release workflow,
-# where dist/ is rebuilt and committed for every release.
+# Build the isolated SFrame preview and keep server code outside the web root.
+FROM node:22-alpine AS runtime
+WORKDIR /build
+COPY package*.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN node scripts/stage-voice-preview.cjs /out && \
+    rm -rf node_modules tests deploy/relay
+
 FROM nginx:1.27-alpine
 
 # Replace the default nginx config with our static-serving config.
-COPY deploy/nginx.conf /etc/nginx/nginx.conf
+COPY --from=runtime /out/preview.conf /etc/nginx/nginx.conf
+COPY --from=runtime /out/preview/ /opt/audio-lab/
+COPY --from=runtime /usr/local/bin/node /usr/local/bin/node
+COPY --from=runtime /usr/lib/libstdc++.so.6* /usr/lib/
+COPY --from=runtime /usr/lib/libgcc_s.so.1 /usr/lib/
+COPY deploy/relay/device.mjs deploy/relay/cloudflare.mjs /opt/issuer/
 
 # The www.securebit.chat kill-switch worker. It lives outside the web root because
 # it is deployment plumbing, not site content: the apex must never serve it as
@@ -16,7 +27,7 @@ COPY deploy/www-sw.js /etc/nginx/www-sw.js
 COPY deploy/turn-credentials.js /etc/nginx/njs/turn-credentials.js
 
 # Serve the repository (src/, assets/, libs/, dist/, config/, logo/, sw.js, ...).
-COPY . /usr/share/nginx/html
+COPY --from=runtime /build/ /usr/share/nginx/html
 
 # config/ice-servers.js is git-ignored (it can hold operator TURN credentials),
 # so it is absent from the build context. Provide the public-STUN production
@@ -27,4 +38,5 @@ RUN cp /usr/share/nginx/html/config/ice-servers.prod.js \
 # Fly.io health checks and routing target this port.
 EXPOSE 8080
 
-CMD ["nginx", "-g", "daemon off;"]
+RUN node -v && nginx -t
+CMD ["sh","-c","node /opt/issuer/device.mjs & unset CF_TURN_TOKEN CF_TURN_ID SB_DEVICE_SECRET; exec nginx -g 'daemon off;'"]

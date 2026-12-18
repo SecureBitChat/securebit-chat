@@ -1,0 +1,27 @@
+.demo .hint { font-size: 14px; margin-bottom: 14px; color: var(--muted) }
+.demo-head button { flex-shrink: 0 }
+.leak { display: flex; position: relative; justify-content: space-between; align-items: center; gap: 12px; background: var(--sb-bg-deep); border: 1px solid rgba(var(--sb-ink),.07); border-radius: 11px; padding: 11px 14px; margin-top: 8px }
+.leak input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; opacity: 0 }
+.leak:has(:focus-visible) { outline: 2px solid var(--sb-orange); outline-offset: 2px }
+.leak small { display: block; color: var(--muted); font-size: 12px }
+.leak b { display: block; color: var(--sb-text-1); font-size: 14px }
+[dir=rtl] .leak b { text-align: right }
+.leak strong { flex: none; max-width: 44%; font-size: 12px; padding: 5px 11px; border-radius: 999px; color: var(--sb-red); background: color-mix(in srgb,currentColor 13%,transparent) }
+.leak :checked + span b { text-decoration: line-through; color: var(--muted) }
+.leak :checked ~ strong { color: var(--sb-green) }
+.leak :checked ~ strong span:first-child,.leak input:not(:checked) ~ strong span:last-child { display: none }
+.demo .result { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 14px; background: color-mix(in srgb,var(--sb-green) 12%,transparent) }
+.demo:not(:has(input:not(:checked))) .result { display: block }
+.art .q { fill: var(--sb-orange) }
+.art .o2 { stroke: var(--sb-orange); stroke-width: 3 }
+.art .alert { fill: var(--sb-surface); stroke: var(--sb-orange) }
+.split a { display: inline-block; margin-top: 14px; font-size: 14.5px }
+@media(max-width:900px) {
+    .actions .button { width: auto }
+}
+@media(max-width:600px) {
+    .actions .button { width: 100% }
+    .leak { padding: 10px; gap: 6px }
+    .leak b { font-size: 13px }
+    .leak strong { padding: 5px 8px }
+}

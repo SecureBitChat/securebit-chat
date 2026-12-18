@@ -86,6 +86,15 @@ function decide(req) {
 }
 
 function handle(r) {
+    r.headersOut['Cache-Control'] = 'private, no-store';
+    if (process.env.TURN_PROVIDER === 'cloudflare') {
+        if (r.variables.host !== 'securebit.chat' || r.headersIn.Origin !== 'https://securebit.chat' ||
+            r.method !== 'POST' || r.headersIn['X-Forwarded-Proto'] !== 'https') return r.return(403);
+        return r.internalRedirect('@private_turn');
+    }
+    // The former operator relay has been retired. Never mint its credentials
+    // against a DNS name that now resolves to a different service.
+    if (process.env.TURN_PROVIDER !== 'coturn') return r.return(503);
     const result = decide({
         method: r.method,
         origin: r.headersIn['Origin'],

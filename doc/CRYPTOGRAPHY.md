@@ -1,21 +1,24 @@
 # Cryptography
 
-Everything here runs in the browser on the Web Crypto API. There are no
-hand-rolled primitives. What is written by hand is the composition: the key
+Everything here runs in the browser on the Web Crypto API, except ML-KEM, which
+Web Crypto does not offer yet and which comes from `@noble/post-quantum`. There
+are no hand-rolled primitives. What is written by hand is the composition: the key
 schedule, the ratchet, the verification flow and the framing, and that is what
 this document describes.
 
 | | |
 | --- | --- |
-| Release | v6.8.15 |
+| Release | v6.9.0 |
 | Protocol version | 4.1 |
 | Ratchet wire version | 1 |
+| Post-quantum extension | 1 (ML-KEM-1024) |
 
 ## Primitives
 
 | Purpose | Algorithm |
 | --- | --- |
 | Key agreement | ECDH P-384, falling back to P-256 if the browser refuses P-384 |
+| Post-quantum key encapsulation | ML-KEM-1024 (FIPS 203), combined with ECDH |
 | Signatures | ECDSA P-384 with SHA-384, falling back to P-256 with SHA-256 |
 | Key derivation | HKDF-SHA256 |
 | Message encryption | AES-256-GCM |
@@ -55,6 +58,77 @@ SHA-512 of the handshake transcript — both invitations byte for byte, and both
 key blobs, each length-prefixed. That has two consequences: the salt cannot be
 steered by either side alone, and every key in the schedule is bound to both DTLS
 fingerprints and every ICE candidate that was exchanged.
+
+## Post-quantum key exchange
+
+The classical exchange above has one weakness that matters for a messenger: a
+recording of the handshake is enough for anyone who can later run Shor's
+algorithm to recover the ECDH secret, and with it every message in the session.
+To close that, the session also runs ML-KEM-1024, and the keys depend on both
+exchanges. A recording now opens nothing unless both P-384 and ML-KEM are broken.
+
+### Exchange
+
+1. Each side generates a fresh ML-KEM-1024 key pair for the session and sends the
+   encapsulation key (1568 bytes) in the `pq` field of its `key_blob` frame:
+   `{ type: "key_blob", v: 2, blob, pq: { v: 1, ek } }`.
+2. When a side has read the peer's `key_blob` and both carried `pq`, it
+   encapsulates to the peer's key and sends `{ type: "key_kem", v: 1, ct }`.
+3. Each side decapsulates the ciphertext addressed to it and wipes its secret key.
+
+Both sides encapsulate, not just one. The answer descriptor's commitment is fixed
+before the offerer's ML-KEM key exists, so a one-way exchange would leave half of
+the result outside anything the two sides agreed on in advance. With two
+encapsulations each side contributes a secret the other cannot choose.
+
+### Key schedule
+
+The transcript is extended with the label `sbq2/pq/v1\0` and, each with a 4-byte
+length prefix, the offerer's encapsulation key, the answerer's, the ciphertext
+the offerer produced and the one the answerer produced. The session salt, the
+identity signatures and the safety code are all computed over this extended
+transcript. The HKDF input becomes
+
+    ECDH secret (32) ‖ secret encapsulated by the offerer (32) ‖ secret encapsulated by the answerer (32)
+
+and everything derived from it changes accordingly: message, MAC and metadata
+keys, the key fingerprint, and the Double Ratchet root. This concatenation is
+the combiner TLS 1.3 and X-Wing use; it is sound here because the salt hashes a
+transcript that contains every encapsulation key and ciphertext.
+
+### Negotiation and older clients
+
+ML-KEM runs only when both `key_blob` frames carry a `pq` field of a version
+both understand. Both sides apply that rule to the same two frames, so they
+cannot disagree. A client released before v6.9.0 ignores the field and never
+receives a `key_kem` frame, and the session is classical. The security report
+shows which kind the current session is.
+
+The encapsulation key is not inside the descriptor commitment. Adding it would
+change the key blob format, and every earlier client rejects an unknown blob
+version, so a new invitation could not reach an old app. It is bound instead the
+way everything after the commitment is: it travels inside the DTLS channel the
+user authenticated by scanning the code, and it is part of the signed transcript
+and of the safety code. Stripping the `pq` field in transit would take
+rewriting DTLS traffic in real time.
+
+For people who want no classical fallback, Network settings has "Require
+post-quantum encryption", which refuses a session where the peer did not offer
+ML-KEM.
+
+### What it does not cover
+
+- **An attacker with a quantum computer during the handshake.** The identity keys
+  and the DTLS certificate are still ECDSA, and the safety code rests on ECDH.
+  This edition protects recorded traffic, not a live quantum attack.
+- **Calls.** Audio and video use DTLS-SRTP, which the browser negotiates with
+  classical ECDHE. Messages and files are protected; calls are not, yet.
+- **Recovery after a device compromise.** The ratchet's continuous re-keying is
+  still ECDH only. A post-quantum ratchet step is the next stage.
+
+ML-KEM secret keys are raw bytes in JavaScript, since there is no non-extractable
+handle for them; they are overwritten as soon as decapsulation finishes, as are
+both shared secrets once the keys are derived.
 
 ## Verification
 
@@ -347,5 +421,5 @@ no leg may stop a capture it borrowed.
 
 ## Scope
 
-This describes the browser implementation as it stands in v6.8.15. It is not a
+This describes the browser implementation as it stands in v6.9.0. It is not a
 substitute for independent cryptographic review.

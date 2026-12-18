@@ -5,31 +5,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests;">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <title>Cryptography - SecureBit.chat</title>
-    <meta name="description" content="Everything here runs in the browser on the Web Crypto API. There are no hand-rolled primitives. What is written by hand is the composition: the key…">
+    <meta name="description" content="See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://securebit.chat/docs/cryptography/">
     <link rel="icon" type="image/x-icon" href="/logo/favicon.ico">
     <meta property="og:site_name" content="SecureBit.chat">
     <meta property="og:title" content="Cryptography - SecureBit.chat">
-    <meta property="og:description" content="Everything here runs in the browser on the Web Crypto API. There are no hand-rolled primitives. What is written by hand is the composition: the key…">
+    <meta property="og:description" content="See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.">
     <meta property="og:url" content="https://securebit.chat/docs/cryptography/">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://securebit.chat/assets/social-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cryptography - SecureBit.chat">
-    <meta name="twitter:description" content="Everything here runs in the browser on the Web Crypto API. There are no hand-rolled primitives. What is written by hand is the composition: the key…">
+    <meta name="twitter:description" content="See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Cryptography",
-  "description": "Everything here runs in the browser on the Web Crypto API. There are no hand-rolled primitives. What is written by hand is the composition: the key…",
+  "description": "See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.",
   "url": "https://securebit.chat/docs/cryptography/",
   "inLanguage": "en",
   "isPartOf": {
@@ -41,107 +41,196 @@
   }
 }
     </script>
-    <style>
+    <script src="/src/scripts/theme-boot.js?v=1797609673184"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1797609673184">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1797609673184">
+    <script defer src="/src/scripts/public-header.js?v=1797609673184"></script>
+    <style>*{box-sizing:border-box}
+body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+:where(.layout) a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
-    /* These pages carry no script — that is the point of them — so the theme can only
-       come from the media query. There is no toggle here and no stored preference: a
-       reference page follows the reader's system and nothing else. The values are the
-       same two palettes as src/styles/theme.css, restated because these pages do not
-       load the app's stylesheet and are not going to start for eleven declarations. */
-    :root {
-        color-scheme: dark;
-        --d-ink: 255, 255, 255;
-        --d-bg: #0f0f11;
-        --d-bg-deep: #0b0b0e;
-        --d-code-bg: #17171c;
-        --d-text: #d6d6dc;
-        --d-heading: #f4f4f6;
-        --d-strong: #e8e8eb;
-        --d-body: #a9a9b3;
-        --d-pre: #c9c9d1;
-        --d-muted: #8a8a92;
-        --d-faint: #6b6b73;
-        --d-accent: #f0892a;
-        --d-accent-rgb: 240, 137, 42;
-    }
-    @media (prefers-color-scheme: light) {
-        :root {
-            color-scheme: light;
-            --d-ink: 0, 0, 0;
-            --d-bg: #fbfbfc;
-            --d-bg-deep: #f2f3f5;
-            --d-code-bg: #f2f3f5;
-            --d-text: #26262c;
-            --d-heading: #0e0e12;
-            --d-strong: #1b1b20;
-            --d-body: #43434c;
-            --d-pre: #2f3340;
-            --d-muted: #63636c;
-            --d-faint: #7c7c85;
-            --d-accent: #b05c08;
-            --d-accent-rgb: 176, 92, 8;
-        }
-    }
-    * { box-sizing: border-box; }
-    body {
-        margin: 0;
-        background: var(--d-bg);
-        color: var(--d-text);
-        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-        font-size: 16px;
-        line-height: 1.68;
-    }
-    .wrap { max-width: 46rem; margin: 0 auto; padding: 28px 24px 90px; }
-    .top {
-        display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline;
-        padding-bottom: 16px; margin-bottom: 40px;
-        border-bottom: 1px solid rgba(var(--d-ink),.08);
-        font-size: 13.5px;
-    }
-    .top a { color: var(--d-muted); text-decoration: none; }
-    .top a:hover, .top a:focus-visible { color: var(--d-accent); }
-    .top .brand { color: var(--d-accent); font-weight: 700; letter-spacing: .04em; }
-    .top .here { color: var(--d-text); margin-inline-start: auto; }
-    h1 { font-size: clamp(28px, 5vw, 36px); font-weight: 800; letter-spacing: -1px; line-height: 1.14; color: var(--d-heading); margin: 0 0 24px; }
-    h2 { font-size: 22px; font-weight: 700; letter-spacing: -.4px; color: var(--d-heading); margin: 46px 0 12px; padding-top: 14px; border-top: 1px solid rgba(var(--d-ink),.07); }
-    h3 { font-size: 17.5px; font-weight: 700; color: var(--d-strong); margin: 30px 0 8px; }
-    h4 { font-size: 15.5px; font-weight: 700; color: var(--d-strong); margin: 22px 0 6px; }
-    p, li { color: var(--d-body); }
-    p { margin: 0 0 16px; }
-    ul, ol { padding-inline-start: 22px; margin: 0 0 16px; }
-    li { margin: 5px 0; }
-    a { color: var(--d-accent); text-underline-offset: 2px; }
-    strong { color: var(--d-strong); }
-    code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; background: var(--d-code-bg); border: 1px solid rgba(var(--d-ink),.07); border-radius: 4px; padding: 1px 5px; color: var(--d-strong); }
-    pre { background: var(--d-bg-deep); border: 1px solid rgba(var(--d-ink),.08); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 18px; }
-    pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.62; color: var(--d-pre); }
-    .tablewrap { overflow-x: auto; margin: 0 0 20px; }
-    table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 30rem; }
-    th { text-align: start; color: var(--d-muted); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 0 14px 8px 0; border-bottom: 1px solid rgba(var(--d-ink),.12); }
-    td { padding: 9px 14px 9px 0; border-bottom: 1px solid rgba(var(--d-ink),.06); vertical-align: top; color: var(--d-body); }
-    td:first-child, th:first-child { padding-inline-start: 0; }
-    blockquote { margin: 0 0 18px; padding: 2px 0 2px 16px; border-inline-start: 3px solid rgba(var(--d-accent-rgb),.4); color: var(--d-muted); }
-    hr { border: 0; border-top: 1px solid rgba(var(--d-ink),.08); margin: 34px 0; }
-    img { max-width: 100%; height: auto; }
-    a:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 2px; border-radius: 2px; }
-    .more { margin-top: 64px; padding-top: 22px; border-top: 1px solid rgba(var(--d-ink),.08); }
-    .more h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--d-faint); border: 0; margin: 0 0 12px; padding: 0; font-weight: 700; }
-    .more ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 4px 24px; }
-    .more li { margin: 0; padding: 7px 0; border-bottom: 1px solid rgba(var(--d-ink),.05); font-size: 14.5px; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.layout{
+  --line:rgba(var(--sb-ink),.09);
+  --accent-soft:rgba(var(--sb-orange-rgb),.12);
+  --shadow:0 6px 20px rgba(0,0,0,calc(.24 * var(--sb-shadow-k)));
+  --header-height:64px;
+}
+.layout{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+.side{position:sticky;top:var(--header-height);align-self:start;max-height:calc(100vh - var(--header-height));overflow:auto;padding:32px 0 40px}
+.side h2{margin:22px 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sb-text-6);font-weight:600}
+.side h2:first-child{margin-top:0}
+.side a{display:block;padding:7px 12px;border-radius:8px;font-size:14px;color:var(--sb-text-6);border-left:2px solid transparent}
+.side a:hover{background:var(--sb-surface-2);color:var(--sb-text-1)}
+.side a.on{background:var(--accent-soft);color:var(--sb-orange);font-weight:600;border-left-color:var(--sb-orange-solid)}
+
+main{padding:48px 0 40px;min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sb-orange);font-weight:700}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.12;letter-spacing:-1px;margin:10px 0 14px}
+.lead{max-width:620px;color:var(--sb-text-5);font-size:18px;margin:0 0 24px}
+.lead a,.inl{color:var(--sb-orange);border-bottom:1px solid currentColor}
+
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px 0 0}
+.sc{padding:20px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.sc:hover{border-color:var(--sb-orange-solid);transform:translateY(-2px)}
+.sc .n{width:30px;height:30px;border-radius:9px;background:var(--sb-orange-solid);color:var(--sb-on-accent);display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:12px}
+.sc h2{margin:0 0 4px;font-size:17px}
+.sc p{margin:0;color:var(--sb-text-5);font-size:14px}
+
+.sec{margin-top:52px}
+.sec>.eyebrow{display:block;margin-bottom:6px}
+.sec h2{font-size:26px;letter-spacing:-.015em;margin:0 0 16px}
+.list{border:1px solid var(--line);border-radius:16px;background:var(--sb-surface);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:20px 22px;border-top:1px solid var(--line);transition:background .15s}
+.row:first-child{border-top:0}
+.row:hover{background:var(--sb-surface-2)}
+.row h3{margin:0;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.row h3 code{font-size:11.5px;font-weight:500;color:var(--sb-orange);background:var(--accent-soft);border:1px solid rgba(var(--sb-orange-rgb),.25);padding:2px 8px;border-radius:6px}
+.row p{grid-column:1;margin:0;color:var(--sb-text-5);font-size:14.5px}
+.tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--sb-surface-2);border:1px solid var(--line);color:var(--sb-text-6);font-weight:500}
+.arr{grid-row:1/4;grid-column:2;align-self:center;color:var(--sb-text-6);font-size:20px;transition:transform .15s,color .15s}
+.row:hover .arr{transform:translateX(4px);color:var(--sb-orange)}
+
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:52px}
+.note{padding:22px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);border-left:3px solid rgba(var(--sb-orange-rgb),.6)}
+.note h2{margin:0 0 6px;font-size:16px}
+.note p{margin:0;color:var(--sb-text-5);font-size:14.5px}
+.cta{margin-top:14px;padding:26px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{margin:0 0 4px;font-size:19px}
+.cta p{margin:0;color:var(--sb-text-5);font-size:14.5px}
+.btn{white-space:nowrap;padding:11px 20px;border-radius:10px;background:var(--sb-orange-solid);color:var(--sb-on-accent);font-weight:700;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:var(--sb-text-6);font-size:13px}
+
+/* ---------- Mobile & touch ---------- */
+.layout{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.row h3 code{overflow-wrap:anywhere}
+@media(hover:none){.sc:hover,.row:hover .arr{transform:none}.sc:hover{border-color:var(--line)}}
+@media(max-width:860px){
+  html{scroll-padding-top:138px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  /* sidebar becomes a sticky, swipeable pill bar under the header */
+  .side{position:sticky;top:var(--header-height);z-index:10;max-height:none;align-self:auto;
+    display:flex;gap:8px;min-width:0;overflow-x:auto;scroll-padding-inline:20px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin:0 calc(-1*max(20px,env(safe-area-inset-left,0px)));padding:10px max(20px,env(safe-area-inset-left,0px));
+    background:color-mix(in srgb,var(--sb-bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .side::-webkit-scrollbar{display:none}
+  .side h2{display:none}
+  .side a{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:40px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sb-surface);border-left-width:1px}
+  .side a.on{border-color:rgba(var(--sb-orange-rgb),.5);background:var(--accent-soft);color:var(--sb-orange)}
+  main{padding-top:28px}
+  .cta{flex-direction:column;align-items:stretch;text-align:left}
+  .btn{text-align:center;padding:14px 20px}
+}
+@media(max-width:560px){
+  .lead{font-size:16px}
+  .start{margin-top:28px}
+}
+@media(max-width:680px), (min-width:861px) and (max-width:960px){
+  .start{grid-template-columns:1fr;gap:10px}
+  .sc{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:16px}
+  .sc .n{grid-row:1/3;margin:0}
+  .sc p{font-size:13.5px}
+}
+@media(max-width:560px){
+  .sec{margin-top:40px}
+  .sec h2{font-size:22px}
+  .row{grid-template-columns:1fr;padding:16px 18px}
+  .arr{display:none}
+  .row h3{font-size:16px;gap:8px}
+  .row p{font-size:14px}
+  .notes{margin-top:40px}
+  .note,.cta{padding:18px}
+  footer{margin-top:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sc,.arr{transition:none}
+  .sc:hover,.row:hover .arr{transform:none}
+}
+.doc { overflow-wrap:anywhere; color:var(--sb-text-3); line-height:1.7 }
+.doc h1, .doc h2, .doc h3, .doc h4, .doc strong { color:var(--sb-text-1) }
+.doc > p:first-of-type { font-size:18px; color:var(--sb-text-5) }
+.doc a { color:var(--sb-orange) }
+.doc a:not(.eyebrow) { text-decoration:underline; text-underline-offset:3px }
+.chapter {
+    margin-top:22px; padding:clamp(20px,3vw,32px);
+    background:var(--sb-surface); border:1px solid var(--line); border-radius:16px;
+}
+.chapter > :first-child { margin-top:0 }
+.chapter > :last-child { margin-bottom:0 }
+.chapter h2 { font-size:clamp(21px,3vw,26px); letter-spacing:-.015em; line-height:1.3; margin-bottom:16px }
+.doc h3, .doc h4 { margin:24px 0 8px; line-height:1.4 }
+.doc ul, .doc ol { padding-inline-start:22px }
+.doc li + li { margin-top:6px }
+.doc li::marker { color:var(--sb-orange) }
+.doc code { font: .88em/1.6 ui-monospace,Menlo,monospace }
+.doc :not(pre) > code { background:var(--sb-surface-2); border:1px solid var(--line); border-radius:6px; padding:1px 4px }
+.doc pre, .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:18px 0 }
+.doc pre { padding:16px; background:var(--sb-bg-deep); font-size:15px }
+.doc table { border-collapse:collapse; width:100%; min-width:32rem; font-size:14px; overflow-wrap:normal }
+.doc th, .doc td { text-align:start; padding:10px 14px; vertical-align:top }
+.doc th { background:var(--sb-surface-2); color:var(--sb-text-1) }
+.doc td { border-top:1px solid var(--line) }
+.doc blockquote { margin:18px 0; padding-inline-start:16px; border-inline-start:3px solid var(--sb-orange-solid) }
+.doc hr { border:0; border-top:1px solid var(--line) }
+.doc img { max-width:100%; height:auto }
+.doc .faq { margin-top:28px }
+.doc + .cta { margin-top:32px }
+.doc + .cta .btn { white-space:normal }
+@media(max-width:560px){
+    .doc { font-size:15px }
+    .doc > p:first-of-type { font-size:16px }
+    .chapter { padding:16px }
+}
     </style>
+
 </head>
 <body>
-    <div class="wrap">
-        <nav class="top">
-            <a class="brand" href="/">SecureBit.chat</a>
-            <a href="/docs/">Documentation</a>
-            <a href="https://github.com/SecureBitChat/securebit-chat" rel="noopener">GitHub</a>
-            <span class="here">Cryptography</span>
-        </nav>
+    <header class="sb-public">
+    <div class="sb-row">
+        <a class="sb-home" href="/">
+            <img width="36" height="36" src="/logo/securebit-mark.svg" alt="">
+            <span><span class="sb-word">SecureBit <bdi>v6.9.0</bdi></span><span class="sb-tag">End-to-end encrypted</span></span>
+        </a>
+        <details class="sb-language">
+            <summary aria-label="Language">EN<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div><small>Documentation is in English. Open SecureBit in</small><a href="/" data-lang="en" hreflang="en" lang="en"><bdi>English</bdi></a><a href="/de/" data-lang="de" hreflang="de" lang="de"><bdi>Deutsch</bdi></a><a href="/fr/" data-lang="fr" hreflang="fr" lang="fr"><bdi>Français</bdi></a><a href="/es/" data-lang="es" hreflang="es" lang="es"><bdi>Español</bdi></a><a href="/uk/" data-lang="uk" hreflang="uk" lang="uk"><bdi>Українська</bdi></a><a href="/ru/" data-lang="ru" hreflang="ru" lang="ru"><bdi>Русский</bdi></a><a href="/zh/" data-lang="zh" hreflang="zh-Hans" lang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ko/" data-lang="ko" hreflang="ko" lang="ko"><bdi>한국어</bdi></a><a href="/hi/" data-lang="hi" hreflang="hi" lang="hi"><bdi>हिन्दी</bdi></a><a href="/ar/" data-lang="ar" hreflang="ar" lang="ar"><bdi>العربية</bdi></a><a href="/he/" data-lang="he" hreflang="he" lang="he"><bdi>עברית</bdi></a><a href="/fa/" data-lang="fa" hreflang="fa" lang="fa"><bdi>فارسی</bdi></a><a href="/ur/" data-lang="ur" hreflang="ur" lang="ur"><bdi>اردو</bdi></a></div>
+        </details>
+        <details class="sb-theme" hidden>
+            <summary aria-label="Theme"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17.5v3"/></svg><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div><button type="button" data-mode="system"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17.5v3"/></svg>System</button><button type="button" data-mode="light"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>Light</button><button type="button" data-mode="dark"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg>Dark</button></div>
+        </details>
+    </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Documentation navigation">
+    <h2>Start</h2>
+    <a href="/docs/">Overview</a>
+    <a href="/docs/faq/">FAQ</a>
+    <h2>Concepts</h2>
+    <a href="/docs/architecture/">Architecture</a>
+    <a class="on" aria-current="page" href="/docs/cryptography/">Encryption</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <h2>Operate</h2>
+    <a href="/docs/configuration/">Configuration</a>
+    <a href="/docs/calls/">Voice and video calls</a>
+    <h2>Develop</h2>
+    <a href="/docs/api/">API notes</a>
+    <a href="/docs/contributing/">Contributing</a>
+    <h2>Legal</h2>
+    <a href="/docs/use-policy/">Use policy</a>
+    <a href="https://github.com/SecureBitChat/securebit-chat/blob/main/SECURITY.md">Security policy ↗</a>
+  </nav>
+
+  <main>
+
+    <article class="doc">
+        <a class="eyebrow" href="/docs/">Documentation</a>
         <h1>Cryptography</h1>
-        <p>Everything here runs in the browser on the Web Crypto API. There are no
-        hand-rolled primitives. What is written by hand is the composition: the key
+        <p>Everything here runs in the browser on the Web Crypto API, except ML-KEM, which
+        Web Crypto does not offer yet and which comes from <code>@noble/post-quantum</code>. There
+        are no hand-rolled primitives. What is written by hand is the composition: the key
         schedule, the ratchet, the verification flow and the framing, and that is what
         this document describes.</p>
         <div class="tablewrap"><table>
@@ -153,7 +242,7 @@
         </thead>
         <tbody><tr>
         <td>Release</td>
-        <td>v6.8.15</td>
+        <td>v6.9.0</td>
         </tr>
         <tr>
         <td>Protocol version</td>
@@ -163,8 +252,13 @@
         <td>Ratchet wire version</td>
         <td>1</td>
         </tr>
+        <tr>
+        <td>Post-quantum extension</td>
+        <td>1 (ML-KEM-1024)</td>
+        </tr>
         </tbody></table></div>
-        <h2 id="primitives">Primitives</h2>
+
+<section class="chapter"><h2 id="primitives">Primitives</h2>
         <div class="tablewrap"><table>
         <thead>
         <tr>
@@ -175,6 +269,10 @@
         <tbody><tr>
         <td>Key agreement</td>
         <td>ECDH P-384, falling back to P-256 if the browser refuses P-384</td>
+        </tr>
+        <tr>
+        <td>Post-quantum key encapsulation</td>
+        <td>ML-KEM-1024 (FIPS 203), combined with ECDH</td>
         </tr>
         <tr>
         <td>Signatures</td>
@@ -199,8 +297,8 @@
         </tbody></table></div>
         <p>Session keys are non-extractable <code>CryptoKey</code> handles. The exceptions are the
         values a ratchet has to chain itself, which Web Crypto cannot do behind an opaque
-        handle; those are raw bytes and are overwritten when finished with.</p>
-        <h2 id="session-establishment">Session establishment</h2>
+        handle; those are raw bytes and are overwritten when finished with.</p></section>
+<section class="chapter"><h2 id="session-establishment">Session establishment</h2>
         <p>A session begins with one ECDH exchange. The public keys do <strong>not</strong> travel in the
         invitation — they are sent over the data channel once it opens, and are checked
         against a 16-byte commitment carried in the invitation before they are parsed or
@@ -244,8 +342,68 @@
         SHA-512 of the handshake transcript — both invitations byte for byte, and both
         key blobs, each length-prefixed. That has two consequences: the salt cannot be
         steered by either side alone, and every key in the schedule is bound to both DTLS
-        fingerprints and every ICE candidate that was exchanged.</p>
-        <h2 id="verification">Verification</h2>
+        fingerprints and every ICE candidate that was exchanged.</p></section>
+<section class="chapter"><h2 id="post-quantum-key-exchange">Post-quantum key exchange</h2>
+        <p>The classical exchange above has one weakness that matters for a messenger: a
+        recording of the handshake is enough for anyone who can later run Shor&#39;s
+        algorithm to recover the ECDH secret, and with it every message in the session.
+        To close that, the session also runs ML-KEM-1024, and the keys depend on both
+        exchanges. A recording now opens nothing unless both P-384 and ML-KEM are broken.</p>
+        <h3 id="exchange">Exchange</h3>
+        <ol>
+        <li>Each side generates a fresh ML-KEM-1024 key pair for the session and sends the
+        encapsulation key (1568 bytes) in the <code>pq</code> field of its <code>key_blob</code> frame:
+        <code>{ type: &quot;key_blob&quot;, v: 2, blob, pq: { v: 1, ek } }</code>.</li>
+        <li>When a side has read the peer&#39;s <code>key_blob</code> and both carried <code>pq</code>, it
+        encapsulates to the peer&#39;s key and sends <code>{ type: &quot;key_kem&quot;, v: 1, ct }</code>.</li>
+        <li>Each side decapsulates the ciphertext addressed to it and wipes its secret key.</li>
+        </ol>
+        <p>Both sides encapsulate, not just one. The answer descriptor&#39;s commitment is fixed
+        before the offerer&#39;s ML-KEM key exists, so a one-way exchange would leave half of
+        the result outside anything the two sides agreed on in advance. With two
+        encapsulations each side contributes a secret the other cannot choose.</p>
+        <h3 id="key-schedule">Key schedule</h3>
+        <p>The transcript is extended with the label <code>sbq2/pq/v1\0</code> and, each with a 4-byte
+        length prefix, the offerer&#39;s encapsulation key, the answerer&#39;s, the ciphertext
+        the offerer produced and the one the answerer produced. The session salt, the
+        identity signatures and the safety code are all computed over this extended
+        transcript. The HKDF input becomes</p>
+        <pre><code>ECDH secret (32) ‖ secret encapsulated by the offerer (32) ‖ secret encapsulated by the answerer (32)
+        </code></pre>
+        <p>and everything derived from it changes accordingly: message, MAC and metadata
+        keys, the key fingerprint, and the Double Ratchet root. This concatenation is
+        the combiner TLS 1.3 and X-Wing use; it is sound here because the salt hashes a
+        transcript that contains every encapsulation key and ciphertext.</p>
+        <h3 id="negotiation-and-older-clients">Negotiation and older clients</h3>
+        <p>ML-KEM runs only when both <code>key_blob</code> frames carry a <code>pq</code> field of a version
+        both understand. Both sides apply that rule to the same two frames, so they
+        cannot disagree. A client released before v6.9.0 ignores the field and never
+        receives a <code>key_kem</code> frame, and the session is classical. The security report
+        shows which kind the current session is.</p>
+        <p>The encapsulation key is not inside the descriptor commitment. Adding it would
+        change the key blob format, and every earlier client rejects an unknown blob
+        version, so a new invitation could not reach an old app. It is bound instead the
+        way everything after the commitment is: it travels inside the DTLS channel the
+        user authenticated by scanning the code, and it is part of the signed transcript
+        and of the safety code. Stripping the <code>pq</code> field in transit would take
+        rewriting DTLS traffic in real time.</p>
+        <p>For people who want no classical fallback, Network settings has &quot;Require
+        post-quantum encryption&quot;, which refuses a session where the peer did not offer
+        ML-KEM.</p>
+        <h3 id="what-it-does-not-cover">What it does not cover</h3>
+        <ul>
+        <li><strong>An attacker with a quantum computer during the handshake.</strong> The identity keys
+        and the DTLS certificate are still ECDSA, and the safety code rests on ECDH.
+        This edition protects recorded traffic, not a live quantum attack.</li>
+        <li><strong>Calls.</strong> Audio and video use DTLS-SRTP, which the browser negotiates with
+        classical ECDHE. Messages and files are protected; calls are not, yet.</li>
+        <li><strong>Recovery after a device compromise.</strong> The ratchet&#39;s continuous re-keying is
+        still ECDH only. A post-quantum ratchet step is the next stage.</li>
+        </ul>
+        <p>ML-KEM secret keys are raw bytes in JavaScript, since there is no non-extractable
+        handle for them; they are overwritten as soon as decapsulation finishes, as are
+        both shared secrets once the keys are derived.</p></section>
+<section class="chapter"><h2 id="verification">Verification</h2>
         <p>Both peers compute the same safety code with HKDF-SHA256, using the raw ECDH
         shared secret as input material and the SHA-256 of the handshake transcript as
         salt. The transcript covers <strong>both invitations verbatim</strong> — version byte, flags,
@@ -275,8 +433,8 @@
         <p>Verification is also a gate rather than a label. Before it completes, the session
         declines to act on control messages from the peer: reconnection signalling, call
         setup, message deletion and delivery receipts. The verification exchange itself is
-        the deliberate exception, since it necessarily runs first.</p>
-        <h2 id="forward-secrecy">Forward secrecy</h2>
+        the deliberate exception, since it necessarily runs first.</p></section>
+<section class="chapter"><h2 id="forward-secrecy">Forward secrecy</h2>
         <p>The session keys above would last the whole conversation on their own. The Double
         Ratchet, implemented in <code>src/crypto/DoubleRatchet.js</code>, replaces them for message
         traffic so that protection does not rest on a single set of keys.</p>
@@ -361,31 +519,31 @@
         <p>The fallback is deliberate. With no server there is no way to update both ends at
         once, and a one-sided ratchet decrypts nothing. The security panel reports which
         of the two is in force for the current connection rather than what the client is
-        capable of.</p>
-        <h2 id="message-protection-on-the-static-path">Message protection on the static path</h2>
+        capable of.</p></section>
+<section class="chapter"><h2 id="message-protection-on-the-static-path">Message protection on the static path</h2>
         <p>Messages encrypted with the session keys carry their metadata (identifier,
         timestamp, sequence number, original length) encrypted separately under the
         metadata key, and the whole payload is covered by an HMAC. Sequence numbers are
         checked against a sliding window: a number behind the expected one is rejected as
         a replay, and a gap beyond the window is rejected as well.</p>
         <p>Payloads are padded to a 16-byte boundary with random bytes, with the true length
-        carried in the encrypted metadata.</p>
-        <h2 id="rendering">Rendering</h2>
+        carried in the encrypted metadata.</p></section>
+<section class="chapter"><h2 id="rendering">Rendering</h2>
         <p>Decrypted text is sanitized with DOMPurify configured to allow no tags and no
         attributes at all, then rendered through React text nodes. Fenced code blocks are
         tokenised by Prism, which escapes its input before highlighting and never
         evaluates it. The content security policy permits no inline or remote scripts.</p>
         <p>Chat content reaches the interface through one authenticated path. Frames that
         are not authenticated are rejected rather than displayed, so nothing can appear
-        in a conversation that did not come from the peer holding the session keys.</p>
-        <h2 id="local-storage">Local storage</h2>
+        in a conversation that did not come from the peer holding the session keys.</p></section>
+<section class="chapter"><h2 id="local-storage">Local storage</h2>
         <p>Sensitive IndexedDB metadata is stored in encrypted envelopes. Legacy plaintext
         records remain readable through a migration path and are rewritten encrypted when
         next accessed. Corrupted encrypted metadata fails closed.</p>
         <p>The master key for persistent storage is derived from a password with PBKDF2 and
         is non-extractable. The application supplies the password interface; there is no
-        browser dialog fallback.</p>
-        <h2 id="memory-handling">Memory handling</h2>
+        browser dialog fallback.</p></section>
+<section class="chapter"><h2 id="memory-handling">Memory handling</h2>
         <p>Values that can be overwritten are overwritten: the ECDH output, HKDF
         intermediates, the ratchet root and chain keys, and retained message keys.</p>
         <p>Values that cannot be overwritten are documented rather than reported as cleared.
@@ -394,8 +552,8 @@
         all, so dropping the handle is the only available action and non-extractability is
         what protects it. Functions that cannot wipe say so in their logs instead of
         reporting success, because a cleanup path that reports work it did not do is
-        worse than one that reports nothing.</p>
-        <h2 id="groups">Groups</h2>
+        worse than one that reports nothing.</p></section>
+<section class="chapter"><h2 id="groups">Groups</h2>
         <p>A group owns no transport and no key of its own. Every byte it sends leaves over
         one of the pairwise sessions described above, already ratcheted and already
         authenticated by that session. There is no shared group key, so there is nothing
@@ -484,25 +642,18 @@
         prompting once per member — would be seven prompts for one decision and would
         train users to accept them. A single capture is opened when the user joins,
         shared across every leg, and stopped when the call, the group or the tab ends;
-        no leg may stop a capture it borrowed.</p>
-        <h2 id="scope">Scope</h2>
-        <p>This describes the browser implementation as it stands in v6.8.15. It is not a
-        substitute for independent cryptographic review.</p>
-
-        <nav class="more">
-            <h2>More documentation</h2>
-            <ul>
-                <li><a href="/docs/">Documentation</a></li>
-                <li><a href="/docs/faq/">Frequently asked questions</a></li>
-                <li><a href="/docs/architecture/">Architecture</a></li>
-                <li><a href="/docs/descriptor-sbq2/">SBQ2 — connection descriptor v2</a></li>
-                <li><a href="/docs/configuration/">Configuration</a></li>
-                <li><a href="/docs/calls/">Voice and video calls</a></li>
-                <li><a href="/docs/api/">API Notes</a></li>
-                <li><a href="/docs/contributing/">Contributing</a></li>
-                <li><a href="/docs/use-policy/">Use policy and limitations</a></li>
-            </ul>
-        </nav>
+        no leg may stop a capture it borrowed.</p></section>
+<section class="chapter"><h2 id="scope">Scope</h2>
+        <p>This describes the browser implementation as it stands in v6.9.0. It is not a
+        substitute for independent cryptographic review.</p></section>
+    </article>
+    <div class="cta">
+        <a class="inl" href="/docs/">All documentation</a>
+        <a class="btn" href="/docs/faq/">Open FAQ →</a>
     </div>
+    <footer>Documentation is available in English.</footer>
+  </main>
+</div>
+
 </body>
 </html>

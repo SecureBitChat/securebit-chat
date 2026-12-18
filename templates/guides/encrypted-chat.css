@@ -1,0 +1,45 @@
+.screens { display: grid; gap: 10px }
+.screen { background: var(--sb-bg-deep); border: 1px solid rgba(var(--sb-ink),.07); border-radius: 12px; padding: 12px 14px 14px }
+.who { display: block; font-size: 12px; font-weight: 600; color: var(--sb-text-7); margin-bottom: 8px }
+.code { display: flex; gap: 5px }
+.code i { flex: 1; text-align: center; font: 600 clamp(19px,2.6vw,27px)/1 ui-monospace,Menlo,monospace; color: var(--sb-text-1); padding: 12px 0; border-radius: 8px; background: var(--sb-surface); border: 1px solid rgba(var(--sb-ink),.09) }
+.code i:nth-child(4) { margin-inline-start: 8px }
+.demo:has(input:checked) .code i:last-child { border-color: var(--sb-red); color: var(--sb-red); background: color-mix(in srgb,var(--sb-red) 13%,var(--sb-surface)) }
+.demo .ask { font-weight: 700; color: var(--sb-text-1); margin: 18px 0 10px }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.choice label { display: flex; position: relative; cursor: pointer }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.choice span { display: grid; place-items: center; width: 100%; text-align: center; font-weight: 600; font-size: 14px; line-height: 1.4; padding: 11px 8px; min-height: 46px; border-radius: 10px; border: 1px solid rgba(var(--sb-ink),.13) }
+.choice label:hover span { background: rgba(var(--sb-ink),.04) }
+.choice input:focus-visible + span { outline: 2px solid var(--sb-orange); outline-offset: 3px }
+.choice input:checked + span { border-color: currentColor; color: var(--sb-red) }
+.choice input[value=no]:checked + span { color: var(--sb-green) }
+.result { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 14px }
+.choice:has([value=yes]:checked) + div .wrong { display: block; background: color-mix(in srgb,var(--sb-red) 12%,transparent) }
+.choice:has([value=no]:checked) + div .correct { display: block; background: color-mix(in srgb,var(--sb-green) 12%,transparent) }
+.result b { color: var(--sb-text-1) }
+
+.o path { stroke: var(--sb-orange); stroke-width: 4 }
+.art .gf { fill: var(--sb-green); opacity: .25 }
+.split figure { background: var(--sb-bg-deep); border-radius: 12px; padding: 24px 16px 18px }
+figure svg .fillc { fill: var(--sb-surface) }
+.rl { stroke: var(--sb-red); stroke-width: 2; stroke-dasharray: 5 6; fill: none }
+.rs { fill: color-mix(in srgb,var(--sb-red) 14%,transparent); stroke: var(--sb-red); stroke-width: 1.5 }
+.rl2 { stroke: var(--sb-red); stroke-width: 3; stroke-linecap: round }
+figure text { fill: var(--sb-text-3); font: 600 13px Inter,system-ui,sans-serif; text-anchor: middle }
+figure text.mono { font: 600 19px ui-monospace,Menlo,monospace; fill: var(--sb-text-1) }
+figure .bad { fill: var(--sb-red) }
+figure text.cap { fill: var(--sb-text-7); font-weight: 500; font-size: 13px }
+figcaption { text-align: center; font-size: 13px; color: var(--sb-text-7); margin-top: 10px }
+
+@media (max-width: 900px) {
+    .split figure { max-width: 500px; width: 100%; justify-self: center }
+}
+@media (max-width: 600px) {
+    .screen { padding: 10px }
+    .code { gap: 3px }
+    .code i:nth-child(4) { margin-inline-start: 5px }
+    .split figure { padding: 12px 4px }
+    .choice { gap: 6px }
+    .choice span { padding-inline: 4px }
+}

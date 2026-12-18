@@ -1,0 +1,36 @@
+.guest .wrap { gap: clamp(28px,4vw,56px) }
+.guest h1 { font-size: clamp(35px,4.2vw,54px) }
+.demo .demo-head { margin: 0 0 14px }
+.tabs span { line-height: 1.35; font-size: 12.5px }
+.lane li { font-size: 14.5px }
+.delivery .sub { margin-bottom: 32px }
+.guide-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+.lane { padding: 26px; --dot: var(--sb-orange-solid) }
+.lane + .lane { --dot: rgb(var(--sb-blue-rgb)) }
+.lane h3 { margin: 0 0 16px }
+.lane li { position: relative; padding-inline-start: 30px }
+.lane li:not(:last-child) { padding-bottom: 18px }
+.lane li::before { content: ""; position: absolute; inset-inline-start: 3px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--dot) }
+.lane li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 8px; top: 21px; bottom: 1px; width: 1px; background: rgba(var(--sb-ink),.14) }
+.lane b { display: block; color: var(--sb-text-1) }
+.delivery > a { display: inline-block; margin-top: 18px }
+.compare .checked { font-size: 13px; color: var(--muted); margin-top: 14px }
+main .sources { width: min(1072px,100% - 32px); margin: -32px auto 56px; padding: 0; border: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; font-size: 13.5px; color: var(--muted) }
+@media(max-width:900px) {
+    .guest .wrap,.guide-body { grid-template-columns: 1fr }
+    main .wrap:not(.faq) { max-width: 640px }
+    .guest { padding-top: 44px }
+    .actions .button { width: auto }
+}
+@media(max-width:600px) {
+    main .wrap:not(.faq) { width: calc(100% - 32px) }
+    main section { padding-block: 32px }
+    .guest { padding-block: 36px 32px }
+    .guest .lead { font-size: 16px }
+    .actions a,.actions .button { width: 100%; padding-inline: 12px }
+    .demo { padding: 14px }
+    .tabs { gap: 2px; padding: 4px }
+    .tabs span { font-size: 12px; padding-inline: 2px }
+    .lane { padding: 20px }
+    main .sources { flex-direction: column; margin: -16px auto 40px; gap: 10px }
+}

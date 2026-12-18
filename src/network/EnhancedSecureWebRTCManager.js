@@ -1,3 +1,5 @@
+import { prepareHostedIce } from './turnCredentials.js';
+import { audioPrefix, createAudioCall, verifiedAudio } from './sframe/audioCall.js';
 // Import EnhancedSecureFileTransfer
 import { EnhancedSecureFileTransfer } from '../transfer/EnhancedSecureFileTransfer.js';
 
@@ -37,6 +39,15 @@ import {
     computeTranscriptSas,
     verifyBlobCommitment,
 } from './descriptor/keyexchange.js';
+import {
+    PQ_KEM,
+    generateKemKeyPair,
+    encapsulate as pqEncapsulate,
+    decapsulate as pqDecapsulate,
+    extendTranscriptPq,
+    parsePeerPqField,
+    wipePqSecret,
+} from '../crypto/pqKem.js';
 
 // MUTEX SYSTEM FIXES - RESOLVING MESSAGE DELIVERY ISSUES
 // ============================================
@@ -229,6 +240,10 @@ class EnhancedSecureWebRTCManager {
         // commitment covers, KEY_PROOF the signature over the transcript.
         KEY_BLOB: 'key_blob',
         KEY_PROOF: 'key_proof',
+        // Hybrid post-quantum sessions add one more: the ML-KEM ciphertext each
+        // side encapsulates to the other's key. Sent only to a peer whose
+        // key_blob advertised ML-KEM, so an older client never receives it.
+        KEY_KEM: 'key_kem',
 
         // Fake traffic
         FAKE: 'fake'
@@ -274,6 +289,28 @@ class EnhancedSecureWebRTCManager {
     // proof. Generous next to the ~1 s a handshake actually needs, tight enough
     // that a peer that never sends its blob does not hang the UI indefinitely.
     static SBQ2_KEY_EXCHANGE_TIMEOUT_MS = 15000;
+
+    // ── POST-QUANTUM ROLLBACK SWITCH ───────────────────────────────────────
+    // false stops us OFFERING ML-KEM: our key_blob goes out without the `pq`
+    // field and every session is classical. Receiving is unaffected — a peer that
+    // offers it is simply answered classically.
+    static PQ_KEM_ENABLED = true;
+
+    // localStorage key for "refuse sessions without post-quantum protection".
+    // Off by default while older clients are still in circulation.
+    static PQ_REQUIRED_PREF_KEY = 'securebit.requirePostQuantum';
+
+    static isPostQuantumRequired() {
+        try { return localStorage.getItem(EnhancedSecureWebRTCManager.PQ_REQUIRED_PREF_KEY) === '1'; }
+        catch (_) { return false; }
+    }
+
+    static setPostQuantumRequired(on) {
+        try {
+            if (on) localStorage.setItem(EnhancedSecureWebRTCManager.PQ_REQUIRED_PREF_KEY, '1');
+            else localStorage.removeItem(EnhancedSecureWebRTCManager.PQ_REQUIRED_PREF_KEY);
+        } catch (_) { /* storage unavailable: the setting just does not persist */ }
+    }
 
     static PROTOCOL_VERSION = '4.1';
     // Double Ratchet wire version. Bump only on an incompatible ratchet change;
@@ -334,6 +371,7 @@ class EnhancedSecureWebRTCManager {
                 useRandomHeaders: config.antiFingerprinting?.useRandomHeaders ?? false
             },
             webrtc: {
+                sframeAudio: config.webrtc?.sframeAudio === true,
                 // `privacyMode` is canonical; `relayOnly` remains a
                 // backward-compatible input alias at construction time.
                 privacyMode: config.webrtc?.privacyMode
@@ -1655,7 +1693,7 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
                 this._secureLog('info', '🧹 Emergency: Packet buffer cleared');
             }
             
-            // 9. Enhanced memory cleanup with quantum-resistant patterns
+            // 9. Memory manager cleanup
             this._secureMemoryManager.isCleaning = true;
             this._secureMemoryManager.cleanupQueue.length = 0;
             this._secureMemoryManager.memoryStats.lastCleanup = Date.now();
@@ -3499,6 +3537,7 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
             // and therefore genuinely wipeable — root key, chain keys and every
             // retained key for a message that never arrived.
             if (this._ratchet) {
+                this._protectedAudio?.end(false);
                 try { this._ratchet.destroy(); } catch (_) {}
                 this._ratchet = null;
             }
@@ -4086,6 +4125,14 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
         }
         
         this.isVerified = verified;
+        this._mutualAudioSas = verified && verificationMethod === 'MUTUAL_SAS_CONFIRMED' &&
+            this._localAudioSas === this._sbq2 ? this._sbq2 : null;
+        if (!verified) this._protectedAudio?.end(false);
+        // The ratchet responder has no sending chain until the first encrypted
+        // frame. Prime it only after mutual SAS, never with static message keys.
+        if (this._config?.webrtc?.sframeAudio && this._mutualAudioSas && verifiedAudio(this)) {
+            this._sendAudioControl(this._ratchet, {type:'ready', data:{}}).catch(() => {});
+        }
         
         if (verified) {
             this.onStatusChange('connected');
@@ -4735,6 +4782,16 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
                 proofVerified: false,
                 keysDerived: false,
                 pendingProof: null,      // proof that arrived before the transcript existed
+                // Post-quantum half (src/crypto/pqKem.js). `pq` is null until the
+                // peer's key_blob has been read, then true or false for good.
+                pq: null,
+                kemPair: null,           // { encapsulationKey, decapsulationKey }
+                peerEk: null,
+                localCt: null,           // what we encapsulated to the peer
+                remoteCt: null,          // what the peer encapsulated to us
+                localSecret: null,       // secret inside localCt
+                remoteSecret: null,      // secret inside remoteCt
+                pendingKem: null,        // key_kem that overtook the peer's key_blob
                 completed: false,
                 timer: null,
                 startedAt: 0,
@@ -4866,14 +4923,21 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
         }, EnhancedSecureWebRTCManager.SBQ2_KEY_EXCHANGE_TIMEOUT_MS);
 
         try {
-            this.dataChannel.send(JSON.stringify({
+            const frame = {
                 type: EnhancedSecureWebRTCManager.MESSAGE_TYPES.KEY_BLOB,
                 v: 2,
-                blob: window.EnhancedSecureCryptoUtils.arrayBufferToBase64(st.localBlob.buffer.slice(
-                    st.localBlob.byteOffset, st.localBlob.byteOffset + st.localBlob.byteLength)),
-            }));
+                blob: this._bytesToBase64(st.localBlob),
+            };
+            // The ML-KEM key rides next to the blob, not inside it: the blob's
+            // format is what the commitment and every older client's strict
+            // parser cover, and an older client ignores a field it does not read.
+            if (EnhancedSecureWebRTCManager.PQ_KEM_ENABLED) {
+                st.kemPair = generateKemKeyPair();
+                frame.pq = { v: PQ_KEM.VERSION, ek: this._bytesToBase64(st.kemPair.encapsulationKey) };
+            }
+            this.dataChannel.send(JSON.stringify(frame));
             st.blobSent = true;
-            this._secureLog('info', 'SBQ2 key blob sent', { bytes: st.localBlob.length });
+            this._secureLog('info', 'SBQ2 key blob sent', { bytes: st.localBlob.length, pq: !!frame.pq });
         } catch (error) {
             this._sbq2Abort('blob_send_failed',
                 'The secure handshake could not be sent. Please try connecting again.');
@@ -4928,7 +4992,64 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
                 st.peerEcdsaKey = await crypto.subtle.importKey(
                     'spki', blob.ecdsaSpki, { name: 'ECDSA', namedCurve: 'P-384' }, false, ['verify']);
 
-                await this._sbq2CompleteExchange();
+                // Post-quantum negotiation. Both sides apply the same rule to
+                // the same two frames — ML-KEM runs iff both key_blobs carried
+                // it — so they cannot disagree about whether it is on.
+                const peerEk = parsePeerPqField(parsed.pq,
+                    (b64) => new Uint8Array(window.EnhancedSecureCryptoUtils.base64ToArrayBuffer(b64)));
+                st.pq = !!(peerEk && st.kemPair);
+                if (!st.pq) {
+                    if (st.kemPair) { wipePqSecret(st.kemPair.decapsulationKey); st.kemPair = null; }
+                    if (EnhancedSecureWebRTCManager.isPostQuantumRequired()) {
+                        this._sbq2Abort('pq_required',
+                            'The other app does not support post-quantum encryption, and your settings require it. Ask them to update, or turn the requirement off.');
+                        return;
+                    }
+                    if (st.pendingKem) {
+                        this._sbq2Abort('unexpected_kem',
+                            'The other side sent an unexpected handshake. The connection has been closed for safety.');
+                        return;
+                    }
+                    await this._sbq2CompleteExchange();
+                    return;
+                }
+
+                st.peerEk = peerEk;
+                const { ciphertext, sharedSecret } = pqEncapsulate(peerEk);
+                st.localCt = ciphertext;
+                st.localSecret = sharedSecret;
+                this.dataChannel.send(JSON.stringify({
+                    type: T.KEY_KEM,
+                    v: PQ_KEM.VERSION,
+                    ct: this._bytesToBase64(ciphertext),
+                }));
+
+                if (st.pendingKem) {
+                    const held = st.pendingKem;
+                    st.pendingKem = null;
+                    await this._sbq2AcceptKem(held);
+                }
+                return;
+            }
+
+            if (parsed.type === T.KEY_KEM) {
+                const ct = new Uint8Array(window.EnhancedSecureCryptoUtils.base64ToArrayBuffer(String(parsed.ct || '')));
+                if (st.pq === null) {
+                    // The peer read our blob before we finished reading theirs.
+                    if (st.pendingKem) {
+                        this._sbq2Abort('duplicate_kem',
+                            'The secure handshake was sent twice. The connection has been closed for safety.');
+                        return;
+                    }
+                    st.pendingKem = ct;
+                    return;
+                }
+                if (st.pq !== true) {
+                    this._sbq2Abort('unexpected_kem',
+                        'The other side sent an unexpected handshake. The connection has been closed for safety.');
+                    return;
+                }
+                await this._sbq2AcceptKem(ct);
                 return;
             }
 
@@ -4952,6 +5073,26 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
         }
     }
 
+    /** Decapsulate the peer's ML-KEM ciphertext, then close the handshake. */
+    async _sbq2AcceptKem(ct) {
+        const st = this._sbq2State();
+        if (st.remoteCt) {
+            this._sbq2Abort('duplicate_kem',
+                'The secure handshake was sent twice. The connection has been closed for safety.');
+            return;
+        }
+        st.remoteCt = ct;
+        // Decapsulation wipes the secret key; it is single-use.
+        st.remoteSecret = pqDecapsulate(ct, st.kemPair.decapsulationKey);
+        await this._sbq2CompleteExchange();
+    }
+
+    /** Base64 of exactly the bytes a view covers, not its whole buffer. */
+    _bytesToBase64(bytes) {
+        return window.EnhancedSecureCryptoUtils.arrayBufferToBase64(
+            bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+    }
+
     /**
      * Both blobs are in hand and verified: define the transcript, derive
      * everything from it, and prove possession of the identity key.
@@ -4959,6 +5100,8 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
     async _sbq2CompleteExchange() {
         const st = this._sbq2State();
         if (st.keysDerived || !st.remoteBlob || !st.localBlob) return;
+        // A hybrid session closes only when both ML-KEM secrets exist.
+        if (st.pq === true && (!st.localSecret || !st.remoteSecret)) return;
 
         // Ratchet capability is IMPLIED by the format, not advertised in it.
         //
@@ -4979,6 +5122,20 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
             offerBlob: isOffer ? st.localBlob : st.remoteBlob,
             answerBlob: isOffer ? st.remoteBlob : st.localBlob,
         });
+        let pqSecrets = null;
+        if (st.pq === true) {
+            const localEk = st.kemPair.encapsulationKey;
+            st.transcript = extendTranscriptPq(st.transcript, {
+                offerEk: isOffer ? localEk : st.peerEk,
+                answerEk: isOffer ? st.peerEk : localEk,
+                offerCt: isOffer ? st.localCt : st.remoteCt,
+                answerCt: isOffer ? st.remoteCt : st.localCt,
+            });
+            pqSecrets = {
+                offer: isOffer ? st.localSecret : st.remoteSecret,
+                answer: isOffer ? st.remoteSecret : st.localSecret,
+            };
+        }
 
         // The salt is derived, never sent. That binds every session key to both
         // DTLS fingerprints and every candidate in both descriptors.
@@ -4987,8 +5144,17 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
         this.peerPublicKey = st.peerEcdhKey;
         this.peerECDHPublicKey = st.peerEcdhKey;
 
-        const derivedKeys = await window.EnhancedSecureCryptoUtils.deriveSharedKeys(
-            this.ecdhKeyPair.privateKey, st.peerEcdhKey, this.sessionSalt);
+        let derivedKeys;
+        try {
+            derivedKeys = await window.EnhancedSecureCryptoUtils.deriveSharedKeys(
+                this.ecdhKeyPair.privateKey, st.peerEcdhKey, this.sessionSalt,
+                pqSecrets ? { pqSecrets } : {});
+        } finally {
+            wipePqSecret(st.localSecret);
+            wipePqSecret(st.remoteSecret);
+            st.localSecret = st.remoteSecret = null;
+        }
+        this.securityFeatures.hasPostQuantumKeyExchange = st.pq === true;
 
         await this._setEncryptionKeys(
             derivedKeys.messageKey, derivedKeys.macKey, derivedKeys.metadataKey, derivedKeys.fingerprint);
@@ -5049,6 +5215,7 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
 
         this._secureLog('info', 'SBQ2 in-band key exchange complete', {
             elapsedMs: Date.now() - st.startedAt,
+            postQuantum: st.pq === true,
             ratchetActive: this.isRatchetActive?.() === true,
         });
 
@@ -8501,6 +8668,8 @@ async processMessage(data) {
     _clearVerificationStates() {
         try {
             
+            this._protectedAudio?.end(false);
+            this._mutualAudioSas = this._localAudioSas = null;
             // Clear verification states
             this.localVerificationConfirmed = false;
             this.remoteVerificationConfirmed = false;
@@ -8711,7 +8880,7 @@ async processMessage(data) {
     _hasTurnServer() {
         return (this._config.webrtc.iceServers || []).some(server => {
             const urls = Array.isArray(server.urls) ? server.urls : [server.urls];
-            return urls.some(url => typeof url === 'string' && url.toLowerCase().startsWith('turn:'));
+            return urls.some(url => typeof url === 'string' && /^turns?:/i.test(url));
         });
     }
 
@@ -8761,6 +8930,7 @@ async processMessage(data) {
 
     _setRelayOnlyMode(relayOnly) {
         const enabled = relayOnly === true;
+        if (enabled && !this._isRelayOnlyMode()) this._protectedAudio?.end();
         this._config.webrtc.privacyMode = enabled ? 'relay-only' : 'standard';
         this._config.webrtc.relayOnly = enabled;
     }
@@ -8791,6 +8961,7 @@ async processMessage(data) {
         this._warnIfTurnMissing();
         console.info('[SecureBit ICE] peer connection config', this._summarizeIceServerConfig(config.iceServers));
 
+        this._protectedAudio?.end(false);
         this.peerConnection = new RTCPeerConnection(config);
 
         // A fresh PC invalidates any call senders kept from a previous PC — reset
@@ -9189,6 +9360,7 @@ async processMessage(data) {
                         // _sbq2HandleHandshakeFrame refuses them outright on a
                         // session that is not SBQ2.
                         if (parsed.type === EnhancedSecureWebRTCManager.MESSAGE_TYPES.KEY_BLOB ||
+                            parsed.type === EnhancedSecureWebRTCManager.MESSAGE_TYPES.KEY_KEM ||
                             parsed.type === EnhancedSecureWebRTCManager.MESSAGE_TYPES.KEY_PROOF) {
                             await this._sbq2HandleHandshakeFrame(parsed);
                             return;
@@ -9314,6 +9486,49 @@ async processMessage(data) {
             this._secureLog('error', 'Error processing binary data:', { errorType: error?.constructor?.name || 'Unknown' });
         }
     }
+    async _sendAudioControl(ratchet, packet, guard) {
+        const channel = this.dataChannel;
+        await ratchetOperation(this, ratchet, async r => {
+            guard?.();
+            if (!verifiedAudio(this)) throw Error('Protected audio unavailable');
+            // Older clients discard the reserved cover envelope instead of
+            // displaying an invitation in the conversation.
+            const body = audioPrefix + JSON.stringify(packet) + '}';
+            packet.data.key?.fill(0);
+            const { header, ciphertext } = await r.encrypt(body);
+            guard?.();
+            if (channel !== this.dataChannel || r !== this._ratchet || !verifiedAudio(this))
+                throw Error('Session changed');
+            channel.send(JSON.stringify({type: EnhancedSecureWebRTCManager.MESSAGE_TYPES.RATCHET_MESSAGE,
+                h:header, c:ciphertext, version:'5.0'}));
+        });
+    }
+
+    _receiveAudioControl(body) {
+        if (!this._config?.webrtc?.sframeAudio || !verifiedAudio(this)) return;
+        const packet = JSON.parse(body);
+        const id = packet?.data?.id;
+        if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/.test(id)) return;
+        if (this._protectedAudio) {
+            if (id === this._protectedAudio.id) this._protectedAudio.receive(packet);
+            return;
+        }
+        if (packet.type !== 'invite' || this.callState.active || !this._callCanStart()) return;
+        this._beginProtectedAudio(id, false);
+    }
+
+    _beginProtectedAudio(id, caller) {
+        try {
+            const call = createAudioCall(this, id, caller);
+            this._protectedAudio = call;
+            return call.start();
+        } catch (error) {
+            this._protectedAudio?.end(false);
+            this._updateCallState({error:'sframe_unavailable'});
+            if (caller) throw error;
+        }
+    }
+
     /**
      * Inbound chat under the Double Ratchet.
      *
@@ -9337,7 +9552,13 @@ async processMessage(data) {
                 return;
             }
 
-            const plaintext = await this._ratchet.decrypt(parsedMessage.h, parsedMessage.c);
+            const ratchet = this._ratchet;
+            const plaintext = await ratchetOperation(this, ratchet, r => r.decrypt(parsedMessage.h, parsedMessage.c));
+            if (ratchet !== this._ratchet) return;
+            if (plaintext.startsWith(audioPrefix)) {
+                this._receiveAudioControl(plaintext.slice(audioPrefix.length, -1));
+                return;
+            }
 
             // Same envelope as the static path, so the UI layer is unchanged.
             try {
@@ -10388,7 +10609,7 @@ async processMessage(data) {
             min: 0,
             collision: 0,
             compression: 0,
-            quantum: 0
+            bitBalance: 0
         };
         
         // 1. Shannon entropy calculation
@@ -10423,8 +10644,11 @@ async processMessage(data) {
         const compressedLength = this._estimateCompressedLength(ivString);
         entropyResults.compression = (1 - compressedLength / totalBytes) * 8;
         
-        // 5. Quantum-resistant entropy analysis
-        entropyResults.quantum = this._calculateQuantumResistantEntropy(iv);
+        // 5. Bit balance and periodicity heuristic. (This used to be called a
+        // "quantum-resistant entropy" score; it never had anything to do with
+        // quantum computers, and the name has gone now that the session really is
+        // post-quantum — see src/crypto/pqKem.js.)
+        entropyResults.bitBalance = this._calculateBitBalanceScore(iv);
         
         //   Enhanced suspicious pattern detection
         const hasSuspiciousPatterns = this._detectAdvancedSuspiciousPatterns(iv);
@@ -10436,7 +10660,7 @@ async processMessage(data) {
             entropyResults.min >= minEntropyThreshold * 0.8 &&
             entropyResults.collision >= minEntropyThreshold * 0.9 &&
             entropyResults.compression >= minEntropyThreshold * 0.7 &&
-            entropyResults.quantum >= minEntropyThreshold * 0.6 &&
+            entropyResults.bitBalance >= minEntropyThreshold * 0.6 &&
             !hasSuspiciousPatterns
         );
         
@@ -10446,7 +10670,7 @@ async processMessage(data) {
                 min: entropyResults.min.toFixed(2),
                 collision: entropyResults.collision.toFixed(2),
                 compression: entropyResults.compression.toFixed(2),
-                quantum: entropyResults.quantum.toFixed(2),
+                bitBalance: entropyResults.bitBalance.toFixed(2),
                 minThreshold: minEntropyThreshold,
                 hasSuspiciousPatterns: hasSuspiciousPatterns
             });
@@ -10494,39 +10718,37 @@ async processMessage(data) {
     }
 
     /**
-     *   Calculate quantum-resistant entropy
+     *   Bit balance score: penalises fixed byte runs, skewed bit counts and
+     *   periodicity. A sanity check on the RNG output, nothing more.
      * @param {Uint8Array} data - Data to analyze
-     * @returns {number} Quantum-resistant entropy score
+     * @returns {number} Score in the 0-8 range
      */
-    _calculateQuantumResistantEntropy(data) {
-        // Quantum-resistant entropy analysis
-        let quantumScore = 0;
+    _calculateBitBalanceScore(data) {
+        let score = 0;
         
-        // 1. Check for quantum-vulnerable patterns
-        const hasQuantumVulnerablePatterns = this._detectQuantumVulnerablePatterns(data);
-        if (hasQuantumVulnerablePatterns) {
-            quantumScore -= 2;
+        // 1. Check for fixed byte runs
+        if (this._detectFixedByteRuns(data)) {
+            score -= 2;
         }
         
         // 2. Analyze bit distribution
         const bitDistribution = this._analyzeBitDistribution(data);
-        quantumScore += bitDistribution.score;
+        score += bitDistribution.score;
         
         // 3. Check for periodicity
         const periodicity = this._detectPeriodicity(data);
-        quantumScore -= periodicity * 0.5;
+        score -= periodicity * 0.5;
         
         // 4. Normalize to 0-8 range
-        return Math.max(0, Math.min(8, quantumScore));
+        return Math.max(0, Math.min(8, score));
     }
 
     /**
-     *   Detect quantum-vulnerable patterns
+     *   Detect fixed byte runs (all zeros, all ones, alternating)
      * @param {Uint8Array} data - Data to analyze
-     * @returns {boolean} true if quantum-vulnerable patterns found
+     * @returns {boolean} true if such a run is found
      */
-    _detectQuantumVulnerablePatterns(data) {
-        // Check for patterns vulnerable to quantum attacks
+    _detectFixedByteRuns(data) {
         const patterns = [
             [0, 0, 0, 0, 0, 0, 0, 0], // All zeros
             [255, 255, 255, 255, 255, 255, 255, 255], // All ones
@@ -10610,7 +10832,7 @@ async processMessage(data) {
      * @returns {boolean} true if suspicious patterns found
      */
     _detectAdvancedSuspiciousPatterns(iv) {
-        // Enhanced pattern detection with quantum-resistant analysis
+        // Pattern detection: sequential and repeating byte runs
         const patterns = [
             // Sequential patterns
             [0, 1, 2, 3, 4, 5, 6, 7],
@@ -10724,7 +10946,7 @@ async processMessage(data) {
         let cleanedCount = 0;
         const cleanupBatch = [];
         
-        //   Aggressive cleanup with quantum-resistant patterns
+        //   Aggressive cleanup
         // Enforce maximum IV history size with batch processing
         if (this._ivTrackingSystem.ivHistory.size > this._ivTrackingSystem.maxIVHistorySize) {
             const ivArray = Array.from(this._ivTrackingSystem.ivHistory.entries());
@@ -11224,6 +11446,9 @@ async processMessage(data) {
                 this.onStatusChange('connecting');
                 
                 // Create peer connection
+                const generation = this._disconnectGeneration;
+                await prepareHostedIce(this._config.webrtc.iceServers);
+                if (generation !== this._disconnectGeneration) throw Error('Connection cancelled');
                 this.createPeerConnection();
                 
                 // Create main data channel
@@ -11619,6 +11844,9 @@ async processMessage(data) {
                     throw new Error('Failed to generate valid key pairs');
                 }
 
+                const generation = this._disconnectGeneration;
+                await prepareHostedIce(this._config.webrtc.iceServers);
+                if (generation !== this._disconnectGeneration) throw Error('Connection cancelled');
                 this.createPeerConnection();
 
                 // The peer's DTLS fingerprint comes straight from the descriptor,
@@ -12006,6 +12234,9 @@ async processMessage(data) {
                 this.onKeyExchange(this.keyFingerprint);
                 
                 // Create peer connection first
+                const generation = this._disconnectGeneration;
+                await prepareHostedIce(this._config.webrtc.iceServers);
+                if (generation !== this._disconnectGeneration) throw Error('Connection cancelled');
                 this.createPeerConnection();
                 
                 // There is nothing to validate the peer's fingerprint AGAINST on a
@@ -12988,6 +13219,8 @@ async processMessage(data) {
                 throw new Error('SAS_MISMATCH');
             }
             
+            // Bind manual verification to this exact handshake, including across a delayed UI transition.
+            this._localAudioSas = this._sbq2;
             // Mark local verification as confirmed
             this.localVerificationConfirmed = true;
             this.sasValidationAttempts = 0;
@@ -13527,7 +13760,8 @@ async processMessage(data) {
                     // Per-message key from the ratchet: derived, used once and
                     // destroyed, so this frame stays unreadable to anyone who
                     // later recovers the session state.
-                    const { header, ciphertext } = await this._ratchet.encrypt(sanitizedMessage);
+                    if (sanitizedMessage.startsWith(audioPrefix)) throw Error('Reserved control prefix');
+                    const { header, ciphertext } = await ratchetOperation(this, this._ratchet, r => r.encrypt(sanitizedMessage));
                     payload = {
                         type: EnhancedSecureWebRTCManager.MESSAGE_TYPES.RATCHET_MESSAGE,
                         h: header,
@@ -14108,7 +14342,7 @@ async processMessage(data) {
      * Hand the peer connection the ICE server list as it is NOW.
      *
      * A connection keeps the servers it was built with, and our relay's credential
-     * expires after a day (src/network/turnCredentials.js renews it in place on the
+     * can expire (src/network/turnCredentials.js renews it in place on the
      * shared list). A restart gathers new relay candidates, so it must present the
      * current credential or a long-lived session would lose its relay path exactly
      * when it needs one. Best effort: an engine that refuses the update restarts
@@ -14130,6 +14364,8 @@ async processMessage(data) {
     async _sendIceRestartOffer() {
         const pc = this.peerConnection;
         if (!pc) return;
+        await prepareHostedIce(this._config?.webrtc?.iceServers);
+        if (pc !== this.peerConnection) return;
         this._applyCurrentIceServers(pc);
 
         // Rolling back to 'stable' first: a previous restart round-trip may have
@@ -14213,6 +14449,8 @@ async processMessage(data) {
                 }
                 this._reconnect.phase = 'restarting';
 
+                await prepareHostedIce(this._config?.webrtc?.iceServers);
+                if (pc !== this.peerConnection) return;
                 this._applyCurrentIceServers(pc);
                 await pc.setRemoteDescription({ type: 'offer', sdp: data.sdp });
                 const answer = await pc.createAnswer();
@@ -14567,8 +14805,10 @@ async processMessage(data) {
      */
     disconnect() {
         try {
+            this._disconnectGeneration = (this._disconnectGeneration || 0) + 1;
             this._sessionAlive = false;
 
+            this._protectedAudio?.end(false);
             // End any active call and fully release the persistent mic/camera capture
             // (kept alive between calls; the session is ending now).
             try { this._stopAdaptation?.(); } catch (_) {}
@@ -15293,6 +15533,7 @@ checkFileTransferReadiness() {
     // reliable source of inbound tracks — ontrack does not re-fire for a reused
     // transceiver on a later call, so relying on it dropped remote audio/video.
     _refreshRemoteStream() {
+        if (this._protectedAudio) return;
         const pc = this.peerConnection;
         if (!pc || typeof pc.getReceivers !== 'function') return;
         const live = pc.getReceivers()
@@ -15323,7 +15564,7 @@ checkFileTransferReadiness() {
         const snapshot = this.getCallState();
         // Adaptation controller follows the call lifecycle: run while active,
         // stop when the call ends.
-        if (snapshot.phase === 'active') this._startAdaptation();
+        if (snapshot.phase === 'active' && !snapshot.sframe) this._startAdaptation();
         else if (snapshot.phase === 'idle') this._stopAdaptation();
         try { this.onCallStateChanged?.(snapshot); } catch (_) {}
         // A single callback property cannot serve two owners, and a group call
@@ -15508,6 +15749,9 @@ checkFileTransferReadiness() {
             this._secureLog('warn', '⚠️ startCall ignored — a call is already active');
             return;
         }
+        if (!withVideo && this._config?.webrtc?.sframeAudio && !this._callGroupContext) {
+            return this._beginProtectedAudio(crypto.randomUUID(), true);
+        }
         const callId = (crypto?.randomUUID?.() || String(Date.now()) + Math.random().toString(36).slice(2));
         this._updateCallState({
             active: true, phase: 'outgoing', withVideo, callId,
@@ -15535,6 +15779,8 @@ checkFileTransferReadiness() {
 
     // Callee side: an inbound call offer arrived → surface it to the UI.
     async _onIncomingCallOffer(data) {
+        if (this._protectedAudio) return;
+        if (this._config?.webrtc?.sframeAudio && !this._callGroupContext && data.withVideo !== true) return;
         // A renegotiation of an ALREADY-active call (e.g. audio → video upgrade,
         // or the peer turning their camera on) is auto-accepted transparently.
         if (this.callState.active && (this.callState.phase === 'active' || this.callState.phase === 'connecting')) {
@@ -15577,6 +15823,7 @@ checkFileTransferReadiness() {
 
     // Callee accepts the ringing call.
     async acceptCall() {
+        if (this._protectedAudio) return this._protectedAudio.accept();
         const data = this._pendingCallOffer;
         if (!data) return;
         this._pendingCallOffer = null;
@@ -15597,6 +15844,7 @@ checkFileTransferReadiness() {
 
     // Callee rejects the ringing call.
     async declineCall() {
+        if (this._protectedAudio) return this._protectedAudio.end();
         const callId = this.callState.callId;
         this._pendingCallOffer = null;
         await this._sendCallSignal(EnhancedSecureWebRTCManager.MESSAGE_TYPES.CALL_DECLINE, { callId });
@@ -15605,6 +15853,7 @@ checkFileTransferReadiness() {
 
     // Either side hangs up.
     async endCall(sendSignal = true) {
+        if (this._protectedAudio) return this._protectedAudio.end(sendSignal);
         const callId = this.callState.callId;
         if (sendSignal && callId) {
             try { await this._sendCallSignal(EnhancedSecureWebRTCManager.MESSAGE_TYPES.CALL_END, { callId }); } catch (_) {}
@@ -15661,6 +15910,7 @@ checkFileTransferReadiness() {
 
     // Mute / unmute the microphone (no renegotiation — just toggles the track).
     setMicEnabled(enabled) {
+        if (this._protectedAudio) return this._protectedAudio.mute(!enabled);
         if (this.localMediaStream) {
             this.localMediaStream.getAudioTracks().forEach(t => { t.enabled = enabled; });
         }
@@ -15672,6 +15922,7 @@ checkFileTransferReadiness() {
     // Turn the camera on/off. Turning it on for an audio-only call adds a video
     // track and renegotiates (an in-call "upgrade to video").
     async setCameraEnabled(enabled) {
+        if (this._protectedAudio) return;
         if (!enabled) {
             if (this.localMediaStream) {
                 this.localMediaStream.getVideoTracks().forEach(t => { t.enabled = false; });
@@ -15693,6 +15944,7 @@ checkFileTransferReadiness() {
 
     // Add a camera to an in-progress audio call and renegotiate.
     async upgradeToVideo() {
+        if (this._protectedAudio) return;
         if (!this.localMediaStream) return;
         try {
             // Add ONLY a camera track to the in-call stream (don't re-capture audio).
@@ -15716,6 +15968,7 @@ checkFileTransferReadiness() {
      * @param {MediaStreamTrack} videoTrack
      */
     async addVideoTrack(videoTrack) {
+        if (this._protectedAudio) return;
         if (!videoTrack || !this.localMediaStream || !this.peerConnection) return;
         if (!this.localMediaStream.getVideoTracks().includes(videoTrack)) {
             this.localMediaStream.addTrack(videoTrack);
@@ -15736,12 +15989,14 @@ checkFileTransferReadiness() {
      * @param {MediaStreamTrack} videoTrack
      */
     async replaceVideoTrack(videoTrack) {
+        if (this._protectedAudio) return;
         if (!videoTrack || !this._callVideoSender) return;
         await this._callVideoSender.replaceTrack(videoTrack);
     }
 
     // Flip between front/back cameras without renegotiation (replaceTrack).
     async switchCamera() {
+        if (this._protectedAudio) return;
         if (!this._callVideoSender || !this.localMediaStream) return;
         this._callFacingMode = this._callFacingMode === 'user' ? 'environment' : 'user';
         try {
@@ -15759,6 +16014,7 @@ checkFileTransferReadiness() {
     }
 
     async _renegotiateCall() {
+        if (this._protectedAudio) return;
         if (this._callMakingOffer) return;
         try {
             this._callMakingOffer = true;
@@ -15776,6 +16032,7 @@ checkFileTransferReadiness() {
 
     // Central inbound call-signal router (called from processMessage).
     async _handleCallSignal(type, data) {
+        if (this._protectedAudio) return;
         const T = EnhancedSecureWebRTCManager.MESSAGE_TYPES;
         switch (type) {
             case T.CALL_OFFER: {
@@ -17131,3 +17388,14 @@ export {
     SecureIndexedDBWrapper, 
     SecurePersistentKeyStorage 
 };
+
+// Both directions mutate the same Double Ratchet. Serialize chat and media
+// control without blocking chat on ICE gathering or microphone permission.
+function ratchetOperation(manager, ratchet, fn) {
+    const job = (manager._ratchetQueue || Promise.resolve()).then(() => {
+        if (!ratchet || manager._ratchet !== ratchet) throw Error('Session changed');
+        return fn(ratchet);
+    });
+    manager._ratchetQueue = job.then(() => {}, () => {});
+    return job;
+}

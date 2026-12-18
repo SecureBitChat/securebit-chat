@@ -2,7 +2,7 @@
 .github
 node_modules
 tools
-tests
+tests/**
 Dockerfile
 .dockerignore
 fly.toml
@@ -40,3 +40,8 @@ audit
 config/ice-servers.js
 # Local proof-of-concept and scratch scripts at the repo root.
 /*.mjs
+
+!tests/preview/voice.js
+!tests/audio-lab/index.html
+.env*
+**/.env*

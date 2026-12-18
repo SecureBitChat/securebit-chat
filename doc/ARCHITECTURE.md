@@ -1,11 +1,10 @@
 # Architecture
 
-SecureBit.chat is a browser application with no backend. Two browsers negotiate a
-direct WebRTC connection, derive keys from an ECDH exchange, and confirm each
-other's identity by comparing a short code out of band. Everything after that
-runs between the two endpoints.
+SecureBit.chat connects two browsers over WebRTC. The hosted web app requests temporary Cloudflare TURN credentials as it prepares the invitation or answer. ICE can select a direct route or a relay, depending on network reachability and the chosen privacy mode. The relay sees connection metadata and encrypted packets. It has no access to session keys.
 
-There is no server in the message path, and there is no signalling service. The
+Compatible web peers combine ECDH and ML-KEM-1024, sign the handshake with ECDSA and compare a short code out of band. The optional strict setting rejects peers without the hybrid exchange. See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md).
+
+SecureBit uses no signalling service. The
 offer and the answer are moved between the two people by whatever channel they
 already have (a QR code, a pasted block of text, a link). That choice shapes the
 rest of the design: the out-of-band channel is untrusted, so the protocol assumes

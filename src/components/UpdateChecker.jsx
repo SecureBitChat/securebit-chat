@@ -233,10 +233,4 @@ const UpdateChecker = ({ children, onUpdateAvailable, debug = false }) => {
     ]);
 };
 
-// Export for use
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = UpdateChecker;
-} else {
-    window.UpdateChecker = UpdateChecker;
-}
-
+export default UpdateChecker;

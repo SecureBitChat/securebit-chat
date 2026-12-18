@@ -1,0 +1,25 @@
+{
+  "note": "Cross-implementation vectors for the hybrid SBQ2 handshake (pqKem.js / Rust pq_kem.rs). Generated once; both sides must reproduce them.",
+  "alg": "ML-KEM-1024",
+  "offer_seed": "01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3ba",
+  "answer_seed": "656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e",
+  "offer_ek_sha256": "e408df2edbdca5b7e82ec5b229cf77805d25c087c6ce4eee4f876786a6f7b84a",
+  "answer_ek_sha256": "6729e19d423ebe4ea9e448301b9a7ff5381d062a065ab980747f6f889ffdc2d4",
+  "offer_m": "21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa",
+  "answer_m": "4d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f26",
+  "ct_by_offer_sha256": "b3c6c1fc22bdb5bb00dd832bbc3031b35387ef5e8ce50cc95eae722bcee97f62",
+  "ct_by_answer_sha256": "59227f090e2c9162d94f8449bbccb63de7163baf13ba959345021e7262e3ab82",
+  "ss_by_offer": "e36def7ab3d7cda1cd1d9dee90c41db973632b04d5c21f9a9baecd10f423e68f",
+  "ss_by_answer": "b35a1586916c7e5224bfa77f19997e201691c31123823a358c86d96cd3c74865",
+  "base_transcript": "736271322f7361732f763100666978656420636c6173736963616c207472616e73637269707420666f7220766563746f7273",
+  "pq_transcript_sha256": "04eebc9da53906fc3fa31e05c8a962f4c730c7907eba47a4598c5b4d79eefd61",
+  "ecdh_secret": "c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1",
+  "hybrid_ikm": "c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1e36def7ab3d7cda1cd1d9dee90c41db973632b04d5c21f9a9baecd10f423e68fb35a1586916c7e5224bfa77f19997e201691c31123823a358c86d96cd3c74865",
+  "expected": {
+    "message-encryption-v4": "1bfe9be1665d85b4fcaf91fd2c688160383218c26ea4d06ae94e50b9ec1a265e",
+    "message-authentication-v4": "380f9fca5dfe6ebdc33c41079e50c87691fdc44e99b77069f069a4847ecb28e86078f2399884996d442217bfa01598c0bd5d4dfd0d44e23f539c69340f4cbc68",
+    "metadata-protection-v4": "c26f2ee790a51ac4426e3abf3ba746a8df014aa759e0a6fbf44747f3c12e59df",
+    "double-ratchet-root-v1": "390c6baac1021782ef4837ade7d7fe81fc65acdc222252d5602bcbd4bee65390",
+    "key_fingerprint": "2a:70:fc:78:20:3e:05:3e:b5:2a:f6:ba"
+  }
+}

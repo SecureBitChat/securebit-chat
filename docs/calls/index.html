@@ -5,31 +5,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests;">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <title>Voice and video calls - SecureBit.chat</title>
-    <meta name="description" content="Calls run over the same peer connection as the chat. Media is added to the existing connection and renegotiated onto it, and the call SDP is exchanged…">
+    <meta name="description" content="Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://securebit.chat/docs/calls/">
     <link rel="icon" type="image/x-icon" href="/logo/favicon.ico">
     <meta property="og:site_name" content="SecureBit.chat">
     <meta property="og:title" content="Voice and video calls - SecureBit.chat">
-    <meta property="og:description" content="Calls run over the same peer connection as the chat. Media is added to the existing connection and renegotiated onto it, and the call SDP is exchanged…">
+    <meta property="og:description" content="Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.">
     <meta property="og:url" content="https://securebit.chat/docs/calls/">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://securebit.chat/assets/social-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Voice and video calls - SecureBit.chat">
-    <meta name="twitter:description" content="Calls run over the same peer connection as the chat. Media is added to the existing connection and renegotiated onto it, and the call SDP is exchanged…">
+    <meta name="twitter:description" content="Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Voice and video calls",
-  "description": "Calls run over the same peer connection as the chat. Media is added to the existing connection and renegotiated onto it, and the call SDP is exchanged…",
+  "description": "Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.",
   "url": "https://securebit.chat/docs/calls/",
   "inLanguage": "en",
   "isPartOf": {
@@ -41,106 +41,194 @@
   }
 }
     </script>
-    <style>
+    <script src="/src/scripts/theme-boot.js?v=1797609673184"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1797609673184">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1797609673184">
+    <script defer src="/src/scripts/public-header.js?v=1797609673184"></script>
+    <style>*{box-sizing:border-box}
+body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+:where(.layout) a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
-    /* These pages carry no script — that is the point of them — so the theme can only
-       come from the media query. There is no toggle here and no stored preference: a
-       reference page follows the reader's system and nothing else. The values are the
-       same two palettes as src/styles/theme.css, restated because these pages do not
-       load the app's stylesheet and are not going to start for eleven declarations. */
-    :root {
-        color-scheme: dark;
-        --d-ink: 255, 255, 255;
-        --d-bg: #0f0f11;
-        --d-bg-deep: #0b0b0e;
-        --d-code-bg: #17171c;
-        --d-text: #d6d6dc;
-        --d-heading: #f4f4f6;
-        --d-strong: #e8e8eb;
-        --d-body: #a9a9b3;
-        --d-pre: #c9c9d1;
-        --d-muted: #8a8a92;
-        --d-faint: #6b6b73;
-        --d-accent: #f0892a;
-        --d-accent-rgb: 240, 137, 42;
-    }
-    @media (prefers-color-scheme: light) {
-        :root {
-            color-scheme: light;
-            --d-ink: 0, 0, 0;
-            --d-bg: #fbfbfc;
-            --d-bg-deep: #f2f3f5;
-            --d-code-bg: #f2f3f5;
-            --d-text: #26262c;
-            --d-heading: #0e0e12;
-            --d-strong: #1b1b20;
-            --d-body: #43434c;
-            --d-pre: #2f3340;
-            --d-muted: #63636c;
-            --d-faint: #7c7c85;
-            --d-accent: #b05c08;
-            --d-accent-rgb: 176, 92, 8;
-        }
-    }
-    * { box-sizing: border-box; }
-    body {
-        margin: 0;
-        background: var(--d-bg);
-        color: var(--d-text);
-        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-        font-size: 16px;
-        line-height: 1.68;
-    }
-    .wrap { max-width: 46rem; margin: 0 auto; padding: 28px 24px 90px; }
-    .top {
-        display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline;
-        padding-bottom: 16px; margin-bottom: 40px;
-        border-bottom: 1px solid rgba(var(--d-ink),.08);
-        font-size: 13.5px;
-    }
-    .top a { color: var(--d-muted); text-decoration: none; }
-    .top a:hover, .top a:focus-visible { color: var(--d-accent); }
-    .top .brand { color: var(--d-accent); font-weight: 700; letter-spacing: .04em; }
-    .top .here { color: var(--d-text); margin-inline-start: auto; }
-    h1 { font-size: clamp(28px, 5vw, 36px); font-weight: 800; letter-spacing: -1px; line-height: 1.14; color: var(--d-heading); margin: 0 0 24px; }
-    h2 { font-size: 22px; font-weight: 700; letter-spacing: -.4px; color: var(--d-heading); margin: 46px 0 12px; padding-top: 14px; border-top: 1px solid rgba(var(--d-ink),.07); }
-    h3 { font-size: 17.5px; font-weight: 700; color: var(--d-strong); margin: 30px 0 8px; }
-    h4 { font-size: 15.5px; font-weight: 700; color: var(--d-strong); margin: 22px 0 6px; }
-    p, li { color: var(--d-body); }
-    p { margin: 0 0 16px; }
-    ul, ol { padding-inline-start: 22px; margin: 0 0 16px; }
-    li { margin: 5px 0; }
-    a { color: var(--d-accent); text-underline-offset: 2px; }
-    strong { color: var(--d-strong); }
-    code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; background: var(--d-code-bg); border: 1px solid rgba(var(--d-ink),.07); border-radius: 4px; padding: 1px 5px; color: var(--d-strong); }
-    pre { background: var(--d-bg-deep); border: 1px solid rgba(var(--d-ink),.08); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 18px; }
-    pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.62; color: var(--d-pre); }
-    .tablewrap { overflow-x: auto; margin: 0 0 20px; }
-    table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 30rem; }
-    th { text-align: start; color: var(--d-muted); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 0 14px 8px 0; border-bottom: 1px solid rgba(var(--d-ink),.12); }
-    td { padding: 9px 14px 9px 0; border-bottom: 1px solid rgba(var(--d-ink),.06); vertical-align: top; color: var(--d-body); }
-    td:first-child, th:first-child { padding-inline-start: 0; }
-    blockquote { margin: 0 0 18px; padding: 2px 0 2px 16px; border-inline-start: 3px solid rgba(var(--d-accent-rgb),.4); color: var(--d-muted); }
-    hr { border: 0; border-top: 1px solid rgba(var(--d-ink),.08); margin: 34px 0; }
-    img { max-width: 100%; height: auto; }
-    a:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 2px; border-radius: 2px; }
-    .more { margin-top: 64px; padding-top: 22px; border-top: 1px solid rgba(var(--d-ink),.08); }
-    .more h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--d-faint); border: 0; margin: 0 0 12px; padding: 0; font-weight: 700; }
-    .more ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 4px 24px; }
-    .more li { margin: 0; padding: 7px 0; border-bottom: 1px solid rgba(var(--d-ink),.05); font-size: 14.5px; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.layout{
+  --line:rgba(var(--sb-ink),.09);
+  --accent-soft:rgba(var(--sb-orange-rgb),.12);
+  --shadow:0 6px 20px rgba(0,0,0,calc(.24 * var(--sb-shadow-k)));
+  --header-height:64px;
+}
+.layout{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+.side{position:sticky;top:var(--header-height);align-self:start;max-height:calc(100vh - var(--header-height));overflow:auto;padding:32px 0 40px}
+.side h2{margin:22px 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sb-text-6);font-weight:600}
+.side h2:first-child{margin-top:0}
+.side a{display:block;padding:7px 12px;border-radius:8px;font-size:14px;color:var(--sb-text-6);border-left:2px solid transparent}
+.side a:hover{background:var(--sb-surface-2);color:var(--sb-text-1)}
+.side a.on{background:var(--accent-soft);color:var(--sb-orange);font-weight:600;border-left-color:var(--sb-orange-solid)}
+
+main{padding:48px 0 40px;min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sb-orange);font-weight:700}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.12;letter-spacing:-1px;margin:10px 0 14px}
+.lead{max-width:620px;color:var(--sb-text-5);font-size:18px;margin:0 0 24px}
+.lead a,.inl{color:var(--sb-orange);border-bottom:1px solid currentColor}
+
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px 0 0}
+.sc{padding:20px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.sc:hover{border-color:var(--sb-orange-solid);transform:translateY(-2px)}
+.sc .n{width:30px;height:30px;border-radius:9px;background:var(--sb-orange-solid);color:var(--sb-on-accent);display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:12px}
+.sc h2{margin:0 0 4px;font-size:17px}
+.sc p{margin:0;color:var(--sb-text-5);font-size:14px}
+
+.sec{margin-top:52px}
+.sec>.eyebrow{display:block;margin-bottom:6px}
+.sec h2{font-size:26px;letter-spacing:-.015em;margin:0 0 16px}
+.list{border:1px solid var(--line);border-radius:16px;background:var(--sb-surface);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:20px 22px;border-top:1px solid var(--line);transition:background .15s}
+.row:first-child{border-top:0}
+.row:hover{background:var(--sb-surface-2)}
+.row h3{margin:0;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.row h3 code{font-size:11.5px;font-weight:500;color:var(--sb-orange);background:var(--accent-soft);border:1px solid rgba(var(--sb-orange-rgb),.25);padding:2px 8px;border-radius:6px}
+.row p{grid-column:1;margin:0;color:var(--sb-text-5);font-size:14.5px}
+.tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--sb-surface-2);border:1px solid var(--line);color:var(--sb-text-6);font-weight:500}
+.arr{grid-row:1/4;grid-column:2;align-self:center;color:var(--sb-text-6);font-size:20px;transition:transform .15s,color .15s}
+.row:hover .arr{transform:translateX(4px);color:var(--sb-orange)}
+
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:52px}
+.note{padding:22px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);border-left:3px solid rgba(var(--sb-orange-rgb),.6)}
+.note h2{margin:0 0 6px;font-size:16px}
+.note p{margin:0;color:var(--sb-text-5);font-size:14.5px}
+.cta{margin-top:14px;padding:26px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{margin:0 0 4px;font-size:19px}
+.cta p{margin:0;color:var(--sb-text-5);font-size:14.5px}
+.btn{white-space:nowrap;padding:11px 20px;border-radius:10px;background:var(--sb-orange-solid);color:var(--sb-on-accent);font-weight:700;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:var(--sb-text-6);font-size:13px}
+
+/* ---------- Mobile & touch ---------- */
+.layout{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.row h3 code{overflow-wrap:anywhere}
+@media(hover:none){.sc:hover,.row:hover .arr{transform:none}.sc:hover{border-color:var(--line)}}
+@media(max-width:860px){
+  html{scroll-padding-top:138px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  /* sidebar becomes a sticky, swipeable pill bar under the header */
+  .side{position:sticky;top:var(--header-height);z-index:10;max-height:none;align-self:auto;
+    display:flex;gap:8px;min-width:0;overflow-x:auto;scroll-padding-inline:20px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin:0 calc(-1*max(20px,env(safe-area-inset-left,0px)));padding:10px max(20px,env(safe-area-inset-left,0px));
+    background:color-mix(in srgb,var(--sb-bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .side::-webkit-scrollbar{display:none}
+  .side h2{display:none}
+  .side a{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:40px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sb-surface);border-left-width:1px}
+  .side a.on{border-color:rgba(var(--sb-orange-rgb),.5);background:var(--accent-soft);color:var(--sb-orange)}
+  main{padding-top:28px}
+  .cta{flex-direction:column;align-items:stretch;text-align:left}
+  .btn{text-align:center;padding:14px 20px}
+}
+@media(max-width:560px){
+  .lead{font-size:16px}
+  .start{margin-top:28px}
+}
+@media(max-width:680px), (min-width:861px) and (max-width:960px){
+  .start{grid-template-columns:1fr;gap:10px}
+  .sc{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:16px}
+  .sc .n{grid-row:1/3;margin:0}
+  .sc p{font-size:13.5px}
+}
+@media(max-width:560px){
+  .sec{margin-top:40px}
+  .sec h2{font-size:22px}
+  .row{grid-template-columns:1fr;padding:16px 18px}
+  .arr{display:none}
+  .row h3{font-size:16px;gap:8px}
+  .row p{font-size:14px}
+  .notes{margin-top:40px}
+  .note,.cta{padding:18px}
+  footer{margin-top:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sc,.arr{transition:none}
+  .sc:hover,.row:hover .arr{transform:none}
+}
+.doc { overflow-wrap:anywhere; color:var(--sb-text-3); line-height:1.7 }
+.doc h1, .doc h2, .doc h3, .doc h4, .doc strong { color:var(--sb-text-1) }
+.doc > p:first-of-type { font-size:18px; color:var(--sb-text-5) }
+.doc a { color:var(--sb-orange) }
+.doc a:not(.eyebrow) { text-decoration:underline; text-underline-offset:3px }
+.chapter {
+    margin-top:22px; padding:clamp(20px,3vw,32px);
+    background:var(--sb-surface); border:1px solid var(--line); border-radius:16px;
+}
+.chapter > :first-child { margin-top:0 }
+.chapter > :last-child { margin-bottom:0 }
+.chapter h2 { font-size:clamp(21px,3vw,26px); letter-spacing:-.015em; line-height:1.3; margin-bottom:16px }
+.doc h3, .doc h4 { margin:24px 0 8px; line-height:1.4 }
+.doc ul, .doc ol { padding-inline-start:22px }
+.doc li + li { margin-top:6px }
+.doc li::marker { color:var(--sb-orange) }
+.doc code { font: .88em/1.6 ui-monospace,Menlo,monospace }
+.doc :not(pre) > code { background:var(--sb-surface-2); border:1px solid var(--line); border-radius:6px; padding:1px 4px }
+.doc pre, .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:18px 0 }
+.doc pre { padding:16px; background:var(--sb-bg-deep); font-size:15px }
+.doc table { border-collapse:collapse; width:100%; min-width:32rem; font-size:14px; overflow-wrap:normal }
+.doc th, .doc td { text-align:start; padding:10px 14px; vertical-align:top }
+.doc th { background:var(--sb-surface-2); color:var(--sb-text-1) }
+.doc td { border-top:1px solid var(--line) }
+.doc blockquote { margin:18px 0; padding-inline-start:16px; border-inline-start:3px solid var(--sb-orange-solid) }
+.doc hr { border:0; border-top:1px solid var(--line) }
+.doc img { max-width:100%; height:auto }
+.doc .faq { margin-top:28px }
+.doc + .cta { margin-top:32px }
+.doc + .cta .btn { white-space:normal }
+@media(max-width:560px){
+    .doc { font-size:15px }
+    .doc > p:first-of-type { font-size:16px }
+    .chapter { padding:16px }
+}
     </style>
+
 </head>
 <body>
-    <div class="wrap">
-        <nav class="top">
-            <a class="brand" href="/">SecureBit.chat</a>
-            <a href="/docs/">Documentation</a>
-            <a href="https://github.com/SecureBitChat/securebit-chat" rel="noopener">GitHub</a>
-            <span class="here">Voice and video calls</span>
-        </nav>
+    <header class="sb-public">
+    <div class="sb-row">
+        <a class="sb-home" href="/">
+            <img width="36" height="36" src="/logo/securebit-mark.svg" alt="">
+            <span><span class="sb-word">SecureBit <bdi>v6.9.0</bdi></span><span class="sb-tag">End-to-end encrypted</span></span>
+        </a>
+        <details class="sb-language">
+            <summary aria-label="Language">EN<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div><small>Documentation is in English. Open SecureBit in</small><a href="/" data-lang="en" hreflang="en" lang="en"><bdi>English</bdi></a><a href="/de/" data-lang="de" hreflang="de" lang="de"><bdi>Deutsch</bdi></a><a href="/fr/" data-lang="fr" hreflang="fr" lang="fr"><bdi>Français</bdi></a><a href="/es/" data-lang="es" hreflang="es" lang="es"><bdi>Español</bdi></a><a href="/uk/" data-lang="uk" hreflang="uk" lang="uk"><bdi>Українська</bdi></a><a href="/ru/" data-lang="ru" hreflang="ru" lang="ru"><bdi>Русский</bdi></a><a href="/zh/" data-lang="zh" hreflang="zh-Hans" lang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ko/" data-lang="ko" hreflang="ko" lang="ko"><bdi>한국어</bdi></a><a href="/hi/" data-lang="hi" hreflang="hi" lang="hi"><bdi>हिन्दी</bdi></a><a href="/ar/" data-lang="ar" hreflang="ar" lang="ar"><bdi>العربية</bdi></a><a href="/he/" data-lang="he" hreflang="he" lang="he"><bdi>עברית</bdi></a><a href="/fa/" data-lang="fa" hreflang="fa" lang="fa"><bdi>فارسی</bdi></a><a href="/ur/" data-lang="ur" hreflang="ur" lang="ur"><bdi>اردو</bdi></a></div>
+        </details>
+        <details class="sb-theme" hidden>
+            <summary aria-label="Theme"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17.5v3"/></svg><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div><button type="button" data-mode="system"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17.5v3"/></svg>System</button><button type="button" data-mode="light"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>Light</button><button type="button" data-mode="dark"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg>Dark</button></div>
+        </details>
+    </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Documentation navigation">
+    <h2>Start</h2>
+    <a href="/docs/">Overview</a>
+    <a href="/docs/faq/">FAQ</a>
+    <h2>Concepts</h2>
+    <a href="/docs/architecture/">Architecture</a>
+    <a href="/docs/cryptography/">Encryption</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <h2>Operate</h2>
+    <a href="/docs/configuration/">Configuration</a>
+    <a class="on" aria-current="page" href="/docs/calls/">Voice and video calls</a>
+    <h2>Develop</h2>
+    <a href="/docs/api/">API notes</a>
+    <a href="/docs/contributing/">Contributing</a>
+    <h2>Legal</h2>
+    <a href="/docs/use-policy/">Use policy</a>
+    <a href="https://github.com/SecureBitChat/securebit-chat/blob/main/SECURITY.md">Security policy ↗</a>
+  </nav>
+
+  <main>
+
+    <article class="doc">
+        <a class="eyebrow" href="/docs/">Documentation</a>
         <h1>Voice and video calls</h1>
-        <p>Calls run over the same peer connection as the chat. Media is added to the
+        <p>Default calls run over the same peer connection as the chat. Media is added to the
         existing connection and renegotiated onto it, and the call SDP is exchanged over
         the encrypted data channel rather than through any signalling service. Media
         therefore inherits the session&#39;s verification: the DTLS-SRTP fingerprints
@@ -148,7 +236,28 @@
         <p>All tunable values live in <code>src/network/webrtc/config.js</code>. This document explains
         where they come from, because the numbers are otherwise indistinguishable from
         arbitrary choices.</p>
-        <h2 id="where-the-settings-attach">Where the settings attach</h2>
+
+<section class="chapter"><h2 id="what-is-protected-in-690">What is protected in 6.9.0</h2>
+        <h3 id="text">Text</h3>
+        <p>Current compatible SBQ2 peers combine ECDH with ML-KEM-1024 at session
+        setup. Compare the SAS with your contact over a separate trusted channel.
+        Messages use AES-256-GCM and the Double Ratchet. If you require ML-KEM,
+        enable the corresponding setting before connecting to an older client.
+        The handshake still uses classical ECDSA signatures.</p>
+        <h3 id="audio">Audio</h3>
+        <p>The released web client protects voice with DTLS-SRTP. The <a href="https://securebit.chat/audio-lab/chat/">optional voice preview</a> also encrypts each Opus frame with <a href="https://www.rfc-editor.org/rfc/rfc9605.html">SFrame</a>.
+        It requires a verified hybrid session and a fresh key for each sender per
+        call. A temporary interruption pauses voice for at most 30 seconds. Both
+        peers must authenticate new encrypted frames before voice resumes. Losing
+        the verified session ends the call. Redialling creates new media keys. A replacement chat session requires
+        a new SAS check. There is no fallback to an ordinary call. Both people must open the preview. It remains separate from the default messenger.</p>
+        <h3 id="what-happens-on-a-mobile-network">What happens on a mobile network?</h3>
+        <p>The hosted client requests temporary Cloudflare TURN access before gathering ICE candidates. A direct route and a relay can be tested in one exchange. TURN forwards encrypted packets. It does not receive the media keys. In relay-only mode a missing relay prevents the connection.</p>
+        <p>In a forced-relay check with Safari on cellular and Android Chrome on Wi-Fi, voice returned in both directions after a short iPhone lock. A longer suspension can close the session. If that happens, reconnect and compare the new SAS before calling again.</p>
+        <h3 id="video">Video</h3>
+        <p>Video uses DTLS-SRTP. The experimental audio keys never protect video.
+        Frame encryption for video has not been enabled.</p></section>
+<section class="chapter"><h2 id="where-the-settings-attach">Where the settings attach</h2>
         <p>A single <code>RTCRtpSender</code> cannot express codec ordering or fmtp parameters, so
         configuring a sender is spread across three WebRTC surfaces, each at the point in
         the lifecycle where it works:</p>
@@ -181,8 +290,8 @@
         </tr>
         </tbody></table></div>
         <p>Both peers apply the same rewriting, so the negotiated session carries the
-        parameters regardless of who called.</p>
-        <h2 id="audio">Audio</h2>
+        parameters regardless of who called.</p></section>
+<section class="chapter"><h2 id="audio">Audio</h2>
         <p>Speech has to stay intelligible on a bad link, and that goal drives every value
         below.</p>
         <h3 id="opus-parameters">Opus parameters</h3>
@@ -257,8 +366,8 @@
         </tr>
         </tbody></table></div>
         <p>Audio is never throttled by the adaptation controller. Under sustained loss the
-        video degrades and speech continues.</p>
-        <h2 id="video">Video</h2>
+        video degrades and speech continues.</p></section>
+<section class="chapter"><h2 id="video">Video</h2>
         <p>Codec preference order is VP9, AV1, H.264, VP8, applied through
         <code>setCodecPreferences</code>. Retransmission and FEC codecs are kept after the media
         codecs so they still function. VP9 and AV1 provide scalable coding; H.264 and VP8
@@ -313,8 +422,8 @@
         a future group-call path, but are not wired into the one-to-one flow. They need
         <code>addTransceiver({ sendEncodings })</code>, which requires the problems above to be
         solved first, ideally with a two-connection browser test rig that is not set up.
-        The adaptation controller is already simulcast-aware for when that lands.</p>
-        <h2 id="transport-feedback">Transport feedback</h2>
+        The adaptation controller is already simulcast-aware for when that lands.</p></section>
+<section class="chapter"><h2 id="transport-feedback">Transport feedback</h2>
         <p>The call m-lines need RTCP feedback and header extensions present. Most browsers
         emit them already, so this is an idempotent safety net:</p>
         <div class="tablewrap"><table>
@@ -340,8 +449,8 @@
         codecs. Transport-wide congestion control is what feeds the bandwidth estimator
         that adaptation reads.</p>
         <p>Rewritten local SDP is applied with progressive fallback: full rewrite, then Opus
-        only, then raw. A browser that rejects an injected line cannot break the call.</p>
-        <h2 id="adaptation">Adaptation</h2>
+        only, then raw. A browser that rejects an injected line cannot break the call.</p></section>
+<section class="chapter"><h2 id="adaptation">Adaptation</h2>
         <p><code>NetworkAdaptationController</code> samples <code>pc.getStats()</code> every second and reacts:</p>
         <div class="tablewrap"><table>
         <thead>
@@ -394,8 +503,8 @@
         </tr>
         </tbody></table></div>
         <p>It appears in the voice overlay, the video top bar, and as compact bars in the
-        minimized widget, and stays hidden until the first sample has data.</p>
-        <h2 id="verifying-a-change">Verifying a change</h2>
+        minimized widget, and stays hidden until the first sample has data.</p></section>
+<section class="chapter"><h2 id="verifying-a-change">Verifying a change</h2>
         <p>Unit tests cover SDP rewriting, video codec selection and the adaptation
         decision:</p>
         <pre><code class="language-bash">npm test
@@ -409,22 +518,15 @@
         or two and recovers when the link clears</li>
         <li>audio bitrate holds steady while video adapts</li>
         <li>the in-call indicator moves through Fair and Weak as the link degrades</li>
-        </ul>
-
-        <nav class="more">
-            <h2>More documentation</h2>
-            <ul>
-                <li><a href="/docs/">Documentation</a></li>
-                <li><a href="/docs/faq/">Frequently asked questions</a></li>
-                <li><a href="/docs/architecture/">Architecture</a></li>
-                <li><a href="/docs/cryptography/">Cryptography</a></li>
-                <li><a href="/docs/descriptor-sbq2/">SBQ2 — connection descriptor v2</a></li>
-                <li><a href="/docs/configuration/">Configuration</a></li>
-                <li><a href="/docs/api/">API Notes</a></li>
-                <li><a href="/docs/contributing/">Contributing</a></li>
-                <li><a href="/docs/use-policy/">Use policy and limitations</a></li>
-            </ul>
-        </nav>
+        </ul></section>
+    </article>
+    <div class="cta">
+        <a class="inl" href="/docs/">All documentation</a>
+        <a class="btn" href="/docs/faq/">Open FAQ →</a>
     </div>
+    <footer>Documentation is available in English.</footer>
+  </main>
+</div>
+
 </body>
 </html>

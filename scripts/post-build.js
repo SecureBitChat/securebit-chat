@@ -141,6 +141,15 @@ function appShellPaths() {
     } catch (error) {
         console.warn('⚠️  Could not read locales/site.json:', error.message);
     }
+    // Guide pages use the same versioned theme script and palette as the app.
+    for (const shell of shells.slice()) {
+        for (const slug of Object.keys(require('../config/chat-guides.json'))) {
+            shells.push(path.join(path.dirname(shell), slug, 'index.html'));
+        }
+    }
+    for (const { url } of require('./build-docs').docPages()) {
+        shells.push(path.join(CONFIG.publicDir, url, 'index.html'));
+    }
     return shells;
 }
 

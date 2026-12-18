@@ -27,6 +27,7 @@ import { GROUP_LIMITS } from './group/groupCrypto.js';
 import { createGroupSender } from './group/groupSender.js';
 import { spring, snapTarget, rubberband, velocityTracker, prefersReducedMotion, SPRING } from './ui/motion.js';
 import { t, direction, LTR_TEXT } from './i18n/index.js';
+import { LandingFooter } from './components/ui/LandingFooter.jsx';
 import { LanguageSuggestion } from './components/ui/LanguageSuggestion.jsx';
 
 // +1 in a left-to-right locale, -1 in a right-to-left one. Only the handful of
@@ -470,7 +471,6 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                 }, "Enter the verified code"),
                                 React.createElement('input', {
                                     key: 'sas-input',
-                                    type: 'text',
                                     dir: 'ltr',
                                     value: sasInput,
                                     // The safety code is seven DIGITS and has been for as
@@ -1900,7 +1900,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         })
                         : null;
 
-                    const rightPanel = h('div', { key: 'right', style: compact
+                    const rightPanel = h('div', { key: 'right', id: compact ? undefined : 'sb-connect', style: compact
                         ? { flex: 1, minWidth: 0, width: '100%', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100%' }
                         : { flex: '0.95 1 460px', minWidth: 'min(100%, 320px)', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', height: '100vh' } }, [
                         h('div', { key: 'scroll', className: 'custom-scrollbar', style: { flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', padding: '42px 44px' } },
@@ -1943,12 +1943,16 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
 
                     const hero = h('div', { key: 'hero', style: { display: 'flex', flexWrap: 'wrap', minHeight: '100vh', width: '100%', background: 'var(--sb-bg)', color: 'var(--sb-text-2)' } }, [leftPanel, rightPanel]);
 
-                    // Full-bleed dark bands — match the design mockups (not clamped to max-w-4xl).
-                    const uniqueSection = atIntro && h(UniqueFeatureSlider, { key: 'unique-features-slider' });
-                    const partnersSection = atIntro && h(BecomePartner, { key: 'become-partner' });
-                    const roadmapSection = atIntro && h(Roadmap, { key: 'roadmap' });
-                    const donateSection = atIntro && h(DonateCrypto, { key: 'donate-crypto' });
-                    const communitySection = atIntro && h(CommunityCTA, { key: 'community-cta' });
+                    // The landing sections have no connection state. Reuse their elements
+                    // across session updates while preserving each section's own hooks.
+                    const landingSections = React.useMemo(() => atIntro && !compact ? [
+                        h(UniqueFeatureSlider, { key: 'unique-features-slider' }),
+                        h(BecomePartner, { key: 'become-partner' }),
+                        h(Roadmap, { key: 'roadmap' }),
+                        h(DonateCrypto, { key: 'donate-crypto' }),
+                        h(CommunityCTA, { key: 'community-cta' }),
+                        h(LandingFooter, { key: 'landing-footer' })
+                    ] : [], [atIntro, compact]);
 
                     // Ship the keyframes inside app.js so the animations can never go
                     // stale against a service-worker-cached components.css.
@@ -2002,7 +2006,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         return h('div', { className: 'sb-start', style: { flex: 1, minHeight: 0, width: '100%', display: 'flex', flexDirection: 'column', background: 'var(--sb-bg)', color: 'var(--sb-text-2)' } }, [keyframeStyle, rightPanel, qrModal]);
                     }
 
-                    return h('div', { className: 'sb-start', style: { width: '100%' } }, [keyframeStyle, hero, uniqueSection, partnersSection, roadmapSection, donateSection, communitySection, qrModal]);
+                    return h('div', { className: 'sb-start', id: 'top', style: { width: '100%' } }, [keyframeStyle, hero, ...landingSections, qrModal]);
                 };
         
                 // Global scroll function - defined outside components to ensure availability
@@ -2376,7 +2380,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             const PHONE_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
                             const VIDEO_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2.5"/></svg>';
                             return [
-                                React.createElement('button', { key: 'call-audio', className: callReady ? 'sb-call-btn' : 'sb-call-btn sb-call-off', disabled: !callReady, onClick: () => startCall(false), title: callReady ? t('chat.startVoiceCall') : t('chat.verifyForCalls'), style: callBtnStyle, dangerouslySetInnerHTML: { __html: PHONE_SVG } }),
+                                React.createElement('button', { key: 'call-audio', className: callReady ? 'sb-call-btn' : 'sb-call-btn sb-call-off', disabled: !callReady, onClick: () => startCall(false), title: callReady ? (webrtcManager._config?.webrtc?.sframeAudio ? 'SFrame · ' : '') + t('chat.startVoiceCall') : t('chat.verifyForCalls'), style: callBtnStyle, dangerouslySetInnerHTML: { __html: PHONE_SVG } }),
                                 React.createElement('button', { key: 'call-video', className: callReady ? 'sb-call-btn' : 'sb-call-btn sb-call-off', disabled: !callReady, onClick: () => startCall(true), title: callReady ? t('chat.startVideoCall') : t('chat.verifyForCalls'), style: callBtnStyle, dangerouslySetInnerHTML: { __html: VIDEO_SVG } })
                             ];
                         })()),
@@ -3904,7 +3908,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     // slice (declared in the active-session view block above).
                     const [showQRScanner, setShowQRScanner] = React.useState(false);
                     const [showQRScannerModal, setShowQRScannerModal] = React.useState(false);
-                    // The QR bundle is fetched on idle after mount (see app-boot.js), so on a
+                    // The QR bundle is fetched on demand (see app-boot.js), so on a
                     // cold load it can still be in flight when someone opens the scanner. This
                     // flips when it lands and re-runs the effect that starts the camera;
                     // without it, opening the modal early left a permanently black viewfinder.
@@ -3995,9 +3999,8 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         });
                     }, []);
 
-                    // Our relay's credential is minted by the site and expires daily;
-                    // fetch one now and keep it renewed. See network/turnCredentials.js.
-                    React.useEffect(() => { startTurnCredentialRefresh(); }, []);
+                    // Hosted connections request TURN on demand. Legacy deployments can still renew coturn.
+                    React.useEffect(() => { if (!window.SECUREBIT_MANAGED_TURN) startTurnCredentialRefresh({deviceAccess: typeof __SB_DEVICE_TURN__ !== 'undefined' && __SB_DEVICE_TURN__ === true}); }, []);
 
                     const addMessageWithAutoScroll = React.useCallback((message, type, opts = {}) => {
                         const newId = Date.now() + Math.random();
@@ -4598,6 +4601,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             {
                                 webrtc: {
                                     relayOnly: relayOnlyMode,
+                                    sframeAudio: typeof __SB_SFRAME_AUDIO__ !== 'undefined' && __SB_SFRAME_AUDIO__ === true,
                                     // Priority: user's custom servers > operator override > built-in defaults.
                                     iceServers: (Array.isArray(customIceServers) && customIceServers.length)
                                         ? customIceServers
@@ -6274,7 +6278,10 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             setShowQRCode(false);
                             setQrCodeUrl('');
                             
-                            const offer = await webrtcManagerRef.current.createSecureOffer();
+                            const [offer] = await Promise.all([
+                                webrtcManagerRef.current.createSecureOffer(),
+                                window.loadQrBundle()
+                            ]);
                             
                             // Store offer data directly (no encryption needed with SAS)
                             setOfferData(offer);
@@ -6391,6 +6398,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             }
         
                             try {
+                                await window.loadQrBundle();
                                 setMessages(prev => [...prev, { 
                                     message: t('flow.processingInvitation'), 
                                     type: 'system',
@@ -6553,6 +6561,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             }
         
                             try {
+                                await window.loadQrBundle();
                                 setMessages(prev => [...prev, { 
                                     message: t('flow.processingResponse'), 
                                     type: 'system',
@@ -7104,6 +7113,12 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
 
                     // QR Scanner initialization
                     React.useEffect(() => {
+                        if (showQRScannerModal && !window.Html5Qrcode) {
+                            window.loadQrBundle().then(() => {
+                                if (!window.Html5Qrcode) setShowQRScannerModal(false);
+                            });
+                            return;
+                        }
                         if (showQRScannerModal && window.Html5Qrcode) {
                             const html5Qrcode = new window.Html5Qrcode("qr-reader");
                             const config = { 

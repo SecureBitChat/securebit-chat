@@ -1,0 +1,50 @@
+.stage { display: none }
+.demo:has([value="0"]:checked) #stage-0,
+.demo:has([value="1"]:checked) #stage-1,
+.demo:has([value="2"]:checked) #stage-2 { display: block }
+.stage .say { font-weight: 700; color: var(--sb-text-1); font-size: 15.5px; margin-bottom: 12px; min-height: 3.3em }
+.tablet { border: 8px solid var(--sb-surface-2); outline: 1px solid rgba(var(--sb-ink),.14); border-radius: 22px; background: var(--sb-bg-deep); min-height: 250px; display: flex; flex-direction: column; justify-content: center; padding: 18px; gap: 10px; color: var(--muted); font-size: 13px; text-align: center }
+.mock { font-weight: 600; border-radius: 9px; padding: 9px 6px; border: 1px solid rgba(var(--sb-ink),.12); color: var(--sb-text-2); line-height: 1.45 }
+.mock.on { background: var(--sb-orange-solid); border-color: transparent; color: var(--sb-on-accent) }
+.field { font: 500 12.5px ui-monospace,Menlo,monospace; border: 1px dashed rgba(var(--sb-ink),.18); border-radius: 9px; padding: 10px 12px; text-align: start }
+.tablet b { font: 600 clamp(24px,6vw,32px) ui-monospace,Menlo,monospace; letter-spacing: .06em; color: var(--sb-text-1) }
+#stage-2 .tablet { background: var(--sb-surface-2); padding: 6px; justify-content: end; position: relative }
+.tablet svg { position: absolute; inset: 0; height: 100%; object-fit: contain }
+.incoming { position: relative; background: var(--sb-surface); color: var(--sb-text-2); border: var(--rule); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 600; text-align: start }
+.incoming .mock { padding: 6px 14px; flex-shrink: 0; max-width: 48% }
+.conversation .sub { margin-bottom: 32px }
+.guide-body,.fixes > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px }
+.guide-body li { padding: 18px 22px 24px }
+.num { font: 700 12px ui-monospace,Menlo,monospace; color: var(--sb-orange) }
+.guide-body blockquote { font-size: 17px; font-weight: 700; color: var(--sb-text-1); line-height: 1.4; background: var(--sb-bg-deep); border-radius: 14px; border-end-start-radius: 4px; padding: 16px 18px; margin: 0 0 18px }
+.card p:not(.say) { font-size: 14.5px }
+.fixes h2 { margin-bottom: 28px }
+.fixes > div { gap: 14px }
+.fixes .card { padding: 22px }
+.fixes svg { width: 26px; height: 26px; fill: none; stroke: var(--sb-orange); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 12px }
+main .setup-link { text-align: center; margin: -22px 16px 56px }
+@media(max-width:900px) {
+    .vault .wrap,.guide-body,.fixes > div { grid-template-columns: 1fr }
+    .vault .wrap { gap: 36px }
+    main .wrap:not(.faq) { max-width: 640px }
+    .vault { padding-top: 44px }
+    .actions .button { width: auto }
+}
+@media(max-width:600px) {
+    main .wrap:not(.faq) { width: calc(100% - 32px) }
+    main section { padding-block: 32px }
+    .vault { padding-block: 36px 32px }
+    .vault .lead { font-size: 16px }
+    .actions a,.actions .button { width: 100%; padding-inline: 12px }
+    .vault .facts { margin-top: 20px; gap: 6px 12px; font-size: 13px }
+    .demo { padding: 16px }
+    .tabs { gap: 3px }
+    .tabs span { font-size: 12px; padding-inline: 2px }
+    .guide-body li,.fixes .card { padding: 18px }
+    main .setup-link { margin: -12px 16px 40px }
+}
+@media(max-width:380px) {
+    .tabs span { font-size: 11px }
+    .tabs label:first-child { grid-column: span 2 }
+    .tabs { grid-template-columns: 2fr 1fr 2fr 2fr }
+}

@@ -34,7 +34,8 @@ const template = read('templates/index.template.html');
     const head = template.slice(0, template.indexOf('</head>'));
     assert.ok(head.includes(tag[0]), 'theme-boot must be in <head>');
     assert.ok(
-        head.indexOf(tag[0]) < head.indexOf('/assets/app.css'),
+        // A preload only fetches bytes. The actual stylesheet must follow theme-boot.
+        head.indexOf(tag[0]) < head.indexOf('<link rel="stylesheet" href="/assets/app.css'),
         'theme-boot must run before the stylesheet so the first match is already correct'
     );
 
@@ -219,7 +220,7 @@ const template = read('templates/index.template.html');
         ...readdirSync(new URL('../src/components/ui', import.meta.url))
             .filter((f) => f.endsWith('.jsx')).map((f) => `src/components/ui/${f}`),
         'src/app.jsx',
-        'src/styles/main.css', 'src/styles/components.css',
+        'src/styles/main.css', 'src/styles/components.css', 'src/styles/roadmap.css',
         'src/styles/apple-motion.css', 'src/styles/pwa.css',
         'src/pwa/install-prompt.js', 'src/pwa/pwa-manager.js', 'src/scripts/pwa-globals.js',
     ];
@@ -385,17 +386,16 @@ const template = read('templates/index.template.html');
     assert.equal(/parseInt\([^)]*\.slice\(1\)/.test(roadmap), false,
         'a var() reference cannot be split into channels by hand; publish the channels instead');
 
-    // The status pills (Released, In development, ...) were removed on every screen: the
-    // timeline marker already says where a milestone stands. Neither the component nor
-    // any language may bring the words back half-way.
-    assert.equal(/roadmap\.status\./.test(roadmap), false,
-        'the roadmap must not render a status label');
+    // Work in progress must be distinguishable from future plans without relying on colour.
+    assert.ok(roadmap.includes("t('roadmap.status.dev')"));
+    const milestones = JSON.parse(read('config/roadmap.json'));
+    assert.deepEqual(milestones.filter(d => d.status === 'dev').map(d => d.v), ['v7.0']);
     const localeFiles = readdirSync(new URL('../locales', import.meta.url))
         .filter((f) => /^[a-z]{2}\.json$/.test(f));
     assert.ok(localeFiles.length >= 13, 'every language file is checked');
     for (const file of localeFiles) {
         const raw = read(`locales/${file}`);
-        assert.equal(/"roadmap\.status\./.test(raw), false, `${file} still carries roadmap status labels`);
+        assert.ok(JSON.parse(raw).ui['roadmap.status.dev']?.trim(), `${file} lacks the development label`);
     }
 }
 

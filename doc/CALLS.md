@@ -1,6 +1,6 @@
 # Voice and video calls
 
-Calls run over the same peer connection as the chat. Media is added to the
+Default calls run over the same peer connection as the chat. Media is added to the
 existing connection and renegotiated onto it, and the call SDP is exchanged over
 the encrypted data channel rather than through any signalling service. Media
 therefore inherits the session's verification: the DTLS-SRTP fingerprints
@@ -9,6 +9,36 @@ negotiated for the media were themselves carried over an authenticated channel.
 All tunable values live in `src/network/webrtc/config.js`. This document explains
 where they come from, because the numbers are otherwise indistinguishable from
 arbitrary choices.
+
+## What is protected in 6.9.0
+
+### Text
+
+Current compatible SBQ2 peers combine ECDH with ML-KEM-1024 at session
+setup. Compare the SAS with your contact over a separate trusted channel.
+Messages use AES-256-GCM and the Double Ratchet. If you require ML-KEM,
+enable the corresponding setting before connecting to an older client.
+The handshake still uses classical ECDSA signatures.
+
+### Audio
+
+The released web client protects voice with DTLS-SRTP. The [optional voice preview](https://securebit.chat/audio-lab/chat/) also encrypts each Opus frame with [SFrame](https://www.rfc-editor.org/rfc/rfc9605.html).
+It requires a verified hybrid session and a fresh key for each sender per
+call. A temporary interruption pauses voice for at most 30 seconds. Both
+peers must authenticate new encrypted frames before voice resumes. Losing
+the verified session ends the call. Redialling creates new media keys. A replacement chat session requires
+a new SAS check. There is no fallback to an ordinary call. Both people must open the preview. It remains separate from the default messenger.
+
+### What happens on a mobile network?
+
+The hosted client requests temporary Cloudflare TURN access before gathering ICE candidates. A direct route and a relay can be tested in one exchange. TURN forwards encrypted packets. It does not receive the media keys. In relay-only mode a missing relay prevents the connection.
+
+In a forced-relay check with Safari on cellular and Android Chrome on Wi-Fi, voice returned in both directions after a short iPhone lock. A longer suspension can close the session. If that happens, reconnect and compare the new SAS before calling again.
+
+### Video
+
+Video uses DTLS-SRTP. The experimental audio keys never protect video.
+Frame encryption for video has not been enabled.
 
 ## Where the settings attach
 

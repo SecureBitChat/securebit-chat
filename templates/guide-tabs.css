@@ -1,0 +1,7 @@
+.demo .demo-head { margin: 0 0 14px }
+.tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; background: var(--sb-bg-deep); padding: 5px; border-radius: 12px; margin-bottom: 14px }
+.tabs label { position: relative; display: grid }
+.tabs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.tabs span { display: grid; place-items: center; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); padding: 8px 4px; min-height: 40px; border-radius: 8px }
+.tabs :checked + span { background: var(--sb-surface); color: var(--sb-orange); box-shadow: 0 1px 6px rgba(0,0,0,.12) }
+.tabs :focus-visible + span { outline: 2px solid var(--sb-orange) }

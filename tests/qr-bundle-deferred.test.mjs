@@ -21,7 +21,7 @@ for (const shell of shells) {
     // Comments are allowed to mention it; a <script src> is not.
     const tags = [...html.matchAll(/<script[^>]*src="([^"]*)"/g)].map((m) => m[1]);
     assert.equal(tags.some((src) => src.includes('qr-local')), false,
-        `${shell} loads the QR bundle up front — it belongs behind app-boot's idle fetch`);
+        `${shell} loads the QR bundle up front — it belongs behind an explicit user action`);
     assert.equal(tags.some((src) => src.includes('QRScanner')), false,
         `${shell} still loads QRScanner.js, which registers a window.QRScanner nothing reads`);
 }
@@ -31,7 +31,14 @@ for (const shell of shells) {
     const boot = read('src/scripts/app-boot.js');
     assert.match(boot, /import\(\s*['"]\/dist\/qr-local\.js['"]\s*\)/,
         'app-boot.js no longer imports the QR bundle — nothing else does either');
-    assert.ok(boot.includes('scheduleQrBundle()'), 'app-boot.js never schedules the QR fetch');
+    assert.ok(boot.includes('window.loadQrBundle ='));
+    assert.doesNotMatch(boot, /(?:scheduleQrBundle|loadQrBundle)\(/, 'startup must not request QR');
+    const handlers = read('src/app.jsx');
+    for (const name of ['handleCreateOffer', 'handleCreateAnswer', 'handleConnect']) {
+        const start = handlers.indexOf('const ' + name + ' = async');
+        assert.ok(start >= 0 && handlers.slice(start, start + 1200).includes('window.loadQrBundle()'), name);
+    }
+    assert.match(handlers, /showQRScannerModal && !window.Html5Qrcode\) \{\s*window.loadQrBundle\(/);
     assert.ok(boot.includes('securebit:qr-ready'),
         'app-boot.js must announce the bundle, or a scanner opened early never starts');
 

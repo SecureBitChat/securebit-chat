@@ -1,8 +1,9 @@
+import { fetchDeviceTurn } from './deviceTurn.js';
 // Keeps the credential for SecureBit's own TURN relay fresh.
 //
 // The relay's credential is no longer something the client carries: it is minted
 // by the site (POST /api/turn-credentials, see deploy/turn-credentials.js) and
-// expires after a day. This module fetches one at startup and again before it
+// expires according to the issuer TTL. This module fetches one at startup and again before it
 // runs out, and writes it into the ICE list the connection managers already hold.
 //
 // The update is made IN PLACE on the existing entry objects. Every manager keeps a
@@ -19,6 +20,14 @@
 
 const ENDPOINT = '/api/turn-credentials';
 const OWN_RELAY_HOSTS = ['turn.securebit.chat', '144.172.96.126'];
+const CF_URLS = new Set([
+    'turn:turn.securebit.chat:3478?transport=udp',
+    'turn:turn.securebit.chat:3478?transport=tcp',
+    'turn:turn.securebit.chat:80?transport=tcp',
+    'turns:turn.cloudflare.com:5349?transport=tcp',
+    'turns:turn.cloudflare.com:443?transport=tcp',
+]);
+const managed = new WeakMap();
 const MAX_FIELD = 512;
 // How long to wait before trying again after a failed fetch.
 const RETRY_DELAYS_MS = [60_000, 5 * 60_000, 15 * 60_000];
@@ -53,6 +62,17 @@ export function applyTurnCredentials(list, cred) {
     if (!Array.isArray(list) || !cred || !isCleanField(cred.username) || !isCleanField(cred.credential)) {
         return false;
     }
+    if (cred.provider === 'cloudflare') {
+        if (!Array.isArray(cred.urls) || !cred.urls.length || !cred.urls.every(url => CF_URLS.has(url))) return false;
+        let entry = managed.get(list);
+        if (!entry || !list.includes(entry)) {
+            entry = {};
+            managed.set(list, entry);
+            list.push(entry);
+        }
+        Object.assign(entry, {urls: [...cred.urls], username:cred.username, credential:cred.credential});
+        return true;
+    }
     let updated = false;
     for (const entry of list) {
         if (!isOwnRelayEntry(entry)) continue;
@@ -76,6 +96,14 @@ export function applyTurnCredentials(list, cred) {
 export function parseCredentialResponse(body, nowSeconds) {
     const server = body && Array.isArray(body.iceServers) ? body.iceServers[0] : null;
     if (!server || !isCleanField(server.username) || !isCleanField(server.credential)) return null;
+    if (body.provider === 'cloudflare') {
+        if (!Number.isSafeInteger(body.expires) || body.expires <= nowSeconds ||
+            body.expires > nowSeconds + 330 || body.ttl !== 300 || !Array.isArray(server.urls) ||
+            !server.urls.length || server.urls.length > CF_URLS.size || !server.urls.every(url => CF_URLS.has(url))) return null;
+        return {provider:body.provider, urls:server.urls.slice(), username:server.username,
+            credential:server.credential, expiry:body.expires, ttl:body.ttl};
+    }
+    if (body.provider != null) return null;
     // coturn REST-API usernames are "<expiry>:<label>"; refuse one already expired.
     const expiry = Number(String(server.username).split(':')[0]);
     if (!Number.isFinite(expiry) || expiry <= nowSeconds) return null;
@@ -114,21 +142,25 @@ export function startTurnCredentialRefresh(opts = {}) {
     async function refresh() {
         timer = null;
         try {
-            const res = await fetch(ENDPOINT, { method: 'POST', cache: 'no-store', credentials: 'omit' });
+            if (location.protocol !== 'https:') return;
+            const res = opts.deviceAccess ? await fetchDeviceTurn() : await fetch(ENDPOINT, { method: 'POST', cache: 'no-store', credentials:'same-origin',
+                mode:'same-origin', redirect:'error', signal:AbortSignal.timeout(12000) });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const cred = parseCredentialResponse(await res.json(), Date.now() / 1000);
             if (!cred) throw new Error('unusable response');
-            applyTurnCredentials(getList(), cred);
+            if (!applyTurnCredentials(getList(), cred)) throw Error('Relay unavailable');
             expiry = cred.expiry;
             ttl = cred.ttl;
             failures = 0;
             // Renew at half-life, so a call started just before renewal still has
             // hours of validity left for the relay to refresh its allocation.
             schedule(Math.max(60, ttl / 2) * 1000);
+            return true;
         } catch (_) {
             const delay = RETRY_DELAYS_MS[Math.min(failures, RETRY_DELAYS_MS.length - 1)];
             failures++;
             schedule(delay);
+            return false;
         }
     }
 
@@ -140,5 +172,40 @@ export function startTurnCredentialRefresh(opts = {}) {
         if (!expiry || expiry - now < ttl / 2) refresh();
     });
 
-    refresh();
+    return refresh();
+}
+
+// The hosted web client exchanges a single invitation. Gather relay candidates
+// alongside direct candidates so a NAT failure needs no second QR exchange.
+const requests = new WeakMap();
+export async function prepareHostedIce(list) {
+    if (typeof window === 'undefined' || !window.SECUREBIT_MANAGED_TURN ||
+        !Array.isArray(list) || list !== window.SECUREBIT_ICE_SERVERS) return;
+    const now = Date.now();
+    const previous = requests.get(list);
+    if (previous?.pending) return previous.pending;
+    if (previous?.retryAfter > now) return;
+    const state = {retryAfter: now + 15000};
+    requests.set(list, state);
+    state.pending = (async () => {
+        try {
+            const response = await fetchDeviceTurn(6000);
+            if (!response.ok) return;
+            const cred = parseCredentialResponse(await response.json(), Date.now()/1000);
+            if (cred?.provider !== 'cloudflare' || !applyTurnCredentials(list, cred)) return;
+            state.retryAfter = cred.expiry * 1000 - 90000;
+            state.expires = cred.expiry * 1000;
+        } catch {
+            // A missing relay never changes the configured ICE transport policy.
+        } finally {
+            state.pending = null;
+            state.expires ??= previous?.expires;
+            if (state.expires <= Date.now()) {
+                const index = list.indexOf(managed.get(list));
+                if (index >= 0) list.splice(index, 1);
+                managed.delete(list);
+            }
+        }
+    })();
+    return state.pending;
 }

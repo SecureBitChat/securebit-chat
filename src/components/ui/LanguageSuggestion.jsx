@@ -110,10 +110,11 @@ const LanguageSuggestion = () => {
     return React.createElement('div', {
         // A region rather than a dialog: it interrupts nothing and takes no focus.
         role: 'region',
+        className: 'sb-language-suggestion',
         'aria-label': t('language.label'),
         style: {
             // Bottom inline-start, because the install prompt owns the opposite corner.
-            position: 'fixed', bottom: '24px', insetInlineStart: '24px', zIndex: 50,
+            position: 'fixed', insetInlineStart: '24px', zIndex: 50,
             maxWidth: 'min(340px, calc(100vw - 48px))',
             display: 'flex', flexDirection: 'column', gap: '11px',
             padding: '14px 16px', borderRadius: '14px',
@@ -130,7 +131,7 @@ const LanguageSuggestion = () => {
         line,
         React.createElement('div', {
             key: 'actions',
-            style: { display: 'flex', alignItems: 'center', gap: '8px' },
+            style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' },
         }, [link, dismiss]),
     ]);
 };

@@ -1,0 +1,809 @@
+{
+  "open": "Ouvrir SecureBit",
+  "faq": "Questions fréquentes",
+  "more": "Autres guides",
+  "topics": {
+    "encrypted-chat": {
+      "heading": [
+        "Six chiffres identiques.",
+        "Est-ce suffisant ?"
+      ],
+      "lead": "SecureBit affiche un code de sécurité à sept chiffres sur les deux écrans. Vérifiez chaque chiffre. Essayez avec cet exemple.",
+      "focus": "« Seul le dernier chiffre change. »",
+      "description": "Votre navigateur chiffre chaque message avant son envoi. Comparez le code de sécurité avec votre interlocuteur avant de partager des fichiers ou de passer un appel.",
+      "stepsTitle": "Vérifier le code de sécurité",
+      "steps": [
+        [
+          "Comparez les écrans",
+          "Dans la même pièce ? Posez les appareils côte à côte et comparez les chiffres un à un."
+        ],
+        [
+          "Ou appelez votre contact",
+          "Composez un numéro déjà utilisé ensemble. Votre contact lit le code et vous vérifiez chaque chiffre."
+        ],
+        [
+          "Confirmez tous les deux",
+          "Saisissez le code vérifié. Une fois les deux confirmations reçues, vous pouvez échanger messages et fichiers."
+        ]
+      ],
+      "paragraphs": [
+        "Refusez la connexion. Il peut s’agir de deux sessions distinctes avec un tiers entre vous."
+      ],
+      "faq": [
+        [
+          "Un seul chiffre diffère. Que faire ?",
+          "Coupez la connexion. Appelez le numéro habituel et comparez le nouveau code en entier après avoir recommencé."
+        ],
+        [
+          "Pourquoi comparer séparément ?",
+          "Le code dépend des clés de session. Un canal indépendant aide à repérer une invitation remplacée."
+        ],
+        [
+          "Comment les clés évoluent-elles ?",
+          "Les navigateurs établissent les clés de session et dérivent de nouvelles clés avec Double Ratchet. La clé privée reste sur votre appareil.",
+          "cryptography"
+        ]
+      ],
+      "sample": "Exemple de code",
+      "eyebrow": "Chat chiffré dans le navigateur",
+      "facts": [
+        "Sans compte",
+        "Sans numéro de téléphone",
+        "Clés Double Ratchet"
+      ],
+      "ask": "Les codes sont-ils identiques ?",
+      "options": [
+        "Oui, identiques",
+        "Non, différents"
+      ],
+      "wrong": [
+        "Regardez le dernier chiffre.",
+        "Vous voyez 3 et votre contact voit 8. Ne confirmez pas cette connexion."
+      ],
+      "correct": [
+        "Exact.",
+        "Un seul écart suffit. Déconnectez-vous et recommencez."
+      ],
+      "sub": "Après l’échange de l’invitation et de la réponse, chaque navigateur affiche un code.",
+      "warning": "En cas de différence",
+      "todo": [
+        "Déconnectez-vous.",
+        "Joignez votre contact par un moyen de confiance.",
+        "Recommencez et comparez le nouveau code en entier."
+      ],
+      "session": "Session",
+      "caption": "Deux sessions donnent deux codes. Une comparaison hors du chat révèle la différence.",
+      "crypto": "Le chiffrement des messages"
+    },
+    "chat-without-registration": {
+      "heading": [
+        "Chat sans inscription",
+        "en ligne"
+      ],
+      "lead": "Deux invitations à l’écran et personne ne répond ? Gardez-en une seule. L’autre personne doit choisir de rejoindre le canal.",
+      "focus": "À envoyer avec votre invitation",
+      "description": "Ouvrez un onglet pour discuter sans créer de compte. Aucun des participants n’a besoin d’adresse électronique, de mot de passe ou d’application à installer.",
+      "stepsTitle": "Deux écrans, deux rôles",
+      "steps": [
+        [
+          "Créer une invitation",
+          "Une personne crée le canal, génère les clés et transmet l’invitation en privé. Gardez l’onglet ouvert."
+        ],
+        [
+          "Renvoyer la réponse",
+          "L’autre personne choisit de rejoindre le canal, scanne le QR code ou colle le texte et renvoie la réponse. Le créateur la saisit dans l’onglet initial."
+        ],
+        [
+          "Comparer le code",
+          "Pour finir, comparez le code de sécurité en personne ou lors d’un appel indépendant. Confirmez uniquement si tout correspond."
+        ]
+      ],
+      "paragraphs": [
+        "Ouvre SecureBit, choisis « Rejoindre un canal » et colle mon invitation. Envoie-moi la réponse affichée et garde l’onglet ouvert.",
+        "Il n’y a pas de compte permettant de récupérer la conversation. Enregistrez les fichiers utiles et convenez d’un moyen de partager une nouvelle invitation plus tard."
+      ],
+      "faq": [
+        [
+          "Pourquoi l’invitation échoue-t-elle ?",
+          "Elle expire après 30 minutes. Créez-en une nouvelle et utilisez la réponse correspondante."
+        ],
+        [
+          "Peut-on se passer de caméra ?",
+          "Oui. Copiez intégralement les deux codes dans les champs prévus."
+        ],
+        [
+          "Faut-il une application ?",
+          "Non. Un navigateur compatible avec WebRTC et Web Crypto suffit."
+        ]
+      ],
+      "eyebrow": "Sans compte ni application à télécharger",
+      "how": "Voir les trois étapes",
+      "facts": [
+        "Sans e-mail",
+        "Sans mot de passe",
+        "Dans le navigateur"
+      ],
+      "roles": [
+        "Hôte",
+        "Invité",
+        "À deux"
+      ],
+      "subtitle": "Une invitation à l’aller, une réponse au retour. Comparez ensuite vos codes.",
+      "safety": "Comment vérifier le code de sécurité",
+      "hint": "Sélectionnez le message pour le copier."
+    },
+    "p2p-chat": {
+      "heading": [
+        "Chat P2P",
+        "avec WebRTC"
+      ],
+      "lead": "Hier, la discussion fonctionnait à la maison. Au bureau, la connexion reste en attente après la réponse. Que vérifier ?",
+      "focus": "Connexion directe ou relais ?",
+      "description": "Deux navigateurs peuvent échanger directement des messages. Si le réseau bloque ce chemin, un relais TURN peut acheminer les paquets chiffrés.",
+      "stepsTitle": "Quand la connexion reste en attente",
+      "steps": [
+        [
+          "Invitation refusée",
+          "Vérifiez que le code est complet et que l’invitation date de moins de 30 minutes."
+        ],
+        [
+          "Toujours en attente après la réponse",
+          "Si vous y êtes autorisé, ouvrez une nouvelle session en données mobiles. Si elle aboutit, vérifiez les contraintes du premier réseau."
+        ],
+        [
+          "Seul le mode relais échoue",
+          "Vérifiez l’accès à TURN des deux côtés. Après toute modification, échangez de nouveaux codes."
+        ]
+      ],
+      "paragraphs": [
+        "Configurez TURN et choisissez le mode relais seul avant de créer ou de rejoindre une session."
+      ],
+      "faq": [
+        [
+          "Quelle différence entre STUN et TURN ?",
+          "STUN aide à découvrir l’adresse publique. TURN relaie les paquets chiffrés."
+        ],
+        [
+          "Peut-on recevoir hors ligne ?",
+          "Les deux navigateurs doivent être connectés. Il n’y a pas de boîte de réception centrale."
+        ],
+        [
+          "Pourquoi seul le mode relais échoue-t-il ?",
+          "Il exclut les trajets directs. Vérifiez que le serveur TURN est accessible et les identifiants encore valables."
+        ]
+      ],
+      "eyebrow": "Pair à pair dans le navigateur",
+      "cta": "Repérer le blocage",
+      "facts": [
+        "Pas de boîte centrale",
+        "Direct ou relais",
+        "Contenu chiffré"
+      ],
+      "routeTitle": "Trajet des données",
+      "tabs": [
+        "Direct",
+        "Relais seul",
+        "Bloqué"
+      ],
+      "nodes": [
+        "chez vous",
+        "autre réseau",
+        "relais",
+        "trajet direct"
+      ],
+      "routes": [
+        [
+          "Les navigateurs communiquent directement.",
+          "Chacun peut voir l’adresse IP publique de l’autre."
+        ],
+        [
+          "Votre interlocuteur ne voit pas votre IP.",
+          "Le relais voit les adresses et les horaires, le contenu reste chiffré."
+        ],
+        [
+          "Le réseau bloque le trajet direct.",
+          "Vérifiez TURN dans les paramètres avancés."
+        ]
+      ],
+      "subtitle": "À quelle étape la connexion s’arrête-t-elle ?",
+      "settings": "Paramètres réseau",
+      "comparison": [
+        [
+          "Trajet",
+          "Entre les navigateurs",
+          "Via un serveur TURN"
+        ],
+        [
+          "Votre IP publique",
+          "Parfois visible par l’autre personne",
+          "Masquée à l’autre personne"
+        ],
+        [
+          "Données réseau",
+          "Aucun relais",
+          "Le relais voit les adresses et les horaires"
+        ],
+        [
+          "Messages",
+          "Chiffrés",
+          "Toujours chiffrés"
+        ],
+        [
+          "Conditions",
+          "Trafic direct autorisé",
+          "TURN accessible aux deux personnes"
+        ]
+      ]
+    },
+    "chat-without-phone-number": {
+      "heading": [
+        "Chat sans numéro",
+        "de téléphone"
+      ],
+      "lead": "Un photographe vous propose deux clichés à la fin d’un atelier. Vous avez une tablette en Wi-Fi et préférez garder votre numéro pour vous.",
+      "focus": "Une autre photo demain ?",
+      "description": "Discutez en Wi-Fi depuis un ordinateur ou une tablette. Échangez une invitation et une réponse sans carte SIM ni code de vérification par SMS.",
+      "stepsTitle": "Qu’est-ce qui peut vous identifier ?",
+      "steps": [
+        [
+          "À la même table",
+          "Montrez le QR code de l’invitation, scannez la réponse et comparez les codes de sécurité côte à côte."
+        ],
+        [
+          "Après la rencontre",
+          "Une adresse professionnelle peut révéler votre employeur et votre signature peut contenir votre numéro."
+        ],
+        [
+          "Dans la photo",
+          "Retirez les coordonnées GPS de la copie et vérifiez si un badge est visible."
+        ]
+      ],
+      "paragraphs": [
+        "Convenez d’un moyen de demander l’original avant de partir. Il n’y a pas de recherche par numéro.",
+        "En connexion directe, votre interlocuteur peut voir votre adresse IP."
+      ],
+      "faq": [
+        [
+          "Quand arrive le SMS ?",
+          "Aucun SMS n’est envoyé. Les deux appareils calculent le code de la session."
+        ],
+        [
+          "Une tablette sans SIM suffit-elle ?",
+          "Oui, avec un accès à Internet et un navigateur compatible."
+        ],
+        [
+          "Peut-on me trouver par mon numéro ?",
+          "SecureBit ne propose pas d’annuaire téléphonique. Échangez les codes en privé."
+        ]
+      ],
+      "eyebrow": "Sans carte SIM ni code SMS",
+      "cta": "Ce qui peut vous identifier",
+      "facts": [
+        "Pas d’annuaire",
+        "En Wi-Fi",
+        "Invitation par QR code"
+      ],
+      "question": "Votre numéro reste privé. Et le reste ?",
+      "hint": "Retirez les indices personnels de cet exemple.",
+      "fields": [
+        "Adresse d’expédition",
+        "Signature automatique",
+        "Lieu de prise de vue",
+        "Dans le cadre"
+      ],
+      "badge": "Badge nominatif",
+      "remove": "Retirer",
+      "removed": "Retiré",
+      "subtitle": "Votre numéro n’est pas le seul indice.",
+      "limit": "Limites de confidentialité",
+      "policy": "En savoir plus",
+      "ip": "En connexion directe, votre interlocuteur peut voir votre adresse IP."
+    },
+    "encrypted-file-transfer": {
+      "heading": [
+        "Envoyer un fichier",
+        "sans stockage cloud"
+      ],
+      "description": "Votre éditrice attend la version finale. Envoyez le PDF dans le navigateur pendant que vous êtes en ligne, sans créer de lien de téléchargement.",
+      "lead": "Votre éditrice attend la version finale. Envoyez le PDF dans le navigateur pendant que vous êtes en ligne, sans créer de lien de téléchargement.",
+      "stepsTitle": "Ce que voit votre éditrice",
+      "steps": [
+        [
+          "L’invitation",
+          "Envoyez-la en privé, collez la réponse et comparez le code de sécurité lors d’un appel séparé."
+        ],
+        [
+          "Le nom et la taille",
+          "Vérifiez la version du manuscrit. L’éditrice verra ces informations avant d’accepter."
+        ],
+        [
+          "Le document",
+          "Le transfert commence après son accord. Gardez les onglets ouverts et vérifiez ensemble la dernière page."
+        ]
+      ],
+      "focus": "Pourquoi ce PDF de 60 Mo est-il refusé ?",
+      "paragraphs": [
+        "La limite PDF est de 50 Mo. Divisez le scan ou réduisez sa résolution. Préservez les originaux signés numériquement."
+      ],
+      "faq": [
+        [
+          "Et demain ?",
+          "Il faudra vous reconnecter. Aucun fichier ne reste en attente sur le serveur."
+        ],
+        [
+          "Une coupure ?",
+          "Vérifiez la réception puis renvoyez le fichier si besoin après avoir vérifié le nouveau code."
+        ],
+        [
+          "La copie disparaît-elle ?",
+          "Le téléchargement reste sur l’appareil destinataire."
+        ]
+      ],
+      "table": [
+        [
+          "Format",
+          "Exemple",
+          "Limite"
+        ],
+        [
+          "PDF",
+          "Contrat",
+          "50 Mo"
+        ],
+        [
+          "JPG, PNG",
+          "Photo",
+          "25 Mo"
+        ],
+        [
+          "TXT",
+          "Notes",
+          "10 Mo"
+        ],
+        [
+          "ZIP",
+          "Archive",
+          "100 Mo"
+        ]
+      ],
+      "eyebrow": "Transfert de fichiers chiffré",
+      "facts": [
+        "Sans compte",
+        "Sans copie en ligne",
+        "Accord du destinataire"
+      ],
+      "ask": "Peut-on envoyer ce fichier ?",
+      "limits": "Limites de taille",
+      "limitNote": "La limite dépend du format.",
+      "allowed": "Envoi possible.",
+      "rejected": "Fichier refusé.",
+      "reasons": [
+        "Le PDF fait moins de 50 Mo.",
+        "Le PDF dépasse 50 Mo. Réduisez la résolution ou divisez le document.",
+        "Le ZIP fait moins de 100 Mo.",
+        "Les programmes et scripts sont bloqués quelle que soit leur taille."
+      ],
+      "subtitle": "Le destinataire voit le nom et la taille avant de donner son accord.",
+      "warning": "Fichier refusé",
+      "todo": [
+        "Vérifiez la lisibilité des signatures et des petits caractères.",
+        "Ne réexportez pas un original signé numériquement.",
+        "Convenez d’un autre moyen de transmettre l’original intact."
+      ]
+    },
+    "video-call-without-registration": {
+      "heading": [
+        "Appel vidéo",
+        "sans inscription"
+      ],
+      "description": "Votre grand-mère vient d’ouvrir le site sur sa tablette. Restez au téléphone le temps de la guider jusqu’au premier appel vidéo.",
+      "lead": "Votre grand-mère vient d’ouvrir le site sur sa tablette. Restez au téléphone le temps de la guider jusqu’au premier appel vidéo.",
+      "stepsTitle": "Trois phrases pour la guider",
+      "steps": [
+        [
+          "« Renvoie-moi la réponse. »",
+          "Créez une invitation. Elle choisit de rejoindre la discussion et colle votre code. Saisissez sa réponse dans l’onglet initial."
+        ],
+        [
+          "« Lis-moi ton code. »",
+          "Comparez chaque caractère et confirmez ensemble. Raccrochez pour libérer le micro."
+        ],
+        [
+          "« Je t’appelle maintenant. »",
+          "Lancez la vidéo. Autorisez la caméra et le micro. Votre grand-mère doit aussi accepter l’appel."
+        ]
+      ],
+      "focus": "Elle ne vous entend pas ?",
+      "paragraphs": [
+        "Vérifiez le mode muet, les autorisations du site et le micro du casque."
+      ],
+      "faq": [
+        [
+          "Un lien suffit-il ?",
+          "Il faut aussi transmettre la réponse à la personne qui invite."
+        ],
+        [
+          "Peut-on écrire avant ?",
+          "Oui, après vérification, sans caméra."
+        ],
+        [
+          "Écran noir ?",
+          "Fermez les autres applications vidéo et vérifiez les autorisations."
+        ]
+      ],
+      "eyebrow": "Appels vidéo dans le navigateur",
+      "facts": [
+        "Sans compte",
+        "Écrivez avant d’appeler",
+        "Caméra à la demande"
+      ],
+      "tablet": "Sur sa tablette",
+      "invite": "Invitation",
+      "readCode": "Lisez chaque chiffre à voix haute",
+      "subtitle": "Voici trois phrases pour passer du téléphone à la vidéo.",
+      "stepTitles": [
+        "Envoyez une invitation",
+        "Comparez le code",
+        "Activez la vidéo"
+      ],
+      "fixTitle": "En cas de problème",
+      "fixes": [
+        [
+          "L’écran reste noir",
+          "Fermez les autres applications qui utilisent la caméra."
+        ],
+        [
+          "L’image se fige",
+          "Coupez la vidéo et poursuivez la conversation en audio."
+        ]
+      ],
+      "faqTitle": "Avant d’activer la caméra"
+    },
+    "securebit-vs-signal": {
+      "heading": [
+        "SecureBit ou Signal ?",
+        "Inviter sans créer de compte"
+      ],
+      "description": "Votre invité ouvre SecureBit dans le navigateur, sans application ni numéro de téléphone. Échangez l’invitation et la réponse puis vérifiez le code.",
+      "lead": "Votre invité ouvre SecureBit dans le navigateur, sans application ni numéro de téléphone. Échangez l’invitation et la réponse puis vérifiez le code.",
+      "stepsTitle": "Comment allez-vous travailler ?",
+      "steps": [
+        [
+          "SecureBit pour une traduction",
+          "Envoyez une page du contrat en privé. Seuls vous et la traductrice pouvez la lire. Le serveur ne conserve rien du document."
+        ],
+        [
+          "SecureBit avec un invité",
+          "Dans le navigateur, huit personnes au maximum vérifient le même code puis lancent une conférence audio ou vidéo."
+        ],
+        [
+          "Signal pour répondre plus tard",
+          "Si la traductrice revient demain, Signal permet de lui écrire dès ce soir. SecureBit exige votre présence simultanée."
+        ]
+      ],
+      "focus": "Où attend le message ?",
+      "faq": [
+        [
+          "Déjà sur Signal ?",
+          "Gardez votre fil habituel. SecureBit sert à inviter ponctuellement sans compte."
+        ],
+        [
+          "Au bureau ?",
+          "Si le règlement le permet, utilisez le navigateur. Signal Desktop nécessite une association à l’appareil principal."
+        ],
+        [
+          "Que garder ?",
+          "Enregistrez le document corrigé avant la fermeture. La prochaine session repart de zéro."
+        ]
+      ],
+      "choices": [
+        "Entretien ponctuel",
+        "En équipe",
+        "En décalé"
+      ],
+      "sourceLabels": [
+        "Confidentialité",
+        "Appareils associés",
+        "Inscription sans numéro"
+      ],
+      "eyebrow": "Comparatif des messageries",
+      "cta": "Comparer les options",
+      "comparisonTitle": "Côte à côte",
+      "sub": "Les deux chiffrent de bout en bout. La différence apparaît quand le destinataire est hors ligne.",
+      "send": [
+        "Vous envoyez",
+        "Votre appareil chiffre le message."
+      ],
+      "delivery": [
+        [
+          [
+            "Vous êtes en ligne tous les deux",
+            "Le message passe pendant la session."
+          ],
+          [
+            "La session prend fin",
+            "SecureBit ne garde aucune copie sur le serveur pour plus tard."
+          ]
+        ],
+        [
+          [
+            "Le téléphone est éteint",
+            "Le message attend sous forme chiffrée. Signal ne peut pas le lire."
+          ],
+          [
+            "Le destinataire se reconnecte",
+            "Le message arrive. L’historique reste sur les appareils."
+          ]
+        ]
+      ],
+      "comparison": [
+        [
+          "Application nécessaire",
+          "Non, le navigateur suffit",
+          "Oui"
+        ],
+        [
+          "Inscription",
+          "Aucune",
+          "Numéro de téléphone ou achat unique sans numéro dans la bêta Android"
+        ],
+        [
+          "Livraison différée",
+          "Non, les deux doivent être en ligne",
+          "Oui"
+        ],
+        [
+          "Historique",
+          "Pas d’archive sur le serveur",
+          "Sur vos appareils"
+        ],
+        [
+          "Au travail",
+          "Ouvrir dans un navigateur compatible",
+          "Associer Signal Desktop à l’appareil principal"
+        ],
+        [
+          "Chiffrement de bout en bout",
+          "Oui",
+          "Oui"
+        ]
+      ],
+      "checked": "Informations sur Signal vérifiées en décembre 2026."
+    },
+    "securebit-vs-telegram": {
+      "heading": [
+        "SecureBit ou Telegram ?",
+        "Un échange secret à trois"
+      ],
+      "description": "Les échanges secrets Telegram sont limités à deux. SecureBit chiffre de bout en bout les messages de huit personnes au maximum, sans archive serveur.",
+      "lead": "Les échanges secrets Telegram sont limités à deux. SecureBit chiffre de bout en bout les messages de huit personnes au maximum, sans archive serveur.",
+      "stepsTitle": "Négocier un prix à trois",
+      "steps": [
+        [
+          "Inviter la juriste",
+          "Ouvrez un nouveau groupe et comparez le code. Inutile de transmettre les anciens échanges."
+        ],
+        [
+          "Débattre du prix",
+          "Passez en visioconférence pour discuter des offres. Le serveur ne conserve pas vos chiffres."
+        ],
+        [
+          "Envoyer le contrat",
+          "Adressez le PDF final à la juriste en privé. Le reste du groupe ne reçoit aucune copie."
+        ]
+      ],
+      "focus": "Quand choisir Telegram ?",
+      "paragraphs": [
+        "L’historique en ligne permet de retrouver les étapes de la négociation.",
+        "SecureBit ne garde pas d’archive sur ses serveurs. Enregistrez l’accord avant de partir."
+      ],
+      "faq": [
+        [
+          "Le relais voit-il le texte ?",
+          "TURN voit les adresses et les horaires, mais transporte des paquets chiffrés."
+        ],
+        [
+          "Sans installation ?",
+          "Oui. Sous Linux, passez les appels dans le navigateur."
+        ],
+        [
+          "Un participant peut-il garder une copie ?",
+          "Il peut enregistrer un fichier ou capturer l’écran."
+        ]
+      ],
+      "caption": "Un code commun au groupe",
+      "sourceLabels": [
+        "Discussions cloud",
+        "Échanges secrets",
+        "Appels de groupe"
+      ],
+      "eyebrow": "Comparatif des messageries",
+      "cta": "Comparer les options",
+      "comparisonTitle": "Côte à côte",
+      "checked": "Informations sur Telegram vérifiées en décembre 2026.",
+      "group": "Un groupe de trois",
+      "nodes": [
+        "Vous",
+        "Partenaire",
+        "Juriste",
+        "Serveur"
+      ],
+      "routes": [
+        [
+          "Seuls vous trois pouvez lire le message.",
+          "SecureBit ne conserve aucun historique sur ses serveurs."
+        ],
+        [
+          "Chiffrement jusqu’au serveur.",
+          "Les groupes ordinaires sont dans le cloud Telegram sans chiffrement de bout en bout."
+        ]
+      ],
+      "visit": "Une négociation avec un partenaire et une juriste en trois étapes.",
+      "codes": "Comparez le code sur les trois écrans",
+      "offer": "Nous proposons 48 000.",
+      "reply": "Parlons de la contre-offre par téléphone.",
+      "send": "Envoyer en privé",
+      "comparison": [
+        [
+          "Messages de groupe chiffrés de bout en bout",
+          "Oui",
+          "Non, chiffrement jusqu’au serveur"
+        ],
+        [
+          "Chats chiffrés de bout en bout",
+          "Privés et en groupe",
+          "Échanges secrets à deux"
+        ],
+        [
+          "Taille du groupe avec chiffrement de bout en bout du texte",
+          "Jusqu’à 8 sur le Web",
+          "Indisponible"
+        ],
+        [
+          "Historique sur serveur",
+          "Aucun",
+          "Dans le cloud"
+        ],
+        [
+          "Appels de groupe chiffrés de bout en bout",
+          "Oui, sur le Web",
+          "Oui, jusqu’à 200 personnes"
+        ],
+        [
+          "Accès",
+          "Navigateur sans inscription",
+          "Compte lié à un numéro"
+        ]
+      ]
+    },
+    "securebit-vs-whatsapp": {
+      "heading": [
+        "SecureBit ou WhatsApp ?",
+        "Envoyer un PDF sans donner son numéro"
+      ],
+      "description": "À la boutique de reprographie, ouvrez SecureBit pour envoyer le document sans inscription ni copie en attente sur un serveur.",
+      "lead": "À la boutique de reprographie, ouvrez SecureBit pour envoyer le document sans inscription ni copie en attente sur un serveur.",
+      "stepsTitle": "Un seul destinataire",
+      "steps": [
+        [
+          "Présenter l’invitation",
+          "Ouvrez le site sur les deux appareils, échangez les codes puis comparez les écrans."
+        ],
+        [
+          "Attendre l’accord",
+          "Le transfert chiffré débute après acceptation. Seuls vous et le destinataire pouvez lire le PDF."
+        ],
+        [
+          "Après impression",
+          "Demandez la suppression du téléchargement local. Fermer la discussion ne l’efface pas."
+        ]
+      ],
+      "focus": "Et sur WhatsApp ?",
+      "faq": [
+        [
+          "À distance ?",
+          "Choisissez un canal privé qui masque votre numéro."
+        ],
+        [
+          "En équipe ?",
+          "Discutez en groupe et envoyez le fichier à part."
+        ],
+        [
+          "Sur quels appareils ?",
+          "Navigateur, Windows, Linux, macOS et applications natives Android et iOS."
+        ]
+      ],
+      "sourceLabels": [
+        "Vie privée",
+        "Politique pour l’EEE",
+        "Noms d’utilisateur"
+      ],
+      "eyebrow": "Comparatif des messageries",
+      "cta": "Comparer les options",
+      "comparisonTitle": "Côte à côte",
+      "checked": "Informations sur WhatsApp vérifiées en décembre 2026.",
+      "pdf": "Après l’envoi du PDF",
+      "summary": [
+        [
+          "Votre numéro",
+          "Non demandé",
+          "Un nom d’utilisateur peut le masquer aux nouveaux contacts"
+        ],
+        [
+          "Copie sur serveur pour la livraison",
+          "Aucune",
+          "Chiffrée jusqu’à 30 jours (EEE)"
+        ],
+        [
+          "Copie téléchargée",
+          "Reste jusqu’à suppression",
+          "Reste jusqu’à suppression"
+        ]
+      ],
+      "visit": "Votre passage chez l’imprimeur en trois étapes.",
+      "codes": "Comparez les codes à l’écran",
+      "folder": "Téléchargements",
+      "remove": "Demandez la suppression",
+      "unit": "Mo",
+      "sub": "Les deux chiffrent les messages personnels de bout en bout. Le mode de livraison diffère.",
+      "delivery": [
+        [
+          [
+            "Vous choisissez le moment",
+            "Vous êtes tous les deux en ligne."
+          ],
+          [
+            "Le fichier passe",
+            "Aucune file d’attente sur le serveur."
+          ],
+          [
+            "En cas de coupure",
+            "Reconnectez-vous et renvoyez le fichier."
+          ]
+        ],
+        [
+          [
+            "Envoyez à tout moment",
+            "Le destinataire peut être hors ligne."
+          ],
+          [
+            "Le fichier peut attendre",
+            "Selon la politique de l’EEE, les médias chiffrés peuvent être conservés jusqu’à 30 jours pour la livraison."
+          ],
+          [
+            "À la reconnexion",
+            "Le fichier peut arriver sans nouvel envoi."
+          ]
+        ]
+      ],
+      "comparison": [
+        [
+          "Compte",
+          "Aucune",
+          "Numéro de téléphone requis"
+        ],
+        [
+          "Numéro au premier contact",
+          "Non demandé",
+          "Un nom d’utilisateur peut le masquer aux nouveaux contacts"
+        ],
+        [
+          "Copie sur serveur pour la livraison",
+          "Aucune",
+          "Chiffrée jusqu’à 30 jours (EEE)"
+        ],
+        [
+          "Destinataire hors ligne",
+          "Se reconnecter et renvoyer",
+          "Livraison différée"
+        ],
+        [
+          "Messages personnels",
+          "Chiffrement de bout en bout",
+          "Chiffrement de bout en bout"
+        ]
+      ]
+    }
+  },
+  "otherTopics": "Autres sujets"
+}

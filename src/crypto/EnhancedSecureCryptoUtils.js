@@ -412,11 +412,24 @@ class EnhancedSecureCryptoUtils {
                 verificationResults.advancedFeatures = { passed: false, details: 'Advanced features failed', points: 0 };
             }
             
+            // 11. Post-quantum key exchange — reported, not scored. Whether it is on
+            // depends on the other app as much as on this one, so a classical
+            // session with an older client is shown as such rather than marked down.
+            const pq = securityManager.securityFeatures.hasPostQuantumKeyExchange === true;
+            verificationResults.verifyPostQuantumKeyExchange = {
+                passed: pq,
+                details: pq
+                    ? 'ML-KEM-1024 + ECDH P-384 hybrid key exchange'
+                    : 'Classical key exchange: the other app does not support ML-KEM yet',
+                points: 0,
+                informational: true,
+            };
+
             const percentage = Math.round((score / maxScore) * 100);
             
             // All security features are available - no restrictions
             const availableChecks = 10; // All 10 security checks available
-            const passedChecks = Object.values(verificationResults).filter(r => r.passed).length;
+            const passedChecks = Object.values(verificationResults).filter(r => r.passed && !r.informational).length;
             
             const result = {
                 level: percentage >= 85 ? 'HIGH' : percentage >= 65 ? 'MEDIUM' : percentage >= 35 ? 'LOW' : 'CRITICAL',
@@ -1978,7 +1991,15 @@ class EnhancedSecureCryptoUtils {
     }
 
     // Enhanced key derivation with metadata protection and 64-byte salt
-    static async deriveSharedKeys(privateKey, publicKey, salt) {
+    /**
+     * @param {object} [options]
+     * @param {{offer: Uint8Array, answer: Uint8Array}} [options.pqSecrets]
+     *   The two ML-KEM-1024 shared secrets of a hybrid SBQ2 session, ordered by
+     *   role. When present the HKDF input is ECDH ‖ offer ‖ answer instead of the
+     *   ECDH secret alone, so every key below — including the ratchet root and
+     *   the key fingerprint — depends on both. See src/crypto/pqKem.js.
+     */
+    static async deriveSharedKeys(privateKey, publicKey, salt, options = {}) {
         try {
             // Removed detailed key derivation logging
             
@@ -2035,6 +2056,22 @@ class EnhancedSecureCryptoUtils {
                     privateKey,
                     256
                 );
+
+                const pq = options?.pqSecrets;
+                if (pq) {
+                    // Hybrid input: ECDH ‖ ML-KEM(offer) ‖ ML-KEM(answer). The
+                    // ECDH part is the same 256 bits the classical path uses.
+                    if (!(pq.offer instanceof Uint8Array) || pq.offer.length !== 32 ||
+                        !(pq.answer instanceof Uint8Array) || pq.answer.length !== 32) {
+                        throw new Error('ML-KEM secrets must be two 32-byte arrays');
+                    }
+                    const hybrid = new Uint8Array(96);
+                    hybrid.set(new Uint8Array(sharedSecretBits), 0);
+                    hybrid.set(pq.offer, 32);
+                    hybrid.set(pq.answer, 64);
+                    EnhancedSecureCryptoUtils.zeroizeBuffer(sharedSecretBits);
+                    sharedSecretBits = hybrid.buffer;
+                }
 
                 rawSharedSecret = await crypto.subtle.importKey(
                     'raw',
@@ -2235,7 +2272,8 @@ class EnhancedSecureCryptoUtils {
                 ratchetRoot,
                 fingerprint,
                 timestamp: Date.now(),
-                version: '4.0'
+                version: options?.pqSecrets ? '4.0+pq1' : '4.0',
+                postQuantum: !!options?.pqSecrets
             };
         } catch (error) {
             EnhancedSecureCryptoUtils.secureLog.log('error', 'Enhanced key derivation failed', { 

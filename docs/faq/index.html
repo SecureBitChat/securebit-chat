@@ -5,24 +5,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests;">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <title>Frequently asked questions - SecureBit.chat</title>
-    <meta name="description" content="Short answers to what people ask before they trust the software with anything. Every one of them is drawn from the documents linked alongside it, so if an…">
+    <meta name="description" content="Learn how to start a private chat, verify a contact and use SecureBit.chat on mobile. Find out what is stored and what encryption cannot protect.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://securebit.chat/docs/faq/">
     <link rel="icon" type="image/x-icon" href="/logo/favicon.ico">
     <meta property="og:site_name" content="SecureBit.chat">
     <meta property="og:title" content="Frequently asked questions - SecureBit.chat">
-    <meta property="og:description" content="Short answers to what people ask before they trust the software with anything. Every one of them is drawn from the documents linked alongside it, so if an…">
+    <meta property="og:description" content="Learn how to start a private chat, verify a contact and use SecureBit.chat on mobile. Find out what is stored and what encryption cannot protect.">
     <meta property="og:url" content="https://securebit.chat/docs/faq/">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://securebit.chat/assets/social-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Frequently asked questions - SecureBit.chat">
-    <meta name="twitter:description" content="Short answers to what people ask before they trust the software with anything. Every one of them is drawn from the documents linked alongside it, so if an…">
+    <meta name="twitter:description" content="Learn how to start a private chat, verify a contact and use SecureBit.chat on mobile. Find out what is stored and what encryption cannot protect.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
     <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
       "name": "Where are my messages stored?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Nowhere. Messages travel directly between the two browsers over WebRTC and are held only in the memory of the two devices taking part. There is no message server, no database and no backup — which also means a conversation you close is gone, and nobody can hand it over later because nobody has it.</p>"
+        "text": "<p>Messages travel between the browsers over WebRTC and are held only in the memory of the two devices taking part. There is no message server, no database and no backup — which also means a conversation you close is gone, and nobody can hand it over later because nobody has it.</p>"
       }
     },
     {
@@ -59,7 +59,7 @@
       "name": "Is there a server in the middle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>No, and there is not even a signalling service. The offer and the answer that set up a connection are moved between the two people by whatever channel they already have: a QR code, a pasted block of text, a link. That is the unusual part of the design and it shapes everything else — the out-of-band channel is assumed to be readable and rewritable by an attacker, which is exactly why the safety code comparison exists. See <a href=\"/docs/architecture/\">ARCHITECTURE.md</a>.</p> <p>A TURN server, if you use one, relays encrypted packets. It never sees message content, and it is optional.</p>"
+        "text": "<p>Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.</p> <p>You still exchange the invitation and answer yourself by QR code, text or link. Compare the safety code over a trusted channel before confirming. See <a href=\"/docs/architecture/\">ARCHITECTURE.md</a>.</p>"
       }
     },
     {
@@ -67,7 +67,7 @@
       "name": "What encryption does SecureBit.chat use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Key exchange is ECDH on P-384, message payloads are AES-256-GCM, and messages carry ECDSA signatures with full ASN.1 validation of every key that arrives. Session keys rotate continuously through a Double Ratchet and are discarded after use, so a key recovered later cannot open earlier conversations. The transport underneath is DTLS, as WebRTC requires. Everything runs on the browser&#39;s Web Crypto API rather than hand-rolled primitives — <a href=\"/docs/cryptography/\">CRYPTOGRAPHY.md</a> sets out the key schedule in full.</p>"
+        "text": "<p>Compatible web clients combine ECDH P-384 with ML-KEM-1024. Enable the post-quantum requirement in Network settings to refuse older handshakes. ECDSA signatures remain classical. Messages use AES-256-GCM with the Double Ratchet. See <a href=\"/docs/cryptography/\">CRYPTOGRAPHY.md</a> for the key schedule and <a href=\"/docs/calls/\">CALLS.md</a> for audio and video.</p>"
       }
     },
     {
@@ -91,7 +91,7 @@
       "name": "Do I have to install anything?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>No. It runs in any current browser with WebRTC and the Web Crypto API. It can be installed as a Progressive Web App if you would rather have an icon, and there are native desktop builds for Windows, macOS and Linux. Calls are not yet available on the Linux desktop build; they work everywhere else, including in the browser.</p>"
+        "text": "<p>No. It runs in any current browser with WebRTC and the Web Crypto API. It can be installed as a Progressive Web App if you would rather have an icon, and there are native desktop builds for Windows, macOS and Linux. For calls on Linux, use the web version.</p>"
       }
     },
     {
@@ -107,7 +107,15 @@
       "name": "Do I need my own TURN server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Only for relay-only mode, or when a direct path cannot be established at all. Public STUN defaults are built in and are enough for most connections. You can paste your own STUN and TURN servers under Advanced network settings; they are validated against an allowlist of schemes, hosts and transports before they reach the connection.</p> <p>One thing worth knowing: any TURN credential sent to a browser is public by definition, because the browser has to read it. Apply quotas on the TURN server rather than relying on the credential staying secret. <a href=\"/docs/configuration/\">CONFIGURATION.md</a> covers the setup and how to verify it works.</p>"
+        "text": "<p>No. On securebit.chat, leave Advanced network settings at their defaults. The browser checks direct paths and can use Cloudflare TURN when NAT blocks them. A custom list replaces those defaults. Relay access is rate limited. If you require relay-only and no relay is available, the connection stops.</p>"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does TURN change call encryption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "<p>No. TURN forwards encrypted traffic and can observe connection metadata. Normal calls use DTLS-SRTP. Both people can open the <a href=\"https://securebit.chat/audio-lab/chat/\">audio preview</a> for additional SFrame protection after hybrid key exchange and SAS confirmation. Video stays on DTLS-SRTP.</p> <p>One thing worth knowing: any TURN credential sent to a browser is public by definition, because the browser has to read it. Apply quotas on the TURN server rather than relying on the credential staying secret. <a href=\"/docs/configuration/\">CONFIGURATION.md</a> covers the setup and how to verify it works.</p>"
       }
     },
     {
@@ -123,7 +131,7 @@
       "name": "Are group chats and calls supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Yes. Encrypted voice and video calls shipped in early 2026, and group communications are current work. Group sessions keep the same properties as one-to-one ones: no server holds the conversation, and members verify each other. <a href=\"/docs/calls/\">CALLS.md</a> covers codec choices and how the connection adapts to a poor network.</p>"
+        "text": "<p>Yes. In the web app, up to eight people including the organizer can verify a shared safety code and open an end-to-end encrypted group chat. Start a voice call or video conference from the group. SecureBit does not store the group&#39;s messages on its servers. To send a file to just one person, open a private chat with that recipient. <a href=\"/docs/calls/\">CALLS.md</a> describes how calls adapt to your network.</p>"
       }
     },
     {
@@ -131,7 +139,7 @@
       "name": "Is there a mobile app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Not yet. The web application works in mobile browsers today and can be installed to the home screen as a PWA. Native iOS and Android builds are planned; the roadmap on the front page lists where they sit relative to the rest of the work.</p>"
+        "text": "<p>SecureBit has native Android and iOS clients. This site offers an Android APK. You can also use SecureBit in a mobile browser and add it to your home screen. This installs the web app, which is separate from the native client.</p>"
       }
     },
     {
@@ -145,136 +153,213 @@
   ]
 }
     </script>
-    <style>
+    <script src="/src/scripts/theme-boot.js?v=1797609673184"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1797609673184">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1797609673184">
+    <script defer src="/src/scripts/public-header.js?v=1797609673184"></script>
+    <style>*{box-sizing:border-box}
+body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+:where(.layout) a{color:inherit;text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
-    /* These pages carry no script — that is the point of them — so the theme can only
-       come from the media query. There is no toggle here and no stored preference: a
-       reference page follows the reader's system and nothing else. The values are the
-       same two palettes as src/styles/theme.css, restated because these pages do not
-       load the app's stylesheet and are not going to start for eleven declarations. */
-    :root {
-        color-scheme: dark;
-        --d-ink: 255, 255, 255;
-        --d-bg: #0f0f11;
-        --d-bg-deep: #0b0b0e;
-        --d-code-bg: #17171c;
-        --d-text: #d6d6dc;
-        --d-heading: #f4f4f6;
-        --d-strong: #e8e8eb;
-        --d-body: #a9a9b3;
-        --d-pre: #c9c9d1;
-        --d-muted: #8a8a92;
-        --d-faint: #6b6b73;
-        --d-accent: #f0892a;
-        --d-accent-rgb: 240, 137, 42;
-    }
-    @media (prefers-color-scheme: light) {
-        :root {
-            color-scheme: light;
-            --d-ink: 0, 0, 0;
-            --d-bg: #fbfbfc;
-            --d-bg-deep: #f2f3f5;
-            --d-code-bg: #f2f3f5;
-            --d-text: #26262c;
-            --d-heading: #0e0e12;
-            --d-strong: #1b1b20;
-            --d-body: #43434c;
-            --d-pre: #2f3340;
-            --d-muted: #63636c;
-            --d-faint: #7c7c85;
-            --d-accent: #b05c08;
-            --d-accent-rgb: 176, 92, 8;
-        }
-    }
-    * { box-sizing: border-box; }
-    body {
-        margin: 0;
-        background: var(--d-bg);
-        color: var(--d-text);
-        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-        font-size: 16px;
-        line-height: 1.68;
-    }
-    .wrap { max-width: 46rem; margin: 0 auto; padding: 28px 24px 90px; }
-    .top {
-        display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline;
-        padding-bottom: 16px; margin-bottom: 40px;
-        border-bottom: 1px solid rgba(var(--d-ink),.08);
-        font-size: 13.5px;
-    }
-    .top a { color: var(--d-muted); text-decoration: none; }
-    .top a:hover, .top a:focus-visible { color: var(--d-accent); }
-    .top .brand { color: var(--d-accent); font-weight: 700; letter-spacing: .04em; }
-    .top .here { color: var(--d-text); margin-inline-start: auto; }
-    h1 { font-size: clamp(28px, 5vw, 36px); font-weight: 800; letter-spacing: -1px; line-height: 1.14; color: var(--d-heading); margin: 0 0 24px; }
-    h2 { font-size: 22px; font-weight: 700; letter-spacing: -.4px; color: var(--d-heading); margin: 46px 0 12px; padding-top: 14px; border-top: 1px solid rgba(var(--d-ink),.07); }
-    h3 { font-size: 17.5px; font-weight: 700; color: var(--d-strong); margin: 30px 0 8px; }
-    h4 { font-size: 15.5px; font-weight: 700; color: var(--d-strong); margin: 22px 0 6px; }
-    p, li { color: var(--d-body); }
-    p { margin: 0 0 16px; }
-    ul, ol { padding-inline-start: 22px; margin: 0 0 16px; }
-    li { margin: 5px 0; }
-    a { color: var(--d-accent); text-underline-offset: 2px; }
-    strong { color: var(--d-strong); }
-    code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; background: var(--d-code-bg); border: 1px solid rgba(var(--d-ink),.07); border-radius: 4px; padding: 1px 5px; color: var(--d-strong); }
-    pre { background: var(--d-bg-deep); border: 1px solid rgba(var(--d-ink),.08); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 18px; }
-    pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.62; color: var(--d-pre); }
-    .tablewrap { overflow-x: auto; margin: 0 0 20px; }
-    table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 30rem; }
-    th { text-align: start; color: var(--d-muted); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 0 14px 8px 0; border-bottom: 1px solid rgba(var(--d-ink),.12); }
-    td { padding: 9px 14px 9px 0; border-bottom: 1px solid rgba(var(--d-ink),.06); vertical-align: top; color: var(--d-body); }
-    td:first-child, th:first-child { padding-inline-start: 0; }
-    blockquote { margin: 0 0 18px; padding: 2px 0 2px 16px; border-inline-start: 3px solid rgba(var(--d-accent-rgb),.4); color: var(--d-muted); }
-    hr { border: 0; border-top: 1px solid rgba(var(--d-ink),.08); margin: 34px 0; }
-    img { max-width: 100%; height: auto; }
-    a:focus-visible { outline: 2px solid var(--d-accent); outline-offset: 2px; border-radius: 2px; }
-    .more { margin-top: 64px; padding-top: 22px; border-top: 1px solid rgba(var(--d-ink),.08); }
-    .more h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--d-faint); border: 0; margin: 0 0 12px; padding: 0; font-weight: 700; }
-    .more ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 4px 24px; }
-    .more li { margin: 0; padding: 7px 0; border-bottom: 1px solid rgba(var(--d-ink),.05); font-size: 14.5px; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.layout{
+  --line:rgba(var(--sb-ink),.09);
+  --accent-soft:rgba(var(--sb-orange-rgb),.12);
+  --shadow:0 6px 20px rgba(0,0,0,calc(.24 * var(--sb-shadow-k)));
+  --header-height:64px;
+}
+.layout{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+.side{position:sticky;top:var(--header-height);align-self:start;max-height:calc(100vh - var(--header-height));overflow:auto;padding:32px 0 40px}
+.side h2{margin:22px 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sb-text-6);font-weight:600}
+.side h2:first-child{margin-top:0}
+.side a{display:block;padding:7px 12px;border-radius:8px;font-size:14px;color:var(--sb-text-6);border-left:2px solid transparent}
+.side a:hover{background:var(--sb-surface-2);color:var(--sb-text-1)}
+.side a.on{background:var(--accent-soft);color:var(--sb-orange);font-weight:600;border-left-color:var(--sb-orange-solid)}
+
+main{padding:48px 0 40px;min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sb-orange);font-weight:700}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.12;letter-spacing:-1px;margin:10px 0 14px}
+.lead{max-width:620px;color:var(--sb-text-5);font-size:18px;margin:0 0 24px}
+.lead a,.inl{color:var(--sb-orange);border-bottom:1px solid currentColor}
+
+.start{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px 0 0}
+.sc{padding:20px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.sc:hover{border-color:var(--sb-orange-solid);transform:translateY(-2px)}
+.sc .n{width:30px;height:30px;border-radius:9px;background:var(--sb-orange-solid);color:var(--sb-on-accent);display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:12px}
+.sc h2{margin:0 0 4px;font-size:17px}
+.sc p{margin:0;color:var(--sb-text-5);font-size:14px}
+
+.sec{margin-top:52px}
+.sec>.eyebrow{display:block;margin-bottom:6px}
+.sec h2{font-size:26px;letter-spacing:-.015em;margin:0 0 16px}
+.list{border:1px solid var(--line);border-radius:16px;background:var(--sb-surface);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:20px 22px;border-top:1px solid var(--line);transition:background .15s}
+.row:first-child{border-top:0}
+.row:hover{background:var(--sb-surface-2)}
+.row h3{margin:0;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.row h3 code{font-size:11.5px;font-weight:500;color:var(--sb-orange);background:var(--accent-soft);border:1px solid rgba(var(--sb-orange-rgb),.25);padding:2px 8px;border-radius:6px}
+.row p{grid-column:1;margin:0;color:var(--sb-text-5);font-size:14.5px}
+.tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--sb-surface-2);border:1px solid var(--line);color:var(--sb-text-6);font-weight:500}
+.arr{grid-row:1/4;grid-column:2;align-self:center;color:var(--sb-text-6);font-size:20px;transition:transform .15s,color .15s}
+.row:hover .arr{transform:translateX(4px);color:var(--sb-orange)}
+
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:52px}
+.note{padding:22px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);border-left:3px solid rgba(var(--sb-orange-rgb),.6)}
+.note h2{margin:0 0 6px;font-size:16px}
+.note p{margin:0;color:var(--sb-text-5);font-size:14.5px}
+.cta{margin-top:14px;padding:26px;border-radius:16px;background:var(--sb-surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{margin:0 0 4px;font-size:19px}
+.cta p{margin:0;color:var(--sb-text-5);font-size:14.5px}
+.btn{white-space:nowrap;padding:11px 20px;border-radius:10px;background:var(--sb-orange-solid);color:var(--sb-on-accent);font-weight:700;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:var(--sb-text-6);font-size:13px}
+
+/* ---------- Mobile & touch ---------- */
+.layout{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.row h3 code{overflow-wrap:anywhere}
+@media(hover:none){.sc:hover,.row:hover .arr{transform:none}.sc:hover{border-color:var(--line)}}
+@media(max-width:860px){
+  html{scroll-padding-top:138px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  /* sidebar becomes a sticky, swipeable pill bar under the header */
+  .side{position:sticky;top:var(--header-height);z-index:10;max-height:none;align-self:auto;
+    display:flex;gap:8px;min-width:0;overflow-x:auto;scroll-padding-inline:20px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin:0 calc(-1*max(20px,env(safe-area-inset-left,0px)));padding:10px max(20px,env(safe-area-inset-left,0px));
+    background:color-mix(in srgb,var(--sb-bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .side::-webkit-scrollbar{display:none}
+  .side h2{display:none}
+  .side a{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap;min-height:40px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--sb-surface);border-left-width:1px}
+  .side a.on{border-color:rgba(var(--sb-orange-rgb),.5);background:var(--accent-soft);color:var(--sb-orange)}
+  main{padding-top:28px}
+  .cta{flex-direction:column;align-items:stretch;text-align:left}
+  .btn{text-align:center;padding:14px 20px}
+}
+@media(max-width:560px){
+  .lead{font-size:16px}
+  .start{margin-top:28px}
+}
+@media(max-width:680px), (min-width:861px) and (max-width:960px){
+  .start{grid-template-columns:1fr;gap:10px}
+  .sc{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:16px}
+  .sc .n{grid-row:1/3;margin:0}
+  .sc p{font-size:13.5px}
+}
+@media(max-width:560px){
+  .sec{margin-top:40px}
+  .sec h2{font-size:22px}
+  .row{grid-template-columns:1fr;padding:16px 18px}
+  .arr{display:none}
+  .row h3{font-size:16px;gap:8px}
+  .row p{font-size:14px}
+  .notes{margin-top:40px}
+  .note,.cta{padding:18px}
+  footer{margin-top:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sc,.arr{transition:none}
+  .sc:hover,.row:hover .arr{transform:none}
+}
+.doc { overflow-wrap:anywhere; color:var(--sb-text-3); line-height:1.7 }
+.doc h1, .doc h2, .doc h3, .doc h4, .doc strong { color:var(--sb-text-1) }
+.doc > p:first-of-type { font-size:18px; color:var(--sb-text-5) }
+.doc a { color:var(--sb-orange) }
+.doc a:not(.eyebrow) { text-decoration:underline; text-underline-offset:3px }
+.chapter {
+    margin-top:22px; padding:clamp(20px,3vw,32px);
+    background:var(--sb-surface); border:1px solid var(--line); border-radius:16px;
+}
+.chapter > :first-child { margin-top:0 }
+.chapter > :last-child { margin-bottom:0 }
+.chapter h2 { font-size:clamp(21px,3vw,26px); letter-spacing:-.015em; line-height:1.3; margin-bottom:16px }
+.doc h3, .doc h4 { margin:24px 0 8px; line-height:1.4 }
+.doc ul, .doc ol { padding-inline-start:22px }
+.doc li + li { margin-top:6px }
+.doc li::marker { color:var(--sb-orange) }
+.doc code { font: .88em/1.6 ui-monospace,Menlo,monospace }
+.doc :not(pre) > code { background:var(--sb-surface-2); border:1px solid var(--line); border-radius:6px; padding:1px 4px }
+.doc pre, .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:18px 0 }
+.doc pre { padding:16px; background:var(--sb-bg-deep); font-size:15px }
+.doc table { border-collapse:collapse; width:100%; min-width:32rem; font-size:14px; overflow-wrap:normal }
+.doc th, .doc td { text-align:start; padding:10px 14px; vertical-align:top }
+.doc th { background:var(--sb-surface-2); color:var(--sb-text-1) }
+.doc td { border-top:1px solid var(--line) }
+.doc blockquote { margin:18px 0; padding-inline-start:16px; border-inline-start:3px solid var(--sb-orange-solid) }
+.doc hr { border:0; border-top:1px solid var(--line) }
+.doc img { max-width:100%; height:auto }
+.doc .faq { margin-top:28px }
+.doc + .cta { margin-top:32px }
+.doc + .cta .btn { white-space:normal }
+@media(max-width:560px){
+    .doc { font-size:15px }
+    .doc > p:first-of-type { font-size:16px }
+    .chapter { padding:16px }
+}
     </style>
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1797609673184">
+    <script defer src="/src/scripts/faq-anchor.js?v=1797609673184"></script>
 </head>
 <body>
-    <div class="wrap">
-        <nav class="top">
-            <a class="brand" href="/">SecureBit.chat</a>
-            <a href="/docs/">Documentation</a>
-            <a href="https://github.com/SecureBitChat/securebit-chat" rel="noopener">GitHub</a>
-            <span class="here">Frequently asked questions</span>
-        </nav>
+    <header class="sb-public">
+    <div class="sb-row">
+        <a class="sb-home" href="/">
+            <img width="36" height="36" src="/logo/securebit-mark.svg" alt="">
+            <span><span class="sb-word">SecureBit <bdi>v6.9.0</bdi></span><span class="sb-tag">End-to-end encrypted</span></span>
+        </a>
+        <details class="sb-language">
+            <summary aria-label="Language">EN<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div><small>Documentation is in English. Open SecureBit in</small><a href="/" data-lang="en" hreflang="en" lang="en"><bdi>English</bdi></a><a href="/de/" data-lang="de" hreflang="de" lang="de"><bdi>Deutsch</bdi></a><a href="/fr/" data-lang="fr" hreflang="fr" lang="fr"><bdi>Français</bdi></a><a href="/es/" data-lang="es" hreflang="es" lang="es"><bdi>Español</bdi></a><a href="/uk/" data-lang="uk" hreflang="uk" lang="uk"><bdi>Українська</bdi></a><a href="/ru/" data-lang="ru" hreflang="ru" lang="ru"><bdi>Русский</bdi></a><a href="/zh/" data-lang="zh" hreflang="zh-Hans" lang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ko/" data-lang="ko" hreflang="ko" lang="ko"><bdi>한국어</bdi></a><a href="/hi/" data-lang="hi" hreflang="hi" lang="hi"><bdi>हिन्दी</bdi></a><a href="/ar/" data-lang="ar" hreflang="ar" lang="ar"><bdi>العربية</bdi></a><a href="/he/" data-lang="he" hreflang="he" lang="he"><bdi>עברית</bdi></a><a href="/fa/" data-lang="fa" hreflang="fa" lang="fa"><bdi>فارسی</bdi></a><a href="/ur/" data-lang="ur" hreflang="ur" lang="ur"><bdi>اردو</bdi></a></div>
+        </details>
+        <details class="sb-theme" hidden>
+            <summary aria-label="Theme"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17.5v3"/></svg><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <div><button type="button" data-mode="system"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 17.5v3"/></svg>System</button><button type="button" data-mode="light"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>Light</button><button type="button" data-mode="dark"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8z"/></svg>Dark</button></div>
+        </details>
+    </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Documentation navigation">
+    <h2>Start</h2>
+    <a href="/docs/">Overview</a>
+    <a class="on" aria-current="page" href="/docs/faq/">FAQ</a>
+    <h2>Concepts</h2>
+    <a href="/docs/architecture/">Architecture</a>
+    <a href="/docs/cryptography/">Encryption</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <h2>Operate</h2>
+    <a href="/docs/configuration/">Configuration</a>
+    <a href="/docs/calls/">Voice and video calls</a>
+    <h2>Develop</h2>
+    <a href="/docs/api/">API notes</a>
+    <a href="/docs/contributing/">Contributing</a>
+    <h2>Legal</h2>
+    <a href="/docs/use-policy/">Use policy</a>
+    <a href="https://github.com/SecureBitChat/securebit-chat/blob/main/SECURITY.md">Security policy ↗</a>
+  </nav>
+
+  <main>
+
+    <article class="doc">
+        <a class="eyebrow" href="/docs/">Documentation</a>
         <h1>Frequently asked questions</h1>
         <p>Short answers to what people ask before they trust the software with anything.
         Every one of them is drawn from the documents linked alongside it, so if an answer
         here and a document disagree, the document is right and this page is stale.</p>
-        <h2 id="do-i-need-an-account">Do I need an account?</h2>
+        <div class="faq"><details id="do-i-need-an-account"><summary><h2>Do I need an account?</h2></summary>
         <p>No. There is nothing to register, no email address, no phone number and no
         password. You open the page, your browser generates a key pair, and you send the
         resulting invitation to the person you want to talk to. Nothing about you is
         stored anywhere, because there is nowhere to store it.</p>
-        <h2 id="where-are-my-messages-stored">Where are my messages stored?</h2>
-        <p>Nowhere. Messages travel directly between the two browsers over WebRTC and are
+        </details><details id="where-are-my-messages-stored"><summary><h2>Where are my messages stored?</h2></summary>
+        <p>Messages travel between the browsers over WebRTC and are
         held only in the memory of the two devices taking part. There is no message
         server, no database and no backup — which also means a conversation you close is
         gone, and nobody can hand it over later because nobody has it.</p>
-        <h2 id="is-there-a-server-in-the-middle">Is there a server in the middle?</h2>
-        <p>No, and there is not even a signalling service. The offer and the answer that set
-        up a connection are moved between the two people by whatever channel they already
-        have: a QR code, a pasted block of text, a link. That is the unusual part of the
-        design and it shapes everything else — the out-of-band channel is assumed to be
-        readable and rewritable by an attacker, which is exactly why the safety code
-        comparison exists. See <a href="/docs/architecture/">ARCHITECTURE.md</a>.</p>
-        <p>A TURN server, if you use one, relays encrypted packets. It never sees message
-        content, and it is optional.</p>
-        <h2 id="what-encryption-does-securebitchat-use">What encryption does SecureBit.chat use?</h2>
-        <p>Key exchange is ECDH on P-384, message payloads are AES-256-GCM, and messages
-        carry ECDSA signatures with full ASN.1 validation of every key that arrives.
-        Session keys rotate continuously through a Double Ratchet and are discarded after
-        use, so a key recovered later cannot open earlier conversations. The transport
-        underneath is DTLS, as WebRTC requires. Everything runs on the browser&#39;s Web
-        Crypto API rather than hand-rolled primitives — <a href="/docs/cryptography/">CRYPTOGRAPHY.md</a>
-        sets out the key schedule in full.</p>
-        <h2 id="what-is-the-safety-code-and-why-do-i-have-to-compare-it">What is the safety code, and why do I have to compare it?</h2>
+        </details><details id="is-there-a-server-in-the-middle"><summary><h2>Is there a server in the middle?</h2></summary>
+        <p>Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.</p>
+        <p>You still exchange the invitation and answer yourself by QR code, text or link. Compare the safety code over a trusted channel before confirming. See <a href="/docs/architecture/">ARCHITECTURE.md</a>.</p>
+        </details><details id="what-encryption-does-securebitchat-use"><summary><h2>What encryption does SecureBit.chat use?</h2></summary>
+        <p>Compatible web clients combine ECDH P-384 with ML-KEM-1024. Enable the post-quantum requirement in Network settings to refuse older handshakes. ECDSA signatures remain classical. Messages use AES-256-GCM with the Double Ratchet. See <a href="/docs/cryptography/">CRYPTOGRAPHY.md</a> for the key schedule and <a href="/docs/calls/">CALLS.md</a> for audio and video.</p>
+        </details><details id="what-is-the-safety-code-and-why-do-i-have-to-compare-it"><summary><h2>What is the safety code, and why do I have to compare it?</h2></summary>
         <p>It is a short code derived from both sides of the completed key exchange. If the
         two of you see the same code, nobody sat in the middle of the exchange; if someone
         did, the codes differ and the session is not what it claims to be.</p>
@@ -283,19 +368,18 @@
         nothing. It is enforced rather than merely displayed: until both sides confirm,
         reconnection signalling, call setup, delivery receipts and incoming file
         transfers are all refused, and three incorrect entries end the session.</p>
-        <h2 id="is-it-free-and-can-i-read-the-source">Is it free, and can I read the source?</h2>
+        </details><details id="is-it-free-and-can-i-read-the-source"><summary><h2>Is it free, and can I read the source?</h2></summary>
         <p>Yes to both. The software is free, has no paid tier and no upsell, and is
         published under the MIT licence at
         <a href="https://github.com/SecureBitChat/securebit-chat">github.com/SecureBitChat/securebit-chat</a>.
         Nothing is minified beyond recognition or hidden behind a build you cannot
         reproduce; <a href="/docs/configuration/">CONFIGURATION.md</a> describes building and running it
         yourself.</p>
-        <h2 id="do-i-have-to-install-anything">Do I have to install anything?</h2>
+        </details><details id="do-i-have-to-install-anything"><summary><h2>Do I have to install anything?</h2></summary>
         <p>No. It runs in any current browser with WebRTC and the Web Crypto API. It can be
         installed as a Progressive Web App if you would rather have an icon, and there are
-        native desktop builds for Windows, macOS and Linux. Calls are not yet available on
-        the Linux desktop build; they work everywhere else, including in the browser.</p>
-        <h2 id="can-the-person-i-am-talking-to-see-my-ip-address">Can the person I am talking to see my IP address?</h2>
+        native desktop builds for Windows, macOS and Linux. For calls on Linux, use the web version.</p>
+        </details><details id="can-the-person-i-am-talking-to-see-my-ip-address"><summary><h2>Can the person I am talking to see my IP address?</h2></summary>
         <p>On a default connection, yes — a direct WebRTC path means each side learns the
         other&#39;s address. That is how a direct connection works, not a flaw in this
         implementation.</p>
@@ -303,17 +387,15 @@
         goes through a TURN server and the peers see only the relay. The trade is that the
         relay operator can then see both addresses and the timing of the traffic, though
         never the content. Choose according to who you are protecting against.</p>
-        <h2 id="do-i-need-my-own-turn-server">Do I need my own TURN server?</h2>
-        <p>Only for relay-only mode, or when a direct path cannot be established at all.
-        Public STUN defaults are built in and are enough for most connections. You can
-        paste your own STUN and TURN servers under Advanced network settings; they are
-        validated against an allowlist of schemes, hosts and transports before they reach
-        the connection.</p>
+        </details><details id="do-i-need-my-own-turn-server"><summary><h2>Do I need my own TURN server?</h2></summary>
+        <p>No. On securebit.chat, leave Advanced network settings at their defaults. The browser checks direct paths and can use Cloudflare TURN when NAT blocks them. A custom list replaces those defaults. Relay access is rate limited. If you require relay-only and no relay is available, the connection stops.</p>
+        </details><details id="does-turn-change-call-encryption"><summary><h2>Does TURN change call encryption?</h2></summary>
+        <p>No. TURN forwards encrypted traffic and can observe connection metadata. Normal calls use DTLS-SRTP. Both people can open the <a href="https://securebit.chat/audio-lab/chat/">audio preview</a> for additional SFrame protection after hybrid key exchange and SAS confirmation. Video stays on DTLS-SRTP.</p>
         <p>One thing worth knowing: any TURN credential sent to a browser is public by
         definition, because the browser has to read it. Apply quotas on the TURN server
         rather than relying on the credential staying secret. <a href="/docs/configuration/">CONFIGURATION.md</a>
         covers the setup and how to verify it works.</p>
-        <h2 id="can-i-send-files-and-how-large">Can I send files, and how large?</h2>
+        </details><details id="can-i-send-files-and-how-large"><summary><h2>Can I send files, and how large?</h2></summary>
         <p>Yes, over the same encrypted channel, with a per-file AES-GCM key and a SHA-256
         integrity check. The receiver sees name, size and type and has to accept before
         any buffer is allocated or a single chunk is sent.</p>
@@ -321,38 +403,32 @@
         50 MB, text 10 MB, archives 100 MB, audio 20 MB. Executable and scriptable formats
         are blocked outright — <code>.exe</code>, <code>.js</code>, <code>.html</code>, <code>.svg</code> and others — and the file
         extension, not the browser-supplied MIME type, is the boundary that decides.</p>
-        <h2 id="are-group-chats-and-calls-supported">Are group chats and calls supported?</h2>
-        <p>Yes. Encrypted voice and video calls shipped in early 2026, and group
-        communications are current work. Group sessions keep the same properties as
-        one-to-one ones: no server holds the conversation, and members verify each other.
-        <a href="/docs/calls/">CALLS.md</a> covers codec choices and how the connection adapts to a poor
-        network.</p>
-        <h2 id="is-there-a-mobile-app">Is there a mobile app?</h2>
-        <p>Not yet. The web application works in mobile browsers today and can be installed
-        to the home screen as a PWA. Native iOS and Android builds are planned; the
-        roadmap on the front page lists where they sit relative to the rest of the work.</p>
-        <h2 id="what-does-it-not-protect-against">What does it not protect against?</h2>
+        </details><details id="are-group-chats-and-calls-supported"><summary><h2>Are group chats and calls supported?</h2></summary>
+        <p>Yes. In the web app, up to eight people including the organizer can verify a
+        shared safety code and open an end-to-end encrypted group chat. Start a voice
+        call or video conference from the group. SecureBit does not store the group&#39;s
+        messages on its servers. To send a file to just one person, open a private chat
+        with that recipient. <a href="/docs/calls/">CALLS.md</a> describes how calls adapt to your network.</p>
+        </details><details id="is-there-a-mobile-app"><summary><h2>Is there a mobile app?</h2></summary>
+        <p>SecureBit has native Android and iOS clients. This site offers an Android APK.
+        You can also use SecureBit in a mobile browser and add it to your home screen.
+        This installs the web app, which is separate from the native client.</p>
+        </details><details id="what-does-it-not-protect-against"><summary><h2>What does it not protect against?</h2></summary>
         <p>Read <a href="/docs/use-policy/">USE-POLICY.md</a> before relying on this for anything that
         matters. In short: a compromised device sees your messages exactly as you do, and
         no transport encryption helps. The person you are talking to can screenshot or
         repeat what you said. A safety code you skipped protects nothing. And someone
         watching your network can see that you are using a WebRTC application, even though
         they cannot see what you send — the software does not hide its own use.</p>
-
-        <nav class="more">
-            <h2>More documentation</h2>
-            <ul>
-                <li><a href="/docs/">Documentation</a></li>
-                <li><a href="/docs/architecture/">Architecture</a></li>
-                <li><a href="/docs/cryptography/">Cryptography</a></li>
-                <li><a href="/docs/descriptor-sbq2/">SBQ2 — connection descriptor v2</a></li>
-                <li><a href="/docs/configuration/">Configuration</a></li>
-                <li><a href="/docs/calls/">Voice and video calls</a></li>
-                <li><a href="/docs/api/">API Notes</a></li>
-                <li><a href="/docs/contributing/">Contributing</a></li>
-                <li><a href="/docs/use-policy/">Use policy and limitations</a></li>
-            </ul>
-        </nav>
+        </details></div>
+    </article>
+    <div class="cta">
+        <a class="inl" href="/docs/">All documentation</a>
+        <a class="btn" href="/docs/architecture/">Architecture →</a>
     </div>
+    <footer>Documentation is available in English.</footer>
+  </main>
+</div>
+
 </body>
 </html>

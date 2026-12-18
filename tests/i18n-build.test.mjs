@@ -16,6 +16,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
 
 const site = JSON.parse(read('locales/site.json'));
+const guideSlugs = Object.keys(JSON.parse(read('config/chat-guides.json')));
 const localeFile = (code) => JSON.parse(read(`locales/${code}.json`));
 const pageFor = (code) => (code === site.defaultLocale ? 'index.html' : `${code}/index.html`);
 const urlFor = (code) => (code === site.defaultLocale ? `${site.baseUrl}/` : `${site.baseUrl}/${code}/`);
@@ -54,6 +55,13 @@ for (const code of site.locales) {
     );
     assert.ok(html.includes(`<title>${locale.meta.title}</title>`), `${code}: title not from the locale file`);
     assert.ok(html.includes(`content="${locale.ogLocale}"`), `${code}: og:locale missing`);
+
+    assert.equal((html.match(/<h1>/g) || []).length, 1, code);
+    assert.ok(html.includes(`<meta name="description" content="${locale.meta.description}">`));
+    for (const topic of ['home', 'faq', 'cryptography', 'calls']) {
+        const url = topic === 'home' ? '/docs/' : `/docs/${topic}/`;
+        assert.ok(html.includes(`href="${url}" hreflang="en">${locale.ui['docs.' + topic]}</a>`), code);
+    }
 
     // The structured data must describe this page in this language.
     const ld = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -99,9 +107,198 @@ for (const code of site.locales) {
     // number, so adding a document does not fail this for the wrong reason.
     const docCount = readdirSync(path.join(ROOT, 'doc')).filter((f) => f.endsWith('.md')).length;
     assert.equal(
-        (sitemap.match(/<url>/g) || []).length, site.locales.length + docCount,
-        'sitemap.xml has entries that are neither a locale nor a documentation page'
+        (sitemap.match(/<url>/g) || []).length, site.locales.length + docCount + site.locales.length * guideSlugs.length,
+        'sitemap.xml must cover locales, documentation and guides exactly once'
     );
+}
+
+// Only languages with a complete page belong in its alternate links and menu.
+for (const slug of ['encrypted-file-transfer', 'video-call-without-registration', 'securebit-vs-signal', 'securebit-vs-telegram', 'securebit-vs-whatsapp']) {
+    for (const code of site.locales) {
+        const prefix = code === 'en' ? '' : code + '/';
+        const url = urlFor(code) + slug + '/';
+        const html = read(prefix + slug + '/index.html');
+        assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>`));
+        assert.ok(read(prefix + 'encrypted-chat/index.html').includes(`href="/${prefix}${slug}/"`));
+        assert.ok(html.includes(`rel="canonical" href="${url}"`));
+        assert.equal((html.match(/data-lang="/g) || []).length, site.locales.length);
+        assert.equal((html.match(/<link rel="alternate"/g) || []).length, site.locales.length + 1);
+        for (const lang of site.locales) {
+            assert.ok(html.includes(`hreflang="${localeFile(lang).htmlLang}" href="${urlFor(lang)}${slug}/"`));
+        }
+        assert.equal((html.match(/<h1>/g) || []).length, 1);
+        assert.equal((html.match(/<details>/g) || []).length, 3);
+        assert.doesNotMatch(html, /undefined|noindex|src="\/dist\//);
+        if (slug.startsWith('securebit-vs-')) {
+            assert.ok(!html.includes('class="profiles"'));
+            if (slug.endsWith('telegram')) {
+                assert.equal((html.match(/name="group-route"/g) || []).length, 2, url);
+                assert.equal((html.match(/scope="row"/g) || []).length, 6, url);
+                assert.equal((html.match(/class="preview"/g) || []).length, 3, url);
+                assert.ok(html.includes('telegram.org/faq#calls-voice-chats-and-live-streams'), url);
+            }
+            if (slug.endsWith('whatsapp')) {
+                assert.equal((html.match(/name="messenger"/g) || []).length, 2, url);
+                assert.equal((html.match(/scope="row"/g) || []).length, 5, url);
+                assert.equal((html.match(/class="preview"/g) || []).length, 3, url);
+                assert.ok(html.includes('faq.whatsapp.com/658755553162769/'), url);
+            }
+            if (slug.endsWith('signal')) {
+                assert.equal((html.match(/scope="row"/g) || []).length, 6, url);
+                assert.equal((html.match(/class="card lane"/g) || []).length, 2, url);
+                assert.ok(html.includes('11197884108826-Phone-Numberless-Registration'), url);
+                assert.equal((html.match(/name="situation"/g) || []).length, 3);
+                for (let i = 0; i < 3; i++) {
+                    assert.ok(html.includes(`aria-controls="case-${i}"`));
+                    assert.ok(html.includes(`<section id="case-${i}">`));
+                }
+            }
+            assert.ok(html.includes('class="sources"'));
+        }
+    }
+}
+
+// Standalone guides must work without React and lead back to the messenger.
+{
+    const sitemap = read('sitemap.xml');
+    const titles = new Set();
+    const descriptions = new Set();
+    const version = JSON.parse(read('meta.json')).version;
+    for (const code of site.locales) {
+        const prefix = code === site.defaultLocale ? '' : code + '/';
+        const home = read(pageFor(code));
+        const footer = home.match(/<footer>([\s\S]*?)<\/footer>/)?.[1];
+        assert.ok(footer && !footer.includes('<details'), code + ' landing links must be visible');
+        assert.ok(footer.includes(localeFile(code).ui['guides.compare']), code);
+        for (const slug of guideSlugs) {
+            const file = `${prefix}${slug}/index.html`;
+            const html = read(file);
+            assert.ok(html.includes('<header class="sb-public">'));
+            assert.ok(html.includes('src="/src/scripts/public-header.js?v='));
+            assert.ok(html.includes('href="/src/styles/public-header.css?v='));
+            assert.ok(html.includes(`href="/fr/${slug}/" data-lang="fr"`));
+            const url = `${site.baseUrl}/${prefix}${slug}/`;
+            assert.equal(sitemap.split(`<loc>${url}</loc>`).length, 2, file);
+            assert.ok(footer.includes(`href="/${prefix}${slug}/"`), file);
+            assert.ok(html.includes(`rel="canonical" href="${url}"`), file);
+            assert.ok(html.includes(`property="og:url" content="${url}"`), file);
+            assert.ok(html.includes(`/src/styles/theme.css?v=${version}`), file);
+            assert.equal((html.match(/<h1>/g) || []).length, 1, file);
+            assert.equal((html.match(/<details>/g) || []).length, 3, file);
+            assert.ok(html.includes(`class="button" href="/${prefix}"`), file);
+            assert.doesNotMatch(html, /noindex|src="\/dist\/|BUILD_VERSION|undefined/);
+            const schema = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+            assert.equal(schema.mainEntityOfPage, url, file);
+            assert.equal(schema.inLanguage, localeFile(code).htmlLang, file);
+            assert.ok(html.includes(`dir="${localeFile(code).dir}"`), file);
+            assert.ok(html.includes(`hreflang="x-default" href="${site.baseUrl}/${slug}/"`), file);
+            const entry = sitemap.split(`<loc>${url}</loc>`)[1].split('</url>')[0];
+            for (const lang of site.locales) {
+                const link = `hreflang="${localeFile(lang).htmlLang}" href="${urlFor(lang)}${slug}/"`;
+                assert.ok(html.includes(link) && entry.includes(link), link);
+            }
+            const title = html.match(/<title>(.+?)<\/title>/)[1];
+            const description = html.match(/name="description" content="(.+?)"/)[1];
+            assert.ok(!titles.has(title) && !descriptions.has(description), file);
+            titles.add(title);
+            descriptions.add(description);
+            for (const other of guideSlugs.filter(key => key !== slug)) {
+                assert.ok(html.includes(`href="/${prefix}${other}/"`), file);
+            }
+            for (const [, target] of html.matchAll(/href="(\/docs\/[^"]*)"/g)) {
+                assert.ok(existsSync(path.join(ROOT, target, 'index.html')), target);
+            }
+        }
+    }
+}
+
+// Check the distinctive content of each layout in every available translation.
+const layouts = {
+    'encrypted-chat': 'class="hero vault"',
+    'chat-without-registration': 'class="wrap exchange"',
+    'p2p-chat': 'name="route"',
+    'chat-without-phone-number': 'class="hero vault album"',
+    'encrypted-file-transfer': 'class="sizes"',
+    'video-call-without-registration': 'class="wrap conversation"',
+    'securebit-vs-signal': 'class="hero vault guest"',
+    'securebit-vs-telegram': 'name="group-route"',
+    'securebit-vs-whatsapp': 'name="messenger"'
+};
+// Keep the invitation walkthrough on its own page. Catch accidental reuse of
+// full paragraphs across topics without constraining shared navigation or headings.
+for (const code of site.locales) {
+    const seen = new Map();
+    const prefix = code === site.defaultLocale ? '' : code + '/';
+    for (const [slug, marker] of Object.entries(layouts)) {
+        const file = prefix + slug + '/index.html';
+        if (!existsSync(path.join(ROOT, file))) continue;
+        const html = read(file);
+        const article = html.match(/<main>([\s\S]*?)<\/main>/)?.[1];
+        assert.ok(article?.includes(marker), file);
+        assert.doesNotMatch(article, /class="wrap platforms"|class="handoff"|Где работает SecureBit|Файл принят/, file);
+        const footer = html.match(/<footer class="sbf" id="guides">([\s\S]*?)<\/footer>/)?.[1];
+        assert.ok(footer && !footer.includes('<details'), file);
+        assert.equal((footer.match(/aria-current="page"/g) || []).length, 1, file);
+        assert.ok(footer.includes(`href="/${prefix}${slug}/" aria-current="page"`), file);
+        assert.ok(footer.includes(`class="sbf-open" href="/${prefix}"`), file);
+        assert.equal((footer.match(/<path /g) || []).length, 2, file);
+        assert.doesNotMatch(footer, /<text |<img/, file);
+        assert.doesNotMatch(article.replace(/<[^>]*>/g, ''), /--|[–—]/, file);
+        assert.ok(html.includes('/src/styles/public-footer.css?v='), file);
+        assert.ok(html.includes('/src/styles/public-faq.css?v='), file);
+        assert.equal((article.match(/<details><summary>/g) || []).length, 3, file);
+        if (slug === 'encrypted-chat') {
+            assert.equal((article.match(/name="sample"/g) || []).length, 2, file);
+            assert.ok(article.includes('type="reset"'), file);
+            assert.equal((article.match(/class="art"/g) || []).length, 3, file);
+            for (const last of ['3', '8']) assert.ok(article.includes(`aria-label="4 8 2 7 1 6 ${last}"`), file);
+        }
+        if (slug === 'encrypted-file-transfer') {
+            assert.equal((article.match(/name="file-example"/g) || []).length, 4, file);
+            assert.equal((article.match(/class="card size"/g) || []).length, 4, file);
+            assert.equal((article.match(/class="preview"/g) || []).length, 3, file);
+            assert.doesNotMatch(article, /type="file"/);
+            for (const [i, status] of ['pass','fail','pass','fail'].entries()) {
+                assert.ok(article.includes(`id="result-${i}" class="verdict ${status}"`), file);
+            }
+        }
+        if (slug === 'p2p-chat') {
+            assert.equal((article.match(/name="route"/g) || []).length, 3, file);
+            assert.equal((article.match(/scope="row"/g) || []).length, 5, file);
+            assert.equal((article.match(/class="bar"/g) || []).length, 3, file);
+            assert.ok(article.includes('href="/docs/configuration/"'), file);
+        }
+        if (slug === 'chat-without-phone-number') {
+            assert.equal((article.match(/type="checkbox"/g) || []).length, 4, file);
+            assert.equal((article.match(/class="art"/g) || []).length, 3, file);
+            assert.ok(article.includes('type="reset"') && article.includes('href="/docs/use-policy/"'), file);
+        }
+        if (slug === 'video-call-without-registration') {
+            assert.equal((article.match(/name="stage"/g) || []).length, 3, file);
+            for (let i = 0; i < 3; i++) {
+                assert.ok(article.includes(`aria-controls="stage-${i}"`), file);
+                assert.ok(article.includes(`id="stage-${i}"`), file);
+            }
+            assert.equal((article.match(/<blockquote>/g) || []).length, 3, file);
+            assert.ok(article.includes('href="/docs/calls/"'), file);
+        }
+        if (slug === 'chat-without-registration') {
+            assert.doesNotMatch(article, /<form|<input/);
+            assert.equal((article.match(/class="preview"/g) || []).length, 3, file);
+            assert.ok(article.includes('href="#how"') && article.includes('id="how"'), file);
+            assert.ok(article.includes('<blockquote>'), file);
+            assert.ok(article.includes(`href="${code === 'en' ? '' : '/' + code}/encrypted-chat/"`), file);
+            assert.equal((article.match(/class="bubble /g) || []).length, 4);
+            assert.ok(article.includes(localeFile(code).ui['chat.encrypted']));
+        }
+        assert.ok(article.includes('class="guide-body"'), file);
+        const headline = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]).headline;
+        assert.equal(article.match(/<h1>(.*?)<\/h1>/)[1].replace(/<[^>]*>/g, '').replaceAll('&amp;', '&'), headline, file);
+        for (const [, paragraph] of article.matchAll(/<p>([^<]{40,})<\/p>/g)) {
+            assert.ok(!seen.has(paragraph), `${file} repeats a paragraph from ${seen.get(paragraph)}`);
+            seen.set(paragraph, file);
+        }
+    }
 }
 
 // Every shell must carry the same build stamp. scripts/build-i18n.js fills in ?v= from
@@ -226,6 +423,22 @@ for (const code of site.locales) {
 
     const at = (rel) => readFileSync(path.join(outRoot, rel), 'utf8');
     const secondary = at('xx/index.html');
+    // A new build date alone must not refresh the entire sitemap.
+    const statePath = path.join(outRoot, 'scripts/sitemap-state.json');
+    const previous = JSON.parse(readFileSync(statePath, 'utf8'));
+    for (const page of Object.values(previous)) page.date = '2020-01-01';
+    writeFileSync(statePath, JSON.stringify(previous));
+    xx.meta.description += ' Changed.';
+    writeFileSync(path.join(localesDir, 'xx.json'), JSON.stringify(xx));
+    execFileSync('node', [path.join(ROOT, 'scripts/build-i18n.js')], {
+        stdio: 'pipe',
+        env: { ...process.env, I18N_LOCALES_DIR: localesDir, I18N_OUT_ROOT: outRoot },
+    });
+    const next = JSON.parse(readFileSync(statePath, 'utf8'));
+    for (const [url, page] of Object.entries(next)) {
+        assert.equal(page.date !== '2020-01-01', url.endsWith('/xx/'), url);
+    }
+
     const primary = at('index.html');
 
     // The secondary locale points at itself, not at the default one.
@@ -260,10 +473,10 @@ for (const code of site.locales) {
         assert.ok(!/\{\{|undefined|\[object /.test(shell),
             `${name}: the prerendered landing leaked an unresolved value`);
 
-        // The mark that stands in until React mounts. Without something contentful in
-        // the markup the first paint is the app itself, which measured 6.3 s on mobile.
-        // It must be visible by default — the text block is the one hidden behind
-        // <noscript> — and it must be inline, or it costs a request to be a placeholder.
+        // The loading mark is independent of the localized landing columns.
+        assert.doesNotMatch(shell, /\.sb-pre\s*\{[^}]*display:\s*none/);
+        assert.ok(shell.indexOf('class="sb-boot"') < shell.indexOf('class="sb-pre"'));
+        assert.match(shell, /\.sb-boot\{position:fixed;inset:0;[^}]*align-items:center;justify-content:center/);
         assert.ok(shell.includes('class="sb-boot"'), `${name}: no loading mark before the app mounts`);
         assert.match(shell, /<div class="sb-boot"[^>]*>\s*<svg/,
             `${name}: the loading mark must be inline SVG, not a fetched image`);
@@ -303,6 +516,8 @@ for (const code of site.locales) {
     // read the repo's own configs, not the throwaway render: the locale list is no
     // longer stamped into them, because try_files and mod_dir resolve /xx/ on their own.
     const nginx = readFileSync(path.join(ROOT, 'deploy/nginx.conf'), 'utf8');
+    assert.match(nginx, /listen\s+8080 default_server;[^{}]*absolute_redirect off;/,
+        'directory redirects must preserve the public scheme and port behind Fly');
     assert.ok(nginx.includes('try_files $uri $uri/ =404;'),
         'nginx.conf must refuse unknown paths, not fall back to the app shell');
     assert.ok(nginx.includes('error_page 404 /404.html;'), 'nginx.conf lost its 404 page');
@@ -332,7 +547,8 @@ for (const code of site.locales) {
         const shells = ['/', '/index.html', ...site.locales
             .filter((c) => c !== site.defaultLocale)
             .flatMap((c) => [`/${c}/`, `/${c}/index.html`, `/${c}/manifest.json`])];
-        for (const shell of [...shells, '/manifest.json', '/sw.js', '/meta.json']) {
+        const guides = guideSlugs.flatMap(slug => ['/' + slug, '/' + slug + '/', '/' + slug + '/index.html']);
+        for (const shell of [...shells, ...guides, '/ru', '/docs', '/docs/', '/docs/faq', '/docs/faq/', '/docs/faq/index.html', '/404.html', '/manifest.json', '/sw.js', '/meta.json']) {
             assert.ok(noCache.some((re) => re.test(shell)),
                 `nginx.conf would cache ${shell} for a year — it must revalidate`);
         }
@@ -355,7 +571,7 @@ for (const code of site.locales) {
     // Two locales plus the documentation, which is rendered from the real doc/ and is
     // not part of the throwaway locale fixture.
     const docCount = readdirSync(path.join(ROOT, 'doc')).filter((f) => f.endsWith('.md')).length;
-    assert.equal((sitemap.match(/<url>/g) || []).length, 2 + docCount);
+    assert.equal((sitemap.match(/<url>/g) || []).length, 2 + docCount + guideSlugs.length);
     assert.ok(sitemap.includes('<xhtml:link rel="alternate" hreflang="xx" href="https://securebit.chat/xx/"/>'));
 
     rmSync(tmp, { recursive: true, force: true });

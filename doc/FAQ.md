@@ -13,32 +13,20 @@ stored anywhere, because there is nowhere to store it.
 
 ## Where are my messages stored?
 
-Nowhere. Messages travel directly between the two browsers over WebRTC and are
+Messages travel between the browsers over WebRTC and are
 held only in the memory of the two devices taking part. There is no message
 server, no database and no backup — which also means a conversation you close is
 gone, and nobody can hand it over later because nobody has it.
 
 ## Is there a server in the middle?
 
-No, and there is not even a signalling service. The offer and the answer that set
-up a connection are moved between the two people by whatever channel they already
-have: a QR code, a pasted block of text, a link. That is the unusual part of the
-design and it shapes everything else — the out-of-band channel is assumed to be
-readable and rewritable by an attacker, which is exactly why the safety code
-comparison exists. See [ARCHITECTURE.md](ARCHITECTURE.md).
+Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.
 
-A TURN server, if you use one, relays encrypted packets. It never sees message
-content, and it is optional.
+You still exchange the invitation and answer yourself by QR code, text or link. Compare the safety code over a trusted channel before confirming. See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## What encryption does SecureBit.chat use?
 
-Key exchange is ECDH on P-384, message payloads are AES-256-GCM, and messages
-carry ECDSA signatures with full ASN.1 validation of every key that arrives.
-Session keys rotate continuously through a Double Ratchet and are discarded after
-use, so a key recovered later cannot open earlier conversations. The transport
-underneath is DTLS, as WebRTC requires. Everything runs on the browser's Web
-Crypto API rather than hand-rolled primitives — [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md)
-sets out the key schedule in full.
+Compatible web clients combine ECDH P-384 with ML-KEM-1024. Enable the post-quantum requirement in Network settings to refuse older handshakes. ECDSA signatures remain classical. Messages use AES-256-GCM with the Double Ratchet. See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) for the key schedule and [CALLS.md](CALLS.md) for audio and video.
 
 ## What is the safety code, and why do I have to compare it?
 
@@ -65,8 +53,7 @@ yourself.
 
 No. It runs in any current browser with WebRTC and the Web Crypto API. It can be
 installed as a Progressive Web App if you would rather have an icon, and there are
-native desktop builds for Windows, macOS and Linux. Calls are not yet available on
-the Linux desktop build; they work everywhere else, including in the browser.
+native desktop builds for Windows, macOS and Linux. For calls on Linux, use the web version.
 
 ## Can the person I am talking to see my IP address?
 
@@ -81,11 +68,11 @@ never the content. Choose according to who you are protecting against.
 
 ## Do I need my own TURN server?
 
-Only for relay-only mode, or when a direct path cannot be established at all.
-Public STUN defaults are built in and are enough for most connections. You can
-paste your own STUN and TURN servers under Advanced network settings; they are
-validated against an allowlist of schemes, hosts and transports before they reach
-the connection.
+No. On securebit.chat, leave Advanced network settings at their defaults. The browser checks direct paths and can use Cloudflare TURN when NAT blocks them. A custom list replaces those defaults. Relay access is rate limited. If you require relay-only and no relay is available, the connection stops.
+
+## Does TURN change call encryption?
+
+No. TURN forwards encrypted traffic and can observe connection metadata. Normal calls use DTLS-SRTP. Both people can open the [audio preview](https://securebit.chat/audio-lab/chat/) for additional SFrame protection after hybrid key exchange and SAS confirmation. Video stays on DTLS-SRTP.
 
 One thing worth knowing: any TURN credential sent to a browser is public by
 definition, because the browser has to read it. Apply quotas on the TURN server
@@ -105,17 +92,17 @@ extension, not the browser-supplied MIME type, is the boundary that decides.
 
 ## Are group chats and calls supported?
 
-Yes. Encrypted voice and video calls shipped in early 2026, and group
-communications are current work. Group sessions keep the same properties as
-one-to-one ones: no server holds the conversation, and members verify each other.
-[CALLS.md](CALLS.md) covers codec choices and how the connection adapts to a poor
-network.
+Yes. In the web app, up to eight people including the organizer can verify a
+shared safety code and open an end-to-end encrypted group chat. Start a voice
+call or video conference from the group. SecureBit does not store the group's
+messages on its servers. To send a file to just one person, open a private chat
+with that recipient. [CALLS.md](CALLS.md) describes how calls adapt to your network.
 
 ## Is there a mobile app?
 
-Not yet. The web application works in mobile browsers today and can be installed
-to the home screen as a PWA. Native iOS and Android builds are planned; the
-roadmap on the front page lists where they sit relative to the rest of the work.
+SecureBit has native Android and iOS clients. This site offers an Android APK.
+You can also use SecureBit in a mobile browser and add it to your home screen.
+This installs the web app, which is separate from the native client.
 
 ## What does it not protect against?
 

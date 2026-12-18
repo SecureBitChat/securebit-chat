@@ -1,5 +1,15 @@
 # Changelog
 
+## v6.9.0 — Connections across networks
+
+If your phone is on mobile data and the other person is on Wi-Fi, a direct connection can fail even with a valid invitation. The web app now includes Cloudflare TURN as a backup. Keep using the same QR code flow. Relay-only stays relay-only.
+
+Compatible web clients combine ECDH with ML-KEM-1024. You can require the hybrid handshake in Network settings. Compare the SAS as before. Authentication still uses classical signatures.
+
+We also added a separate SFrame preview for one-to-one voice calls. After a short screen lock, audio resumes only after both sides verify encrypted frames again. Standard audio and video continue to use DTLS-SRTP.
+
+The site has a lighter initial load, localized guides and comparisons, a shared header and footer, and updated docs, FAQ and roadmap layouts.
+
 ## v6.8.15 — Android app for testing
 
 The Android app is now available for testing. Download the APK with the "Download

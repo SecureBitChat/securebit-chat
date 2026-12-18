@@ -1,0 +1,50 @@
+.network .tabs { margin-bottom: 12px }
+.net { background: var(--sb-bg-deep); border-radius: 12px; padding: 8px }
+.net rect { fill: var(--sb-surface); stroke: rgba(var(--sb-ink),.28); stroke-width: 2 }
+.net text { font: 500 12px Inter,system-ui,sans-serif; fill: var(--muted); text-anchor: middle }
+.net .node { font-weight: 700; font-size: 15px; fill: var(--sb-text-1) }
+.net path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 10 }
+.direct path { stroke: var(--sb-green) }
+.relay path { stroke: var(--sb-orange) }
+.blocked path { stroke: var(--sb-red) }
+.net .cross { stroke-dasharray: none; stroke-width: 4 }
+@media(prefers-reduced-motion:no-preference) {
+    .net :is(.direct,.relay) path { animation: route-flow 1s linear infinite }
+}
+@keyframes route-flow { to { stroke-dashoffset: -24 } }
+.network .say { font-size: 14px; margin-top: 14px; min-height: 4.8em }
+.say b { color: var(--sb-text-1) }
+.net :is(.direct,.relay,.blocked),.network .say { display: none }
+.network:has([value="0"]:checked) :is(.direct,#route-0),
+.network:has([value="1"]:checked) :is(.relay,#route-1),
+.network:has([value="2"]:checked) :is(.blocked,#route-2) { display: block }
+#stuck .sub { margin-bottom: 32px }
+.guide-body { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px }
+.guide-body li { padding: 22px }
+.guide-body p { font-size: 14.5px }
+.num { font: 700 12px ui-monospace,Menlo,monospace; color: var(--sb-orange) }
+.bar { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; margin-bottom: 18px }
+.bar i { height: 6px; border-radius: 3px; background: var(--sb-surface-2) }
+.bar .done { background: var(--sb-green) }
+.bar .stop { background: var(--sb-red) }
+.after-table { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; margin-top: 18px; font-size: 14.5px }
+.after-table span { flex: 1 1 480px }
+@media(max-width:900px) {
+    .vault .wrap,.guide-body { grid-template-columns: 1fr }
+    main .wrap:not(.faq) { max-width: 640px }
+    .vault { padding-top: 44px }
+    .actions .button { width: auto }
+}
+@media(max-width:600px) {
+    main .wrap:not(.faq) { width: calc(100% - 32px) }
+    main section { padding-block: 32px }
+    .vault { padding-block: 36px 32px }
+    .vault .lead { font-size: 16px }
+    .actions a,.actions .button { width: 100%; padding-inline: 12px }
+    .vault .facts { margin-top: 20px; gap: 6px 12px; font-size: 13px }
+    .demo { padding: 14px }
+    .tabs { gap: 2px; padding: 4px }
+    .tabs span { font-size: 12px; padding-inline: 2px }
+    .net { padding: 2px }
+    .net text { font-size: 13px }
+}

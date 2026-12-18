@@ -1,0 +1,79 @@
+    <span class="eyebrow">Documentation</span>
+    <h1>How SecureBit keeps your chats private</h1>
+    <p class="lead">Technical documentation for SecureBit.chat. Looking for an overview or a quick start? Begin with the project <a href="{{repo}}#readme">README</a>.</p>
+
+    <div class="start">
+      <a class="sc" href="/docs/architecture/">
+        <div class="n">1</div>
+        <h2>How it works</h2>
+        <p>Sessions: establish, verify, tear down.</p>
+      </a>
+      <a class="sc" href="/docs/cryptography/">
+        <div class="n">2</div>
+        <h2>How it is protected</h2>
+        <p>Key schedule, Double Ratchet, SAS.</p>
+      </a>
+      <a class="sc" href="/docs/configuration/">
+        <div class="n">3</div>
+        <h2>How to deploy it</h2>
+        <p>ICE, TURN, privacy modes.</p>
+      </a>
+    </div>
+
+    <section class="sec"><span class="eyebrow">Concepts</span><h2>Understand the design</h2><div class="list">
+      <a class="row" href="/docs/architecture/">
+        <h3>Architecture <code class="mono">ARCHITECTURE.md</code></h3>
+        <p>How a session is established, verified and torn down, and where each guarantee comes from.</p>
+        <div class="tags"><span>Sessions</span><span>Verification</span><span>Guarantees</span></div><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="/docs/cryptography/">
+        <h3>Cryptography <code class="mono">CRYPTOGRAPHY.md</code></h3>
+        <p>Key schedule, the Double Ratchet, SAS verification and memory handling.</p>
+        <div class="tags"><span>Key schedule</span><span>Double Ratchet</span><span>SAS</span></div><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="/docs/descriptor-sbq2/">
+        <h3>SBQ2 descriptor <code class="mono">DESCRIPTOR-SBQ2.md</code></h3>
+        <p>The invitation format: wire layout, why it is small, the in-band key exchange and decoder rules.</p>
+        <div class="tags"><span>Wire layout</span><span>Key exchange</span><span>Decoder</span></div><span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div></section>
+
+    <section class="sec"><span class="eyebrow">Operate</span><h2>Deploy and run</h2><div class="list">
+      <a class="row" href="/docs/configuration/">
+        <h3>Configuration <code class="mono">CONFIGURATION.md</code></h3>
+        <p>Deployment, ICE and TURN setup, privacy modes and file transfer policy.</p>
+        <div class="tags"><span>ICE / TURN</span><span>Privacy modes</span><span>File policy</span></div><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="/docs/calls/">
+        <h3>Voice and video calls <code class="mono">CALLS.md</code></h3>
+        <p>Codec choices, adaptation, and why each value was picked.</p>
+        <div class="tags"><span>Codecs</span><span>Adaptation</span></div><span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div></section>
+
+    <section class="sec"><span class="eyebrow">Develop</span><h2>Build and contribute</h2><div class="list">
+      <a class="row" href="/docs/api/">
+        <h3>API notes <code class="mono">API.md</code></h3>
+        <p>Internal interfaces of the WebRTC manager and the file transfer system.</p>
+        <div class="tags"><span>WebRTC manager</span><span>File transfer</span></div><span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a class="row" href="/docs/contributing/">
+        <h3>Contributing <code class="mono">CONTRIBUTING.md</code></h3>
+        <p>Development workflow and what needs extra review.</p>
+        <div class="tags"><span>Workflow</span><span>Review</span></div><span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div></section>
+
+    <section class="sec"><span class="eyebrow">Legal</span><h2>Policy and limits</h2><div class="list">
+      <a class="row" href="/docs/use-policy/">
+        <h3>Use policy <code class="mono">USE-POLICY.md</code></h3>
+        <p>Terms of use, intended use, and the limits of what the software can protect.</p>
+        <div class="tags"><span>Terms</span><span>Limitations</span></div><span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div></section>
+
+    <div class="notes">
+      <div class="note"><h2 id="keeping-this-accurate">Keeping this accurate</h2><p>These documents describe the current release. Every value quoted (limits, timeouts, algorithm parameters) is taken from the source, so a code change means a doc change in the same commit. <a class="inl" href="/docs/contributing/">CONTRIBUTING.md</a> lists which docs map to which code.</p></div>
+      <div class="note"><h2>Security reports</h2><p>Security policy and vulnerability reporting live in <a class="inl" href="{{repo}}/blob/main/SECURITY.md">SECURITY.md</a> at the repository root, where GitHub expects to find them.</p></div>
+    </div>
+    <div class="cta"><div><h2>Have a quick question?</h2><p>Common answers are collected in the FAQ.</p></div><a class="btn" href="/docs/faq/">Open FAQ</a></div>

@@ -141,9 +141,9 @@ const DonateCrypto = () => {
             }
         }, [
             React.createElement('span', { key: 'ic', style: { position: 'relative', flex: 'none', width: '22px', height: '22px' } }, [
-                React.createElement('img', { key: 'logo', src: icon(w.id), alt: '', width: 22, height: 22, style: { display: 'block', width: '22px', height: '22px' } }),
+                React.createElement('img', { loading: 'lazy', key: 'logo', src: icon(w.id), alt: '', width: 22, height: 22, style: { display: 'block', width: '22px', height: '22px' } }),
                 w.badge && React.createElement('img', {
-                    key: 'badge', src: icon(w.badge), alt: '', width: 11, height: 11,
+                    key: 'badge', loading: 'lazy', src: icon(w.badge), alt: '', width: 11, height: 11,
                     style: {
                         position: 'absolute', right: '-3px', bottom: '-3px', width: '11px', height: '11px', borderRadius: '50%',
                         border: '1.5px solid var(--sb-surface-2)', background: 'var(--sb-surface-2)'
@@ -244,14 +244,14 @@ const DonateCrypto = () => {
         style: { position: 'relative', width: '100%', height: '100%', animation: slideAnim }
     }, [
         React.createElement('img', {
-            key: 'qr', src: `/assets/crypto/qr-${cur.id}.svg`, alt: t('donate.qrAlt', { coin: cur.coin }),
+            key: 'qr', loading: 'lazy', src: `/assets/crypto/qr-${cur.id}.svg`, alt: t('donate.qrAlt', { coin: cur.coin }),
             width: 204, height: 204, draggable: false,
             style: { display: 'block', width: '100%', height: '100%', imageRendering: 'pixelated' }
         }),
         React.createElement('div', {
             key: 'logo',
             style: { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: '48px', height: '48px', borderRadius: '12px', background: '#fff', display: 'grid', placeItems: 'center' }
-        }, React.createElement('img', { src: icon(cur.id), alt: '', width: 34, height: 34, draggable: false, style: { display: 'block', width: '34px', height: '34px' } }))
+        }, React.createElement('img', { loading: 'lazy', src: icon(cur.id), alt: '', width: 34, height: 34, draggable: false, style: { display: 'block', width: '34px', height: '34px' } }))
     ]));
 
     // Page dots under the QR on a phone — the hint that it can be swiped.

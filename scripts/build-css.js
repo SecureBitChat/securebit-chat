@@ -43,6 +43,8 @@ const SHEETS = [
     'src/styles/main.css',
     'src/styles/animations.css',
     'src/styles/components.css',
+    'src/styles/public-footer.css',
+    'src/styles/roadmap.css',
     'src/styles/apple-motion.css',
     'src/styles/rtl.css',
     'src/styles/pwa.css',

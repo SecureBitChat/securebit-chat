@@ -1,0 +1,23 @@
+main { color: var(--sb-text-3); --muted: var(--sb-text-5b) }
+main .wrap:not(.faq) { width: min(1072px, 100% - 48px) }
+main :is(h1,h2,h3,p,figure,ul) { margin: 0; padding: 0 }
+main section { padding-block: 56px; scroll-margin-top: 72px }
+main h2 { font-size: clamp(25px,3.2vw,34px); font-weight: 800; letter-spacing: -.025em; margin-bottom: 12px }
+main h3 { margin: 4px 0 8px; letter-spacing: -.01em }
+main .card { background: var(--sb-surface); border: 1px solid rgba(var(--sb-ink),.08); border-radius: 16px }
+main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: .12em; color: var(--sb-orange); margin-bottom: 16px }
+.vault { padding: 72px 0 56px; background: radial-gradient(60% 70% at 80% 20%,rgba(var(--sb-orange-rgb),.09),transparent 70%) }
+[dir=rtl] .vault { background-position: right; background-image: radial-gradient(60% 70% at 20% 20%,rgba(var(--sb-orange-rgb),.09),transparent 70%) }
+.vault .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px,5vw,56px); align-items: center }
+.vault h1 { font-size: clamp(36px,5.4vw,58px); line-height: 1.12; letter-spacing: -.035em }
+.vault h1 span { display: block; color: var(--sb-orange) }
+.vault .lead { font-size: 17.5px; color: var(--muted); max-width: 30em; margin: 20px 0 0 }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px }
+.actions a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; text-decoration: none; padding: 13px 20px; border-radius: 11px; border: 1px solid transparent; box-shadow: none; text-align: center }
+.actions .secondary { color: var(--sb-text-3); border-color: rgba(var(--sb-ink),.13) }
+.actions .secondary:hover { border-color: rgba(var(--sb-ink),.3); background: rgba(var(--sb-ink),.03) }
+.vault .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin-top: 28px; font-size: 13.5px; color: var(--sb-text-7) }
+.facts li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sb-green); margin-inline-end: 8px; vertical-align: 2px }
+
+.demo { padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,calc(.45 * var(--sb-shadow-k))) }
+.demo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sb-text-7); margin: -8px 0 6px }
