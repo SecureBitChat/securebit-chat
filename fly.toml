@@ -4,7 +4,7 @@
 # Run `fly platform regions` to list them.
 
 app = "securebit-chat"
-primary_region = "fra"
+primary_region = "ams"
 
 [build]
   dockerfile = "Dockerfile"
@@ -20,6 +20,23 @@ primary_region = "fra"
     type = "requests"
     soft_limit = 200
     hard_limit = 250
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "20s"
+    timeout = "4s"
+    grace_period = "15s"
+
+# An unavailable relay must not take direct chat or the entire website offline.
+[checks.turn]
+  type = "http"
+  port = 8080
+  method = "GET"
+  path = "/healthz/turn"
+  interval = "30s"
+  timeout = "4s"
+  grace_period = "15s"
 
 [[vm]]
   size = "shared-cpu-1x"

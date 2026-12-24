@@ -28,3 +28,6 @@ skills-lock.json
 
 # Android APKs are served from the Fly image, never committed (45 MB each).
 downloads/*.apk
+
+# Local queue for deploy-time URL notifications
+.indexnow-pending*

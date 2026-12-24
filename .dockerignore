@@ -45,3 +45,6 @@ config/ice-servers.js
 !tests/audio-lab/index.html
 .env*
 **/.env*
+
+# Local queue for deploy-time URL notifications
+.indexnow-pending*

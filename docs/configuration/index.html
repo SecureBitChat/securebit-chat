@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1797628564700"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1797628564700">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1797628564700">
-    <script defer src="/src/scripts/public-header.js?v=1797628564700"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798076586563"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798076586563">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798076586563">
+    <script defer src="/src/scripts/public-header.js?v=1798076586563"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -191,7 +191,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <div class="sb-row">
         <a class="sb-home" href="/">
             <img width="36" height="36" src="/logo/securebit-mark.svg" alt="">
-            <span><span class="sb-word">SecureBit <bdi>v6.9.0</bdi></span><span class="sb-tag">End-to-end encrypted</span></span>
+            <span><span class="sb-word">SecureBit <bdi>v6.9.1</bdi></span><span class="sb-tag">End-to-end encrypted</span></span>
         </a>
         <details class="sb-language">
             <summary aria-label="Language">EN<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -247,7 +247,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         the service worker on each release. A deployment that skips <code>post-build</code> will not
         notify anyone that an update exists.</p>
         <p>A static HTTPS host can serve the client with your own ICE configuration. Managed relay access also needs a private credential issuer.</p></section>
-<section class="chapter"><h2 id="hosted-web-defaults-in-690">Hosted web defaults in 6.9.0</h2>
+<section class="chapter"><h2 id="hosted-web-defaults-in-691">Hosted web defaults in 6.9.1</h2>
         <p>The Fly deployment enables managed TURN in the production ICE configuration. When creating or restarting a connection, the browser obtains a 60-second challenge, signs it with a per-tab P-256 key and requests a five-minute credential. Parallel sessions share the request. A new connection renews it when less than 90 seconds remain. No renewal runs just because the homepage is open.</p>
         <p>Standard ICE gathers potential relay paths alongside direct ones so the invitation can carry both. This may contact the relay even when the selected route is direct. Standard mode can still connect directly during an issuer outage. Relay-only cannot. A custom list takes precedence. This setting applies to the web client and installed PWA.</p>
         <p>The private Node service runs behind nginx. The two HTTPS POST endpoints are /audio-lab/api/enroll and /audio-lab/api/turn-credentials. The shared path also serves the preview. Only short-lived ICE credentials reach the browser. Key possession does not identify a person. Limits apply per process and do not cap bandwidth. See the <a href="https://github.com/SecureBitChat/securebit-chat/blob/main/deploy/relay/README.md">operator guide</a> for deployment requirements.</p></section>
@@ -393,7 +393,11 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         <li><code>.jsx</code> and <code>.mjs</code> must be served as JavaScript, or module loading fails.</li>
         </ul>
         <p>Asset requests should return 404 when a file is missing rather than falling back
-        to the HTML shell. A missing script served as HTML fails in a confusing way.</p></section>
+        to the HTML shell. A missing script served as HTML fails in a confusing way.</p>
+        <h3 id="publishing-on-securebitchat">Publishing on securebit.chat</h3>
+        <p>Run <code>npm run deploy:fly</code> from the production checkout with Node 22, dependencies installed and Fly CLI signed in. The command builds the site and compares the sitemap fingerprints with the current Fly release. It waits for deployment and verifies the public pages before notifying IndexNow. A cache version change alone does not trigger a notification.</p>
+        <p>Only new and updated canonical HTML pages in the sitemap are eligible. The notification contains public URLs without query strings or fragments. Chat invitations, the voice preview and static assets are excluded. The root verification text file must remain publicly accessible.</p>
+        <p>If submission fails after deployment, run <code>npm run indexnow:retry</code> from the same checkout. The local queue is excluded from the image. A direct <code>fly deploy</code> bypasses this step. Cloudflare notifications operate independently. Self-hosters should use their own origin and verification file.</p></section>
     </article>
     <div class="cta">
         <a class="inl" href="/docs/">All documentation</a>

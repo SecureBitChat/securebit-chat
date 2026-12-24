@@ -1,9 +1,13 @@
 {
   "name": "securebit-chat",
-  "version": "6.9.0",
+  "version": "6.9.1",
   "description": "Secure P2P Communication Application with End-to-End Encryption",
   "main": "index.html",
   "scripts": {
+    "deploy:fly": "node scripts/deploy-fly.mjs",
+    "indexnow:retry": "node scripts/deploy-fly.mjs --retry",
+    "test:fly": "node tests/fly-health.test.mjs && node tests/device-turn.test.mjs && node tests/webrtc-privacy-mode.test.mjs",
+    "test:indexnow": "node --test tests/indexnow.test.mjs",
     "build": "npm run build:i18n && npm run build:docs && npm run build:js && npm run build:css && npm run post-build",
     "build:css": "npx tailwindcss -i src/styles/tw-input.css -o assets/tailwind.css --minify --content \"./index.html,./src/**/*.jsx,./src/**/*.js\" && node scripts/build-css.js",
     "test:protected-audio": "node tests/relay-issuer.test.mjs && node tests/audio-lab/cloudflare-turn.test.mjs && node tests/audio-lab/sframe.test.mjs && node tests/audio-lab/hybrid.test.mjs && node tests/product-build.test.cjs && node tests/product-audio.cjs",

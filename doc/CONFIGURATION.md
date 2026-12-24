@@ -23,7 +23,7 @@ notify anyone that an update exists.
 
 A static HTTPS host can serve the client with your own ICE configuration. Managed relay access also needs a private credential issuer.
 
-## Hosted web defaults in 6.9.0
+## Hosted web defaults in 6.9.1
 
 The Fly deployment enables managed TURN in the production ICE configuration. When creating or restarting a connection, the browser obtains a 60-second challenge, signs it with a per-tab P-256 key and requests a five-minute credential. Parallel sessions share the request. A new connection renews it when less than 90 seconds remain. No renewal runs just because the homepage is open.
 
@@ -156,3 +156,11 @@ Apache one (`.htaccess`). Both set the same policy, and the important parts are:
 
 Asset requests should return 404 when a file is missing rather than falling back
 to the HTML shell. A missing script served as HTML fails in a confusing way.
+
+### Publishing on securebit.chat
+
+Run `npm run deploy:fly` from the production checkout with Node 22, dependencies installed and Fly CLI signed in. The command builds the site and compares the sitemap fingerprints with the current Fly release. It waits for deployment and verifies the public pages before notifying IndexNow. A cache version change alone does not trigger a notification.
+
+Only new and updated canonical HTML pages in the sitemap are eligible. The notification contains public URLs without query strings or fragments. Chat invitations, the voice preview and static assets are excluded. The root verification text file must remain publicly accessible.
+
+If submission fails after deployment, run `npm run indexnow:retry` from the same checkout. The local queue is excluded from the image. A direct `fly deploy` bypasses this step. Cloudflare notifications operate independently. Self-hosters should use their own origin and verification file.

@@ -87,6 +87,12 @@ function decide(req) {
 
 function handle(r) {
     r.headersOut['Cache-Control'] = 'private, no-store';
+    // No redirect: older clients cannot sign a challenge. Never issue an
+    // unverified grant or revive shared credentials on the hosted service.
+    if (r.variables.host === 'securebit.chat' || r.variables.host === 'securebit-chat.fly.dev') {
+        r.headersOut['Content-Type'] = 'application/json';
+        return r.return(410, '{"error":"client_update_required"}');
+    }
     if (process.env.TURN_PROVIDER === 'cloudflare') {
         if (r.variables.host !== 'securebit.chat' || r.headersIn.Origin !== 'https://securebit.chat' ||
             r.method !== 'POST' || r.headersIn['X-Forwarded-Proto'] !== 'https') return r.return(403);

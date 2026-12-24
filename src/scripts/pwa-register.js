@@ -10,6 +10,7 @@ if ('serviceWorker' in navigator) {
       // navigated to the root.
       const registration = await navigator.serviceWorker.register('/sw.js', {
         scope: '/',
+        updateViaCache: 'none',
       });
 
       // Store registration for use in other modules

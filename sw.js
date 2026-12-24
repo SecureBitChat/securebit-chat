@@ -1,17 +1,14 @@
 // SecureBit.chat Service Worker
-// Conservative PWA Edition v4.7.56 - Minimal Caching Strategy
-// Enhanced with version-aware cache management
-
-// Dynamic version detection from meta.json
-let APP_VERSION = 'v4.7.56';
-let CACHE_NAME = 'securebit-pwa-v4.7.56';
-let STATIC_CACHE = 'securebit-pwa-static-v4.7.56';
-let DYNAMIC_CACHE = 'securebit-pwa-dynamic-v4.7.56';
-
 // Build stamp — rewritten by scripts/post-build.js on every release so this file's
 // bytes change each deploy. That is what makes the browser detect a new Service Worker,
 // reinstall it, drop stale caches and (via controllerchange) prompt the page to update.
-const SW_BUILD_VERSION = '1797628564700';
+const SW_BUILD_VERSION = '1798076586563';
+
+// Cache names must survive worker restarts, even offline and during rolling deploys.
+const APP_VERSION = SW_BUILD_VERSION;
+const CACHE_NAME = `securebit-pwa-${APP_VERSION}`;
+const STATIC_CACHE = `securebit-pwa-static-${APP_VERSION}`;
+const DYNAMIC_CACHE = `securebit-pwa-dynamic-${APP_VERSION}`;
 
 // Locale subdirectories, rewritten by scripts/build-i18n.js. Each localized page is a
 // separate document at its own URL, so the shell has to be cached and served per
@@ -39,29 +36,7 @@ function shellFor(pathname) {
     return code ? `/${code}/index.html` : '/index.html';
 }
 
-// Load version from meta.json on install
-async function getAppVersion() {
-    try {
-        const response = await fetch('/meta.json?t=' + Date.now(), {
-            cache: 'no-store',
-            headers: {
-                'Cache-Control': 'no-cache, no-store, must-revalidate'
-            }
-        });
-        if (response.ok) {
-            const meta = await response.json();
-            const version = meta.version || meta.buildVersion || 'v4.7.56';
-            APP_VERSION = version;
-            CACHE_NAME = `securebit-pwa-${version}`;
-            STATIC_CACHE = `securebit-pwa-static-${version}`;
-            DYNAMIC_CACHE = `securebit-pwa-dynamic-${version}`;
-            return version;
-        }
-    } catch (error) {
-        console.warn('⚠️ Failed to load version from meta.json, using default');
-    }
-    return APP_VERSION;
-}
+
 
 // Essential files for PWA offline functionality
 // DO NOT include JS files from dist/ - they should load from network for updates
@@ -174,7 +149,7 @@ self.addEventListener('message', (event) => {
 self.addEventListener('install', (event) => {
     
     event.waitUntil(
-        getAppVersion().then(async (version) => {
+        Promise.resolve(APP_VERSION).then(async (version) => {
             console.log('📦 Service Worker installing with version:', version);
             
             return caches.open(STATIC_CACHE)
@@ -224,7 +199,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
     
     event.waitUntil(
-        getAppVersion().then(async (version) => {
+        Promise.resolve(APP_VERSION).then(async (version) => {
             console.log('✅ Service Worker activating with version:', version);
             
             const cacheNames = await caches.keys();
@@ -264,7 +239,11 @@ self.addEventListener('activate', (event) => {
 // Fetch event - handle requests with security-aware caching
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
-    if (url.pathname.startsWith('/audio-lab/')) return;
+    if (url.pathname.startsWith('/audio-lab/') || url.pathname.startsWith('/api/')) return;
+    if (event.request.method === 'GET' && url.origin === self.location.origin && url.pathname === '/config/ice-servers.js') {
+        event.respondWith(fetch(event.request, {cache:'no-store'}));
+        return;
+    }
     
     // Skip non-GET requests
     if (event.request.method !== 'GET') {

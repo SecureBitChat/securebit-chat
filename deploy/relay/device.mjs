@@ -7,6 +7,12 @@ import { issueRelay } from './cloudflare.mjs';
 
 const origins = new Set(['https://securebit.chat','https://securebit-chat.fly.dev']);
 const failure = status => ({status});
+export function configured(env) {
+    return env.SB_TURN_PREVIEW === '1' && !!env.SB_DEVICE_SECRET &&
+        /^[a-zA-Z0-9_-]{1,128}$/.test(env.CF_TURN_ID || '') &&
+        /^[!-~]{1,512}$/.test(env.CF_TURN_TOKEN || '');
+}
+
 export function deviceIssuer(env, request = fetch, clock = Date.now) {
     const mac = value => createHmac('sha256',env.SB_DEVICE_SECRET).update(value).digest('hex');
     const used = new Map(), quotas = new Map();
@@ -22,8 +28,7 @@ export function deviceIssuer(env, request = fetch, clock = Date.now) {
     }
     return async ({headers,method,url}, body) => {
         const now = clock();
-        if (!env.SB_DEVICE_SECRET || !env.CF_TURN_ID || !env.CF_TURN_TOKEN ||
-            env.SB_TURN_PREVIEW !== '1') return failure(503);
+        if (!configured(env)) return failure(503);
         const origin = headers.origin, ip = headers['x-device-ip'];
         if (method !== 'POST' || !origins.has(origin) || origin !== 'https://'+headers.host ||
             headers['x-forwarded-proto'] !== 'https' || !ip || !/^[0-9a-f.:]{3,48}$/i.test(ip) ||
@@ -66,11 +71,30 @@ export function deviceIssuer(env, request = fetch, clock = Date.now) {
     };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    const issue = deviceIssuer(process.env);
-    createServer(async (req,res) => {
+// Fixed labels only. No headers, IPs, request bodies, credentials or session IDs.
+export function createIssuerServer(env, request = fetch, log = console.info) {
+    const issue = deviceIssuer(env, request);
+    const counts = new Map();
+    const flush = () => {
+        if (!counts.size) return;
+        log('turn-http ' + JSON.stringify(Object.fromEntries(counts)));
+        counts.clear();
+    };
+    const timer = setInterval(flush, 60000);
+    timer.unref();
+    const server = createServer(async (req,res) => {
         res.setHeader('Cache-Control','private, no-store');
         res.setHeader('Content-Type','application/json');
+        if (req.url === '/ready') {
+            const ready = configured(env);
+            return res.writeHead(ready ? 200 : 503).end(JSON.stringify({ready}));
+        }
+        const stage = req.url === '/audio-lab/api/enroll' ? 'enroll' :
+            req.url === '/audio-lab/api/turn-credentials' ? 'issue' : 'unknown';
+        res.once('finish', () => {
+            const key = stage + '-' + res.statusCode;
+            counts.set(key, (counts.get(key) || 0) + 1);
+        });
         try {
             let text = '';
             for await(const c of req) {
@@ -80,5 +104,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             const {status,body} = await issue(req,JSON.parse(text));
             res.writeHead(status).end(body ? JSON.stringify(body) : '');
         } catch {res.writeHead(400).end();}
-    }).listen(8789,'127.0.0.1');
+    });
+    server.once('close',()=>{clearInterval(timer);flush();});
+    return server;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    createIssuerServer(process.env).listen(8789,'127.0.0.1');
 }

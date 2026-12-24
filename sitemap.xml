@@ -281,7 +281,7 @@
     </url>
     <url>
         <loc>https://securebit.chat/docs/cryptography/</loc>
-        <lastmod>2026-12-15</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -293,13 +293,13 @@
     </url>
     <url>
         <loc>https://securebit.chat/docs/configuration/</loc>
-        <lastmod>2026-12-18</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://securebit.chat/docs/calls/</loc>
-        <lastmod>2026-12-18</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -337,7 +337,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/p2p-chat/</loc>
@@ -355,7 +355,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/chat-without-registration/</loc>
@@ -373,7 +373,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/chat-without-phone-number/</loc>
@@ -391,7 +391,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/video-call-without-registration/</loc>
@@ -409,7 +409,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/encrypted-chat/</loc>
@@ -427,7 +427,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/securebit-vs-signal/</loc>
@@ -445,7 +445,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/securebit-vs-telegram/</loc>
@@ -463,7 +463,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/securebit-vs-whatsapp/</loc>
@@ -481,7 +481,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/encrypted-file-transfer/</loc>
@@ -499,7 +499,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/p2p-chat/</loc>
@@ -517,7 +517,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/chat-without-registration/</loc>
@@ -535,7 +535,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/chat-without-phone-number/</loc>
@@ -553,7 +553,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/video-call-without-registration/</loc>
@@ -571,7 +571,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/encrypted-chat/</loc>
@@ -589,7 +589,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/securebit-vs-signal/</loc>
@@ -607,7 +607,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/securebit-vs-telegram/</loc>
@@ -625,7 +625,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/de/securebit-vs-whatsapp/</loc>
@@ -643,7 +643,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/encrypted-file-transfer/</loc>
@@ -661,7 +661,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/p2p-chat/</loc>
@@ -679,7 +679,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/chat-without-registration/</loc>
@@ -697,7 +697,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/chat-without-phone-number/</loc>
@@ -715,7 +715,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/video-call-without-registration/</loc>
@@ -733,7 +733,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/encrypted-chat/</loc>
@@ -751,7 +751,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/securebit-vs-signal/</loc>
@@ -769,7 +769,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/securebit-vs-telegram/</loc>
@@ -787,7 +787,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fr/securebit-vs-whatsapp/</loc>
@@ -805,7 +805,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/encrypted-file-transfer/</loc>
@@ -823,7 +823,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/p2p-chat/</loc>
@@ -841,7 +841,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/chat-without-registration/</loc>
@@ -859,7 +859,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/chat-without-phone-number/</loc>
@@ -877,7 +877,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/video-call-without-registration/</loc>
@@ -895,7 +895,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/encrypted-chat/</loc>
@@ -913,7 +913,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/securebit-vs-signal/</loc>
@@ -931,7 +931,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/securebit-vs-telegram/</loc>
@@ -949,7 +949,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/es/securebit-vs-whatsapp/</loc>
@@ -967,7 +967,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/encrypted-file-transfer/</loc>
@@ -985,7 +985,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/p2p-chat/</loc>
@@ -1003,7 +1003,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/chat-without-registration/</loc>
@@ -1021,7 +1021,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/chat-without-phone-number/</loc>
@@ -1039,7 +1039,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/video-call-without-registration/</loc>
@@ -1057,7 +1057,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/encrypted-chat/</loc>
@@ -1075,7 +1075,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/securebit-vs-signal/</loc>
@@ -1093,7 +1093,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/securebit-vs-telegram/</loc>
@@ -1111,7 +1111,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/uk/securebit-vs-whatsapp/</loc>
@@ -1129,7 +1129,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/encrypted-file-transfer/</loc>
@@ -1147,7 +1147,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/p2p-chat/</loc>
@@ -1165,7 +1165,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/chat-without-registration/</loc>
@@ -1183,7 +1183,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/chat-without-phone-number/</loc>
@@ -1201,7 +1201,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/video-call-without-registration/</loc>
@@ -1219,7 +1219,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/encrypted-chat/</loc>
@@ -1237,7 +1237,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/securebit-vs-signal/</loc>
@@ -1255,7 +1255,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/securebit-vs-telegram/</loc>
@@ -1273,7 +1273,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ru/securebit-vs-whatsapp/</loc>
@@ -1291,7 +1291,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/encrypted-file-transfer/</loc>
@@ -1309,7 +1309,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/p2p-chat/</loc>
@@ -1327,7 +1327,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/chat-without-registration/</loc>
@@ -1345,7 +1345,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/chat-without-phone-number/</loc>
@@ -1363,7 +1363,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/video-call-without-registration/</loc>
@@ -1381,7 +1381,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/encrypted-chat/</loc>
@@ -1399,7 +1399,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/securebit-vs-signal/</loc>
@@ -1417,7 +1417,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/securebit-vs-telegram/</loc>
@@ -1435,7 +1435,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/zh/securebit-vs-whatsapp/</loc>
@@ -1453,7 +1453,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/encrypted-file-transfer/</loc>
@@ -1471,7 +1471,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/p2p-chat/</loc>
@@ -1489,7 +1489,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/chat-without-registration/</loc>
@@ -1507,7 +1507,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/chat-without-phone-number/</loc>
@@ -1525,7 +1525,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/video-call-without-registration/</loc>
@@ -1543,7 +1543,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/encrypted-chat/</loc>
@@ -1561,7 +1561,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/securebit-vs-signal/</loc>
@@ -1579,7 +1579,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/securebit-vs-telegram/</loc>
@@ -1597,7 +1597,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ko/securebit-vs-whatsapp/</loc>
@@ -1615,7 +1615,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/encrypted-file-transfer/</loc>
@@ -1633,7 +1633,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/p2p-chat/</loc>
@@ -1651,7 +1651,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/chat-without-registration/</loc>
@@ -1669,7 +1669,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/chat-without-phone-number/</loc>
@@ -1687,7 +1687,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/video-call-without-registration/</loc>
@@ -1705,7 +1705,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/encrypted-chat/</loc>
@@ -1723,7 +1723,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/securebit-vs-signal/</loc>
@@ -1741,7 +1741,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/securebit-vs-telegram/</loc>
@@ -1759,7 +1759,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/hi/securebit-vs-whatsapp/</loc>
@@ -1777,7 +1777,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/encrypted-file-transfer/</loc>
@@ -1795,7 +1795,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/p2p-chat/</loc>
@@ -1813,7 +1813,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/chat-without-registration/</loc>
@@ -1831,7 +1831,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/chat-without-phone-number/</loc>
@@ -1849,7 +1849,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/video-call-without-registration/</loc>
@@ -1867,7 +1867,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/encrypted-chat/</loc>
@@ -1885,7 +1885,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/securebit-vs-signal/</loc>
@@ -1903,7 +1903,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/securebit-vs-telegram/</loc>
@@ -1921,7 +1921,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ar/securebit-vs-whatsapp/</loc>
@@ -1939,7 +1939,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/encrypted-file-transfer/</loc>
@@ -1957,7 +1957,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/p2p-chat/</loc>
@@ -1975,7 +1975,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/chat-without-registration/</loc>
@@ -1993,7 +1993,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/chat-without-phone-number/</loc>
@@ -2011,7 +2011,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/video-call-without-registration/</loc>
@@ -2029,7 +2029,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/encrypted-chat/</loc>
@@ -2047,7 +2047,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/securebit-vs-signal/</loc>
@@ -2065,7 +2065,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/securebit-vs-telegram/</loc>
@@ -2083,7 +2083,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/he/securebit-vs-whatsapp/</loc>
@@ -2101,7 +2101,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/encrypted-file-transfer/</loc>
@@ -2119,7 +2119,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/p2p-chat/</loc>
@@ -2137,7 +2137,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/chat-without-registration/</loc>
@@ -2155,7 +2155,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/chat-without-phone-number/</loc>
@@ -2173,7 +2173,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/video-call-without-registration/</loc>
@@ -2191,7 +2191,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/encrypted-chat/</loc>
@@ -2209,7 +2209,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/securebit-vs-signal/</loc>
@@ -2227,7 +2227,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/securebit-vs-telegram/</loc>
@@ -2245,7 +2245,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/fa/securebit-vs-whatsapp/</loc>
@@ -2263,7 +2263,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/encrypted-file-transfer/</loc>
@@ -2281,7 +2281,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-file-transfer/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-file-transfer/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/p2p-chat/</loc>
@@ -2299,7 +2299,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/p2p-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/p2p-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/chat-without-registration/</loc>
@@ -2317,7 +2317,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/chat-without-phone-number/</loc>
@@ -2335,7 +2335,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/chat-without-phone-number/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/chat-without-phone-number/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/video-call-without-registration/</loc>
@@ -2353,7 +2353,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/video-call-without-registration/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/video-call-without-registration/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/encrypted-chat/</loc>
@@ -2371,7 +2371,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/encrypted-chat/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/encrypted-chat/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/securebit-vs-signal/</loc>
@@ -2389,7 +2389,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-signal/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-signal/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/securebit-vs-telegram/</loc>
@@ -2407,7 +2407,7 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-telegram/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-telegram/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
     <url>
         <loc>https://securebit.chat/ur/securebit-vs-whatsapp/</loc>
@@ -2425,6 +2425,6 @@
         <xhtml:link rel="alternate" hreflang="fa" href="https://securebit.chat/fa/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="ur" href="https://securebit.chat/ur/securebit-vs-whatsapp/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://securebit.chat/securebit-vs-whatsapp/"/>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-24</lastmod>
     </url>
 </urlset>

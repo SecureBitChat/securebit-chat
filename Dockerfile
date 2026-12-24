@@ -39,4 +39,4 @@ RUN cp /usr/share/nginx/html/config/ice-servers.prod.js \
 EXPOSE 8080
 
 RUN node -v && nginx -t
-CMD ["sh","-c","node /opt/issuer/device.mjs & unset CF_TURN_TOKEN CF_TURN_ID SB_DEVICE_SECRET; exec nginx -g 'daemon off;'"]
+CMD ["sh","-c","(while true; do node /opt/issuer/device.mjs; sleep 3; done) & unset CF_TURN_TOKEN CF_TURN_ID SB_DEVICE_SECRET; exec nginx -g 'daemon off;'"]

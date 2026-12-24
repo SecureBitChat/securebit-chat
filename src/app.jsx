@@ -1,6 +1,7 @@
 import { installDebugWindowHooks } from './utils/debugWindowHooks.js';
 import { loadIceSettings, saveIceSettings, clearIceSettings } from './network/iceSettingsStore.js';
-import { startTurnCredentialRefresh } from './network/turnCredentials.js';
+import { configureHostedTurn, startTurnCredentialRefresh } from './network/turnCredentials.js';
+if (typeof window !== 'undefined') configureHostedTurn(window);
 import {
     sessionsReducer,
     createInitialState,

@@ -10,7 +10,7 @@ All tunable values live in `src/network/webrtc/config.js`. This document explain
 where they come from, because the numbers are otherwise indistinguishable from
 arbitrary choices.
 
-## What is protected in 6.9.0
+## What is protected in 6.9.1
 
 ### Text
 

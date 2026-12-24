@@ -1,5 +1,11 @@
 # Changelog
 
+## v6.9.1 — More reliable connections after updates
+
+We fixed a connection issue that could send the web app to an old TURN service when its network settings failed to load. The installed app now picks up fresh settings without interrupting an open chat.
+
+Fly checks the website and TURN service separately. Our deployment command also tells IndexNow when public pages change.
+
 ## v6.9.0 — Connections across networks
 
 If your phone is on mobile data and the other person is on Wi-Fi, a direct connection can fail even with a valid invitation. The web app now includes Cloudflare TURN as a backup. Keep using the same QR code flow. Relay-only stays relay-only.

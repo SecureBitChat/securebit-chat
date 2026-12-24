@@ -9,7 +9,7 @@
 No accounts. No servers storing your messages. No installation required.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-f0892a.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-6.9.0-3ecf8e.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-6.9.1-3ecf8e.svg)](CHANGELOG.md)
 [![Get it from the Snap Store](https://snapcraft.io/securebit-chat/badge.svg)](https://snapcraft.io/securebit-chat)
 [![PWA](https://img.shields.io/badge/PWA-installable-3ecf8e.svg)](#install-as-an-app)
 [![Encryption](https://img.shields.io/badge/crypto-ECDH%20%2B%20ML--KEM--1024%20%C2%B7%20AES--256--GCM-blue.svg)](#security-model)
@@ -214,7 +214,7 @@ SecureBit is a progressive web app. Open it in a supported browser and choose **
 
 ## Configuration
 
-### Web 6.9.0
+### Web 6.9.1
 
 Open [the messenger](https://securebit.chat/) and exchange the invitation and answer as usual. Compatible web peers add ML-KEM-1024 to ECDH. Compare the SAS over a trusted channel before sharing anything sensitive. Enable **Require post-quantum encryption** to reject older handshakes.
 

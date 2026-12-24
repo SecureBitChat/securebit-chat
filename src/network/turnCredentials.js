@@ -19,6 +19,21 @@ import { fetchDeviceTurn } from './deviceTurn.js';
 // themselves is never modified.
 
 const ENDPOINT = '/api/turn-credentials';
+
+// The hosted app never opts into legacy issuance, even if the external ICE
+// config was blocked or cached before managed TURN was introduced.
+const isHosted = target => ['https://securebit.chat', 'https://securebit-chat.fly.dev'].includes(target.location?.origin);
+export function configureHostedTurn(target) {
+    if (!isHosted(target)) return;
+    if (target.SECUREBIT_MANAGED_TURN !== true || !Array.isArray(target.SECUREBIT_ICE_SERVERS) || !target.SECUREBIT_ICE_SERVERS.length) {
+        target.SECUREBIT_ICE_SERVERS = [
+            {urls:'stun:stun.cloudflare.com:3478'},
+            {urls:'stun:stun.l.google.com:19302'},
+            {urls:'stun:stun1.l.google.com:19302'},
+        ];
+    }
+    target.SECUREBIT_MANAGED_TURN = true;
+}
 const OWN_RELAY_HOSTS = ['turn.securebit.chat', '144.172.96.126'];
 const CF_URLS = new Set([
     'turn:turn.securebit.chat:3478?transport=udp',
@@ -126,6 +141,7 @@ let started = false;
  */
 export function startTurnCredentialRefresh(opts = {}) {
     if (started || typeof window === 'undefined' || typeof fetch !== 'function') return;
+    if (!opts.deviceAccess && isHosted(window)) return;
     started = true;
 
     const getList = opts.getList || (() => window.SECUREBIT_ICE_SERVERS);
