@@ -71,11 +71,23 @@ const CommunityCTA = () => {
 
     // Keep ANDROID_APK_VERSION in step with src/app.jsx and DownloadApps.jsx —
     // tests/desktop-download-links.test.mjs fails the build if they disagree.
-    const ANDROID_APK_VERSION = '0.8.1';
+    const ANDROID_APK_VERSION = '0.8.2';
     const ANDROID_APK_URL = `/downloads/SecureBit-${ANDROID_APK_VERSION}.apk`;
-    const badgeStyle = { display: 'inline-flex', opacity: 0.9, transition: 'opacity .2s' };
-    const badgeHover = (e) => { e.currentTarget.style.opacity = 1; };
-    const badgeLeave = (e) => { e.currentTarget.style.opacity = 0.9; };
+    const storeButton = (link, action, name, icon, arrow) => (
+        <a className="sb-store-link" {...link}>
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                {icon}
+            </svg>
+            <span>
+                <small>{action}</small>
+                <b dir="ltr">{name}</b>
+            </span>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d={arrow} />
+            </svg>
+        </a>
+    );
 
     const card = React.createElement('div', {
         key: 'card',
@@ -115,61 +127,19 @@ const CommunityCTA = () => {
             key: 'btns',
             style: { display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }
         }, [githubBtn, feedbackBtn]),
-        // Snap Store and the Android APK, bottom right.
-        //
-        // Both badges are served from this origin, not snapcraft.io. The site's CSP
-        // is `img-src 'self' data:` and would block a hotlink anyway, but the
-        // reason to keep it that way is the product's own claim: fetching a badge
-        // from someone else's server hands them the address of every visitor to a
-        // page that promises no servers are involved. The APK itself is served from
-        // here too (/downloads/, see deploy/nginx.conf).
-        //
-        // Both badges are dark plates with a light hairline, so they read on the
-        // light theme and do not dissolve into the dark one.
-        React.createElement('div', {
-            key: 'stores',
-            style: {
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '12px',
-                justifyContent: isMobile ? 'center' : 'flex-end',
-                marginTop: '28px'
-            }
-        }, [
-            React.createElement('a', {
-                key: 'apk',
-                href: ANDROID_APK_URL,
-                download: '',
-                'aria-label': 'Download Android APK',
-                style: badgeStyle,
-                onMouseEnter: badgeHover,
-                onMouseLeave: badgeLeave
-            }, React.createElement('img', {
-                src: '/assets/badges/android-apk.svg',
-                alt: 'Download Android APK',
-                width: 171,
-                height: 56,
-                loading: 'lazy',
-                style: { display: 'block' }
-            })),
-            React.createElement('a', {
-                key: 'snap',
-                href: 'https://snapcraft.io/securebit-chat',
-                target: '_blank',
-                rel: 'noopener noreferrer',
-                'aria-label': 'Get it from the Snap Store',
-                style: badgeStyle,
-                onMouseEnter: badgeHover,
-                onMouseLeave: badgeLeave
-            }, React.createElement('img', {
-                src: '/assets/badges/snap-store.svg',
-                alt: 'Get it from the Snap Store',
-                width: 182,
-                height: 56,
-                loading: 'lazy',
-                style: { display: 'block' }
-            }))
-        ])
+        <div key="stores" className="sb-store-links">
+            {storeButton(
+                { href: ANDROID_APK_URL, download: '' }, t('file.download'), 'Android APK',
+                <path fillRule="evenodd" d="M6.8 8.1 4.7 4.5a.65.65 0 0 1 1.13-.65l2.15 3.7a12 12 0 0 1 8.04 0l2.15-3.7a.65.65 0 0 1 1.13.65l-2.1 3.6A11 11 0 0 1 23 17.7H1A11 11 0 0 1 6.8 8.1ZM7 12a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 7 12Zm10 0a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 17 12Z" />,
+                'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'
+            )}
+            {storeButton(
+                { href: 'https://snapcraft.io/securebit-chat', target: '_blank', rel: 'noopener noreferrer' },
+                t('pwa.install'), 'Snap Store',
+                <path d="M1 2l12 4.3V14L1 2Zm12.6 4.7 4.8 2.1-4.8 4.8V6.7ZM4.3 23l5.9-11 2.6 2.6L4.3 23ZM14 6.3h7l2 4-9-4Z" />,
+                'M5 19 19 5M6 5h13v13'
+            )}
+        </div>
     ]);
 
     return React.createElement('section', {
@@ -180,6 +150,40 @@ const CommunityCTA = () => {
         }
     }, [
         React.createElement('style', { key: 'kf', dangerouslySetInnerHTML: { __html: '@keyframes ccUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}' } }),
+        <style key="stores-css">{`
+            .sb-store-links {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+                gap: 12px;
+                max-width: 392px;
+                margin: 28px auto 0;
+            }
+            .sb-store-link {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 13px;
+                border-radius: 13px;
+                border: 1px solid rgba(var(--sb-ink), .14);
+                color: var(--sb-text-1);
+                background: var(--store-bg, var(--sb-surface-2));
+                text-align: start;
+                text-decoration: none;
+                transition: border-color .18s, background-color .18s;
+            }
+            .sb-store-link small, .sb-store-link b { display: block; line-height: 1.35; }
+            .sb-store-link small { font-size: 11px; font-weight: 600; color: var(--sb-text-6); overflow-wrap: anywhere; }
+            .sb-store-link b { font-size: 14px; font-weight: 800; letter-spacing: -.25px; text-align: match-parent; }
+            .sb-store-link svg:last-child { color: var(--sb-text-6); }
+            :root[data-theme="dark"] .sb-store-links {
+                --store-bg: rgba(var(--sb-ink), .03);
+                --store-hover: rgba(var(--sb-ink), .06);
+            }
+            .sb-store-link:is(:hover, :focus-visible) { border-color: var(--sb-orange-solid); background: var(--store-hover, var(--sb-surface-3)); }
+            .sb-store-link:is(:hover, :focus-visible) svg:last-child { color: var(--sb-orange); }
+            .sb-store-link:focus-visible { outline: 2px solid var(--sb-orange); outline-offset: 3px; }
+        `}</style>,
         card
     ]);
 };

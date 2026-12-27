@@ -65,14 +65,6 @@ async function testIceServers(servers, timeoutMs = 6000) {
     });
 }
 
-// Same key EnhancedSecureWebRTCManager reads when deciding whether a classical
-// peer may be accepted (PQ_REQUIRED_PREF_KEY there).
-const PQ_REQUIRED_KEY = 'securebit.requirePostQuantum';
-const readPqRequired = () => { try { return localStorage.getItem(PQ_REQUIRED_KEY) === '1'; } catch { return false; } };
-const writePqRequired = (on) => {
-    try { on ? localStorage.setItem(PQ_REQUIRED_KEY, '1') : localStorage.removeItem(PQ_REQUIRED_KEY); } catch { /* not persisted */ }
-};
-
 const IceServerSettings = ({ isOpen, onClose, initial, hasSaved, onApply, onForget, embedded }) => {
     if (!isOpen) return null;
 
@@ -80,7 +72,6 @@ const IceServerSettings = ({ isOpen, onClose, initial, hasSaved, onApply, onForg
     const [serversText, setServersText] = React.useState(initial?.serversText || '');
     const [relayOnly, setRelayOnly] = React.useState(initial?.privacyMode === 'relay-only');
     const [persist, setPersist] = React.useState(initial?.persisted || false);
-    const [requirePq, setRequirePq] = React.useState(readPqRequired);
     const [testState, setTestState] = React.useState('idle'); // idle | running | done
     const [testResult, setTestResult] = React.useState(null);
 
@@ -98,7 +89,6 @@ const IceServerSettings = ({ isOpen, onClose, initial, hasSaved, onApply, onForg
 
     const handleApply = () => {
         if (!canApply) return;
-        writePqRequired(requirePq);
         onApply(
             {
                 useCustom,
@@ -145,6 +135,7 @@ const IceServerSettings = ({ isOpen, onClose, initial, hasSaved, onApply, onForg
 
     // pill toggle row (relay / save)
     const toggleRow = (on, onClick, title, desc, accent, badge) => h('button', {
+        role: 'switch', 'aria-checked': on,
         type: 'button', onClick,
         style: {
             width: '100%', textAlign: 'start', display: 'flex', alignItems: 'flex-start', gap: '12px',
@@ -226,8 +217,8 @@ const IceServerSettings = ({ isOpen, onClose, initial, hasSaved, onApply, onForg
         body.push(h('p', { key: 'relaywarn', style: { margin: '-4px 0 10px', fontSize: '12.5px', color: 'var(--sb-yellow)' } },
             t('ice.relayWarning')));
     }
-    body.push(toggleRow(requirePq, () => setRequirePq(!requirePq), t('ice.pqTitle'),
-        t('ice.pqDesc'), C_GREEN, 'ML-KEM'));
+    body.push(h('div',{key:'sb3',style:{margin:'12px 0'}},
+        h('strong',null,t('ice.pqTitle')),h('p',null,t('ice.pqDesc'))));
     body.push(toggleRow(persist, () => setPersist(!persist), t('ice.persist'),
         t('ice.persistDesc'), C_ORANGE));
 

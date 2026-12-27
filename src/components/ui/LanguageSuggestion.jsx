@@ -34,6 +34,7 @@ const LanguageSuggestion = () => {
     // re-deriving it on every render would mean a storage read per render.
     const [target] = React.useState(() => {
         if (typeof window === 'undefined' || !window.location) return null;
+        if (window.location.pathname.startsWith('/audio-lab/')) return null;
         if (localeSuggestionDismissed()) return null;
         return suggestedLocale({
             pathname: window.location.pathname || '/',

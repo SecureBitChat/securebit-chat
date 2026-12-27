@@ -67,7 +67,7 @@
       "name": "What encryption does SecureBit.chat use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Compatible web clients combine ECDH P-384 with ML-KEM-1024. Enable the post-quantum requirement in Network settings to refuse older handshakes. ECDSA signatures remain classical. Messages use AES-256-GCM with the Double Ratchet. See <a href=\"/docs/cryptography/\">CRYPTOGRAPHY.md</a> for the key schedule and <a href=\"/docs/calls/\">CALLS.md</a> for audio and video.</p>"
+        "text": "<p>Web 6.10.0 requires SB3. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See <a href=\"/docs/cryptography/\">Cryptography</a>.</p>"
       }
     },
     {
@@ -115,7 +115,7 @@
       "name": "Does TURN change call encryption?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>No. TURN forwards encrypted traffic and can observe connection metadata. Normal calls use DTLS-SRTP. Both people can open the <a href=\"https://securebit.chat/audio-lab/chat/\">audio preview</a> for additional SFrame protection after hybrid key exchange and SAS confirmation. Video stays on DTLS-SRTP.</p> <p>One thing worth knowing: any TURN credential sent to a browser is public by definition, because the browser has to read it. Apply quotas on the TURN server rather than relying on the credential staying secret. <a href=\"/docs/configuration/\">CONFIGURATION.md</a> covers the setup and how to verify it works.</p>"
+        "text": "<p>No. TURN forwards encrypted traffic and can observe connection metadata. One-to-one voice requires SFrame over DTLS-SRTP. A video call uses DTLS-SRTP for sound and picture. See <a href=\"/docs/calls/\">Calls</a>.</p>"
       }
     },
     {
@@ -131,7 +131,7 @@
       "name": "Are group chats and calls supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Yes. In the web app, up to eight people including the organizer can verify a shared safety code and open an end-to-end encrypted group chat. Start a voice call or video conference from the group. SecureBit does not store the group&#39;s messages on its servers. To send a file to just one person, open a private chat with that recipient. <a href=\"/docs/calls/\">CALLS.md</a> describes how calls adapt to your network.</p>"
+        "text": "<p>Group text is available. Select <strong>Add participant</strong> in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Calls are one-to-one only.</p>"
       }
     },
     {
@@ -153,10 +153,10 @@
   ]
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798076586563"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798076586563">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798076586563">
-    <script defer src="/src/scripts/public-header.js?v=1798076586563"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798339697639">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798339697639">
+    <script defer src="/src/scripts/public-header.js?v=1798339697639"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -296,15 +296,15 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     .chapter { padding:16px }
 }
     </style>
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798076586563">
-    <script defer src="/src/scripts/faq-anchor.js?v=1798076586563"></script>
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798339697639">
+    <script defer src="/src/scripts/faq-anchor.js?v=1798339697639"></script>
 </head>
 <body>
     <header class="sb-public">
     <div class="sb-row">
         <a class="sb-home" href="/">
             <img width="36" height="36" src="/logo/securebit-mark.svg" alt="">
-            <span><span class="sb-word">SecureBit <bdi>v6.9.1</bdi></span><span class="sb-tag">End-to-end encrypted</span></span>
+            <span><span class="sb-word">SecureBit <bdi>v6.10.0</bdi></span><span class="sb-tag">End-to-end encrypted</span></span>
         </a>
         <details class="sb-language">
             <summary aria-label="Language">EN<svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -321,6 +321,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <h2>Start</h2>
     <a href="/docs/">Overview</a>
     <a class="on" aria-current="page" href="/docs/faq/">FAQ</a>
+    <a href="/docs/changelog/">Changelog</a>
     <h2>Concepts</h2>
     <a href="/docs/architecture/">Architecture</a>
     <a href="/docs/cryptography/">Encryption</a>
@@ -358,7 +359,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         <p>Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.</p>
         <p>You still exchange the invitation and answer yourself by QR code, text or link. Compare the safety code over a trusted channel before confirming. See <a href="/docs/architecture/">ARCHITECTURE.md</a>.</p>
         </details><details id="what-encryption-does-securebitchat-use"><summary><h2>What encryption does SecureBit.chat use?</h2></summary>
-        <p>Compatible web clients combine ECDH P-384 with ML-KEM-1024. Enable the post-quantum requirement in Network settings to refuse older handshakes. ECDSA signatures remain classical. Messages use AES-256-GCM with the Double Ratchet. See <a href="/docs/cryptography/">CRYPTOGRAPHY.md</a> for the key schedule and <a href="/docs/calls/">CALLS.md</a> for audio and video.</p>
+        <p>Web 6.10.0 requires SB3. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See <a href="/docs/cryptography/">Cryptography</a>.</p>
         </details><details id="what-is-the-safety-code-and-why-do-i-have-to-compare-it"><summary><h2>What is the safety code, and why do I have to compare it?</h2></summary>
         <p>It is a short code derived from both sides of the completed key exchange. If the
         two of you see the same code, nobody sat in the middle of the exchange; if someone
@@ -390,11 +391,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         </details><details id="do-i-need-my-own-turn-server"><summary><h2>Do I need my own TURN server?</h2></summary>
         <p>No. On securebit.chat, leave Advanced network settings at their defaults. The browser checks direct paths and can use Cloudflare TURN when NAT blocks them. A custom list replaces those defaults. Relay access is rate limited. If you require relay-only and no relay is available, the connection stops.</p>
         </details><details id="does-turn-change-call-encryption"><summary><h2>Does TURN change call encryption?</h2></summary>
-        <p>No. TURN forwards encrypted traffic and can observe connection metadata. Normal calls use DTLS-SRTP. Both people can open the <a href="https://securebit.chat/audio-lab/chat/">audio preview</a> for additional SFrame protection after hybrid key exchange and SAS confirmation. Video stays on DTLS-SRTP.</p>
-        <p>One thing worth knowing: any TURN credential sent to a browser is public by
-        definition, because the browser has to read it. Apply quotas on the TURN server
-        rather than relying on the credential staying secret. <a href="/docs/configuration/">CONFIGURATION.md</a>
-        covers the setup and how to verify it works.</p>
+        <p>No. TURN forwards encrypted traffic and can observe connection metadata. One-to-one voice requires SFrame over DTLS-SRTP. A video call uses DTLS-SRTP for sound and picture. See <a href="/docs/calls/">Calls</a>.</p>
         </details><details id="can-i-send-files-and-how-large"><summary><h2>Can I send files, and how large?</h2></summary>
         <p>Yes, over the same encrypted channel, with a per-file AES-GCM key and a SHA-256
         integrity check. The receiver sees name, size and type and has to accept before
@@ -404,11 +401,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         are blocked outright — <code>.exe</code>, <code>.js</code>, <code>.html</code>, <code>.svg</code> and others — and the file
         extension, not the browser-supplied MIME type, is the boundary that decides.</p>
         </details><details id="are-group-chats-and-calls-supported"><summary><h2>Are group chats and calls supported?</h2></summary>
-        <p>Yes. In the web app, up to eight people including the organizer can verify a
-        shared safety code and open an end-to-end encrypted group chat. Start a voice
-        call or video conference from the group. SecureBit does not store the group&#39;s
-        messages on its servers. To send a file to just one person, open a private chat
-        with that recipient. <a href="/docs/calls/">CALLS.md</a> describes how calls adapt to your network.</p>
+        <p>Group text is available. Select <strong>Add participant</strong> in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Calls are one-to-one only.</p>
         </details><details id="is-there-a-mobile-app"><summary><h2>Is there a mobile app?</h2></summary>
         <p>SecureBit has native Android and iOS clients. This site offers an Android APK.
         You can also use SecureBit in a mobile browser and add it to your home screen.

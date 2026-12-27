@@ -1,5 +1,7 @@
 # SBQ2 — connection descriptor v2
 
+> Historical format through web 6.9.1. See [SB3](CRYPTOGRAPHY.md) for new chats.
+
 The descriptor is the blob a user carries from one device to the other by hand:
 a QR code, a deep link, or a paste into another messenger. There is no signalling
 server, so this is the only channel that exists before the peers can talk.

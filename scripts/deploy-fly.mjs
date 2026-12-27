@@ -32,7 +32,7 @@ export function changed(previous, current, pending = []) {
     return [...current.keys()].filter(url => retry.has(url) || previous.get(url)!==current.get(url));
 }
 
-export function verifyPage(url, html) {
+export function verifyPage(url, html, pages) {
     const dom = new JSDOM(html);
     try {
         const doc = dom.window.document;
@@ -41,6 +41,13 @@ export function verifyPage(url, html) {
             !doc.title || doc.querySelector('meta[http-equiv="refresh" i]') ||
             [...doc.querySelectorAll('meta[name]')].some(m => /^(robots|bingbot)$/i.test(m.name) && /noindex|\bnone\b/i.test(m.content))) {
             throw Error('Page is not indexable: '+url);
+        }
+        if (pages) {
+            for (const el of doc.querySelectorAll('a[href],link[hreflang][href]')) {
+                const target = new URL(el.getAttribute('href'), url);
+                if (target.origin !== site || target.pathname === '/audio-lab/chat/') continue;
+                if (!pages.has(site + target.pathname)) throw Error('Unknown internal link on '+url+' to '+target.pathname);
+            }
         }
         doc.querySelectorAll('script,style').forEach(el => el.remove());
         return (doc.title+' '+doc.body.textContent).replace(/\s+/g,' ').trim();
@@ -89,6 +96,9 @@ export async function deploy({retry=false,preview=false}={}) {
     const current=manifest(JSON.parse(read(state)));
     const locations=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
     if (new Set(locations).size!==current.size || locations.some(url=>!current.has(url))) throw Error('Sitemap and state disagree');
+    if (!retry) for (const url of locations) {
+        verifyPage(url,read('.'+new URL(url).pathname+'index.html'),current);
+    }
     const pending=existsSync(queue)?JSON.parse(read(queue)):[];
     const previous=await liveState();
     const urls=changed(retry?current:previous,current,pending);

@@ -1,0 +1,83 @@
+const {endpoint}=require('./ui.cjs');
+const puppeteer=require('puppeteer-core');
+const assert=require('node:assert/strict');
+let stage='setup';
+async function click(page,selector){
+    await page.waitForSelector(selector+':enabled');
+    await page.$eval(selector,e=>e.click());
+}
+async function fill(page,selector,text){
+    await page.waitForSelector(selector);
+    await page.$eval(selector,(e,v)=>{
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,v);
+        e.dispatchEvent(new Event('input',{bubbles:true}));
+    },text);
+}
+async function pair(a,b){
+    await a.create();
+    await b.join(await a.value('descriptor'));
+    await a.fill('answer',await b.value('descriptor'));
+    await a.click('apply');
+    assert.ok(await a.value('sas')===await b.value('sas'));
+    for(const n of [a,b])await n.click('confirm');
+    for(const n of [a,b])await n.wait('add-participant');
+}
+(async()=>{
+    const browser=await puppeteer.launch({headless:true,executablePath:process.env.CHROME||
+        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        args:['--disable-background-networking','--disable-features=WebRtcHideLocalIpsWithMdns',
+            '--disable-background-timer-throttling','--disable-renderer-backgrounding']});
+    const nodes=[];
+    try{
+        for(let i=0;i<3;i++){
+            const node=await endpoint(browser);
+            node.page.setDefaultTimeout(35000);
+            nodes.push(node);
+        }
+        const [a,b,c]=nodes;
+        stage='pair AB';await pair(a,b);
+        stage='first peer';
+        const first=await a.page.$eval('[data-chat-id]',e=>e.dataset.chatId);
+        const link=await a.page.$eval('#sb3-add-participant',e=>e.dataset.link);
+        await a.click('new-chat');stage='pair AC';await pair(a,c);
+        stage='group create';
+        await a.page.$eval('[data-chat-id="'+first+'"]',e=>e.click());
+        await a.wait('add-participant');
+        assert.equal(await a.page.$eval('#sb3-add-participant',e=>e.title),'Add participant');
+        await a.click('add-participant');
+        await a.page.waitForSelector('[data-group-peer]:disabled');
+        assert.equal(await a.page.$eval('[data-group-peer]:disabled',e=>e.dataset.groupPeer),link);
+        await fill(a.page,'#group-name','TestGroup');
+        assert.equal(await a.page.$$eval('[data-group-peer]',els=>{els.forEach(e=>e.click());return els.length}),2);
+        await click(a.page,'#group-create');
+        stage='invite';
+        for(const n of [b,c]){
+            await n.page.bringToFront();
+            await n.page.waitForSelector('#group-accept:enabled');
+            assert.equal(await n.page.$('#sb3-chat[open]'),null);
+            await n.page.click('#group-accept');
+        }
+        stage='group SAS';
+        const codes=await Promise.all(nodes.map(async({page})=>{
+            await page.waitForSelector('#group-sas');
+            return page.$eval('#group-sas',e=>e.textContent);
+        }));
+        assert.ok(new Set(codes).size===1&&/^\d{7}$/.test(codes[0]));
+        for(const n of nodes)await click(n.page,'#group-confirm');
+        stage='mesh';
+        for(const n of nodes)await n.page.waitForFunction(()=>window.testRoutes?.filter(x=>x.readyState==='open'&&x.label==='SB3').length===2,{polling:100,timeout:45000});
+        stage='messages';
+        for(const n of nodes){
+            const text=crypto.randomUUID();
+            await fill(n.page,'#group-text',text);
+            await click(n.page,'#group-send');
+            await Promise.all(nodes.map(({page})=>page.waitForFunction(v=>document.body.textContent.includes(v),{polling:100},text)));
+            await n.page.waitForSelector('[data-group-confirmed="2"]');
+        }
+        console.log('PASS three UI clients, matching group SAS, automatic SB3 mesh, all directions');
+    }catch(e){
+        for(const node of nodes)console.error(await node.page.evaluate(()=>window.testRoutes.map(x=>[x.label,x.readyState])));
+        console.error(stage,e.name,e.stack?.match(/group-ui.cjs:\d+/g));
+        process.exitCode=1;
+    }finally{await browser.close()}
+})();

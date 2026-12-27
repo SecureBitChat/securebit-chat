@@ -4,7 +4,7 @@
 // What has to hold:
 //   - two current clients agree on ML-KEM without being told to, and land on the
 //     same safety code and the same key fingerprint;
-//   - a current client and one that never sends the `pq` field agree on a
+//   - only after explicit opt-out, a current client and one that never sends the `pq` field agree on a
 //     classical session, and no key_kem frame is ever sent to the older one;
 //   - a key_kem that overtakes the peer's key_blob is held, not lost;
 //   - a tampered ciphertext does not produce a working session;
@@ -117,6 +117,48 @@ const withoutPq = (f) => { if (f.type === 'key_blob') { const { pq, ...rest } = 
     assert.equal(A._sbq2.localSecret, null);
 }
 
+// New installs, old preferences, corrupt values and unavailable storage require ML-KEM.
+{
+    const key = M.PQ_REQUIRED_PREF_KEY;
+    assert.equal(M.isPostQuantumRequired(), true);
+    for (const value of ['1', '', 'false', 'unknown']) {
+        storage.set(key, value);
+        assert.equal(M.isPostQuantumRequired(), true);
+    }
+    storage.clear();
+    const saved = globalThis.localStorage;
+    try {
+        delete globalThis.localStorage;
+        assert.equal(M.isPostQuantumRequired(), true);
+    } finally { globalThis.localStorage = saved; }
+    const peer = makePeer('legacy', chrome.turn_all.offer);
+    peer._handshakeMode = null;
+    await assert.rejects(peer.createSecureAnswer({ t:'offer' }), /SBQ2/);
+    await assert.rejects(peer.handleSecureAnswer({ t:'answer' }), /SBQ2/);
+    assert.throws(() => peer._latchHandshakeMode('sb1'), /ML-KEM/);
+    for (const strip of [withoutPq, f => f.type === 'key_blob' ? {...f, pq:{v:99}} : f]) {
+        const {A,B} = await connect({offerFilter:strip, answerFilter:strip});
+        for (const p of [A,B]) {
+            assert.equal(p.aborted,'pq_required');
+            assert.equal(p.installed,null);
+        }
+    }
+    const {A} = await connect({offerFilter: f => {M.setPostQuantumRequired(false);return withoutPq(f);}, answerFilter:withoutPq});
+    assert.equal(A.aborted,'pq_required', 'changing settings cannot relax a pending handshake');
+    storage.clear();
+    // A fresh session after a successful hybrid exchange must not silently
+    // switch to a classical peer when a previous connection is gone.
+    const first = await connect();
+    assert.equal(first.A.securityFeatures.hasPostQuantumKeyExchange,true);
+    const next = await connect({answerFilter:withoutPq, offerFilter:withoutPq});
+    assert.equal(next.A.aborted,'pq_required');
+    assert.equal(next.B.aborted,'pq_required');
+    assert.equal(next.A.installed,null);
+    assert.equal(next.B.installed,null);
+}
+
+M.setPostQuantumRequired(false);
+assert.equal(M.isPostQuantumRequired(), false);
 // ── current client and one that predates ML-KEM: classical, nothing extra sent
 {
     const toOld = [];
@@ -205,4 +247,6 @@ const withoutPq = (f) => { if (f.type === 'key_blob') { const { pq, ...rest } = 
     assert.equal(A.aborted, 'unexpected_kem');
 }
 
+storage.clear();
+assert.equal(M.isPostQuantumRequired(),true);
 console.log('pq-hybrid-handshake: all assertions passed');

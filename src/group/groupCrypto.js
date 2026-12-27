@@ -629,6 +629,11 @@ export function groupMessagePayload({ groupId, epoch, seq, senderFp, bodyHash })
     return lp('securebit/group/message/v1', fromHex(groupId), u32(epoch), u32(seq), fromHex(senderFp), bodyHash);
 }
 
+export function receiptPayload(message, recipient) {
+    assertFingerprint(recipient);
+    return lp('securebit/group/receipt/v1', groupMessagePayload(message), fromHex(recipient));
+}
+
 export async function signGroupMessage(subtle, privateKey, fields) {
     const sig = await subtle.sign({ name: 'ECDSA', hash: 'SHA-384' }, privateKey, groupMessagePayload(fields));
     return new Uint8Array(sig);

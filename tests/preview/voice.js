@@ -13,7 +13,7 @@ async function finish(message) {
     }
     status(message);
     audio.srcObject=null;
-    await manager?.endCall().catch(()=>{});
+    if (manager?.callState.active) await manager.endCall().catch(()=>{});
     await manager?.disconnect();
 }
 const action = fn => async () => {
@@ -80,4 +80,4 @@ $('call').onclick=action(async()=>{
 });
 $('mute').onclick=()=>{manager.toggleMic();$('mute').textContent=manager.callState.micEnabled?'Вимкнути мікрофон':'Увімкнути мікрофон';};
 $('resume').onclick=action(async()=>{await audio.play();$('resume').hidden=true;});
-$('end').onclick=()=>finish('Сеанс закрито');
+$('end').onclick=()=>finish('Виклик завершено.');

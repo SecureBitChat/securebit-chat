@@ -34,10 +34,12 @@ for (const shell of shells) {
     assert.ok(boot.includes('window.loadQrBundle ='));
     assert.doesNotMatch(boot, /(?:scheduleQrBundle|loadQrBundle)\(/, 'startup must not request QR');
     const handlers = read('src/app.jsx');
-    for (const name of ['handleCreateOffer', 'handleCreateAnswer', 'handleConnect']) {
-        const start = handlers.indexOf('const ' + name + ' = async');
-        assert.ok(start >= 0 && handlers.slice(start, start + 1200).includes('window.loadQrBundle()'), name);
-    }
+    assert.match(handlers, /handleCreateOffer = .*openPersonalChat\(null\)/);
+    assert.match(handlers, /handleCreateAnswer = .*openPersonalChat\(offerInput/);
+    const chat = read('src/sb3/chat.mjs');
+    assert.match(chat, /await window.loadQrBundle\(\)/);
+    assert.match(chat, /loadQr\(\).then\(.*window.generateQRCode\(descriptor/);
+    assert.match(chat, /await loadQr\(\);[\s\S]*new window.Html5Qrcode/);
     assert.match(handlers, /showQRScannerModal && !window.Html5Qrcode\) \{\s*window.loadQrBundle\(/);
     assert.ok(boot.includes('securebit:qr-ready'),
         'app-boot.js must announce the bundle, or a scanner opened early never starts');

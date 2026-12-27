@@ -112,13 +112,34 @@ server.listen(0,'127.0.0.1',async()=>{
             await wait(active,'recovery');
             if(a.localMediaStream.getAudioTracks()[0].enabled)throw Error('mute lost');
             a.setMicEnabled(true);
-            await a.endCall();
+            const originalSend=a._sendAudioControl.bind(a);
+            let sent=false, ack=false;
+            const receive=a._receiveAudioControl.bind(a);
+            a._receiveAudioControl=body=>{
+                const packet=JSON.parse(body);
+                if(packet.type==='end-ack'&&packet.data.id===original)ack=true;
+                return receive(body);
+            };
+            a._sendAudioControl=async (r,packet,guard)=>{
+                if(packet.type==='end')await new Promise(resolve=>setTimeout(resolve,100));
+                await originalSend(r,packet,guard);
+                if(packet.type==='end')sent=true;
+            };
+            const mic=a.localMediaStream.getAudioTracks()[0];
+            const closing=a.endCall();
+            if(mic.readyState!=='ended')throw Error('hangup left microphone running');
+            await closing;
+            if(!sent||!ack)throw Error('hangup returned before authenticated end acknowledgement');
             await wait(idle,'hangup');
+            if(peers.some(p=>p.callState.error))throw Error('false hangup error');
+            a._sendAudioControl=originalSend;
+            a._receiveAudioControl=receive;
             await ring();
             await wait(active,'redial');
             if(a.callState.callId===original)throw Error('reused id');
-            await a.endCall();
+            await b.endCall();
             await wait(idle,'end before wrong key');
+            if(peers.some(p=>p.callState.error))throw Error('false remote hangup error');
             const Transform=window.RTCRtpScriptTransform;
             let corrupted=false;
             window.RTCRtpScriptTransform=class extends Transform {

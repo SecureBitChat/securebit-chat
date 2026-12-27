@@ -23,7 +23,7 @@ notify anyone that an update exists.
 
 A static HTTPS host can serve the client with your own ICE configuration. Managed relay access also needs a private credential issuer.
 
-## Hosted web defaults in 6.9.1
+## Hosted web defaults in 6.10.0
 
 The Fly deployment enables managed TURN in the production ICE configuration. When creating or restarting a connection, the browser obtains a 60-second challenge, signs it with a per-tab P-256 key and requests a five-minute credential. Parallel sessions share the request. A new connection renews it when less than 90 seconds remain. No renewal runs just because the homepage is open.
 

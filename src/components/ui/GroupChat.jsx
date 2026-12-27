@@ -181,7 +181,7 @@ export function GroupSasModal({ group, onConfirm, onCancel }) {
                 }, h('span', {
                     // Everyone in the group compares these digits against each other's
                     // screens, so their order must not depend on the reader's language.
-                    dir: 'ltr',
+                    id:'group-sas', dir: 'ltr',
                     style: {
                         fontFamily: C.mono, fontSize: 'clamp(30px, 9vw, 42px)', fontWeight: 700,
                         letterSpacing: '9px', color: C.accentSolid, unicodeBidi: 'isolate',
@@ -210,7 +210,7 @@ export function GroupSasModal({ group, onConfirm, onCancel }) {
                 h('button', { key: 'c', onClick: onCancel, style: { ...btn(failed), flex: failed ? 2 : 1 } },
                     failed ? t('group.close') : t('group.cancel')),
                 !failed && h('button', {
-                    key: 'ok', onClick: onConfirm, disabled: waiting,
+                    key: 'ok', id:'group-confirm', onClick: onConfirm, disabled: waiting,
                     style: { ...btn(true), flex: 2, opacity: waiting ? 0.4 : 1, cursor: waiting ? 'not-allowed' : 'pointer' },
                 }, [svg(ICON.shield, { key: 'i' }), t('group.sasEveryone')]),
             ]),
@@ -228,9 +228,9 @@ export function GroupSasModal({ group, onConfirm, onCancel }) {
  * would inherit that session's uncertainty and hide it behind a group code that
  * looks like it settled the question.
  */
-export function CreateGroupModal({ candidates, relayOnly, onCreate, onCancel }) {
+export function CreateGroupModal({ requiredId, candidates, relayOnly, onCreate, onCancel }) {
     const [name, setName] = React.useState('');
-    const [picked, setPicked] = React.useState([]);
+    const [picked, setPicked] = React.useState(() => requiredId ? [requiredId] : []);
     const max = GROUP_LIMITS.MAX_MEMBERS - 1; // the creator takes one slot
 
     const toggle = (id) => setPicked((prev) => (
@@ -238,7 +238,7 @@ export function CreateGroupModal({ candidates, relayOnly, onCreate, onCancel }) 
             : prev.length >= max ? prev : [...prev, id]
     ));
 
-    const ready = name.trim().length > 0 && picked.length >= 1;
+    const ready = name.trim().length > 0 && picked.length >= 1 && picked.every(id => candidates.some(c => c.id === id));
 
     return h('div', { style: overlay, role: 'dialog', 'aria-modal': 'true' },
         h('div', { style: { ...card, maxWidth: '470px' } }, [
@@ -252,7 +252,7 @@ export function CreateGroupModal({ candidates, relayOnly, onCreate, onCancel }) 
 
             h('input', {
                 key: 'name',
-                value: name,
+                id:'group-name', value: name,
                 // Clamped by BYTES, because that is the limit the protocol
                 // enforces. Counting characters here let a Cyrillic name through
                 // the dialog that the admin's roster signing then rejected.
@@ -288,8 +288,8 @@ export function CreateGroupModal({ candidates, relayOnly, onCreate, onCancel }) 
                         const full = !on && picked.length >= max;
                         return h('button', {
                             key: c.id,
-                            onClick: () => toggle(c.id),
-                            disabled: full,
+                            'data-group-peer':c.id, onClick: () => toggle(c.id),
+                            disabled: full || c.id === requiredId,
                             style: {
                                 display: 'flex', alignItems: 'center', gap: '11px', padding: '10px 12px',
                                 borderRadius: '10px', cursor: full ? 'not-allowed' : 'pointer', textAlign: 'start',
@@ -335,7 +335,7 @@ export function CreateGroupModal({ candidates, relayOnly, onCreate, onCancel }) 
                 h('button', { key: 'c', onClick: onCancel, style: { ...btn(false), flex: 1 } }, t('group.cancelBtn')),
                 h('button', {
                     key: 'ok',
-                    onClick: () => ready && onCreate({ name: name.trim(), sessionIds: picked }),
+                    id:'group-create', onClick: () => ready && onCreate({ name: name.trim(), sessionIds: picked }),
                     disabled: !ready,
                     style: { ...btn(true), flex: 2, opacity: ready ? 1 : 0.4, cursor: ready ? 'pointer' : 'not-allowed' },
                 }, t('group.create')),
@@ -416,7 +416,7 @@ export function AddMembersModal({ candidates, remaining, onAdd, onCancel }) {
                     const full = !on && picked.length >= remaining;
                     return h('button', {
                         key: c.id,
-                        onClick: () => toggle(c.id),
+                        'data-group-peer':c.id, onClick: () => toggle(c.id),
                         disabled: full,
                         style: {
                             display: 'flex', alignItems: 'center', gap: '11px', padding: '10px 12px',
@@ -494,7 +494,7 @@ export function GroupInviteModal({ invite, onAccept, onDecline }) {
             }, t('group.joinNote')),
             h('div', { key: 'actions', style: { display: 'flex', gap: '10px' } }, [
                 h('button', { key: 'd', onClick: onDecline, style: { ...btn(false), flex: 1 } }, t('group.decline')),
-                h('button', { key: 'a', onClick: onAccept, style: { ...btn(true), flex: 2 } }, t('group.join')),
+                h('button', { key: 'a', id:'group-accept', onClick: onAccept, style: { ...btn(true), flex: 2 } }, t('group.join')),
             ]),
         ]));
 }
@@ -586,10 +586,13 @@ function Bubble({ msg }) {
         }, msg.message),
         h('span', {
             key: 't',
+            'data-group-confirmed': mine ? msg.confirmed : undefined,
+            title: mine && msg.total ? t('chat.delivered') + ' ' + msg.confirmed + '/' + msg.total : undefined,
             style: { fontFamily: C.mono, fontSize: '10px', color: C.ink3, alignSelf: mine ? 'flex-end' : 'flex-start', padding: '0 3px' },
         }, [
             new Date(msg.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             msg.relayed ? ' · relayed' : '',
+            mine && msg.total > 0 ? ' · ' + (msg.confirmed === msg.total ? '✓✓' : '◷') + ' ' + msg.confirmed + '/' + msg.total : '',
         ].join('')),
     ]);
 }
@@ -747,7 +750,7 @@ export function GroupChatView({
             },
         }, [
             h('input', {
-                key: 'in',
+                key: 'in', id:'group-text',
                 value: input,
                 onChange: (e) => setInput(e.target.value),
                 placeholder: ready ? t('group.message', { name: group.name }) : t('group.confirmFirst'),
@@ -760,7 +763,7 @@ export function GroupChatView({
                 },
             }),
             h('button', {
-                key: 'send', type: 'submit', disabled: !ready || !input.trim(), title: t('group.send'),
+                key: 'send', id:'group-send', type: 'submit', disabled: !ready || !input.trim(), title: t('group.send'),
                 style: {
                     ...btn(true), flex: 'none', width: '44px', height: '44px', padding: 0, borderRadius: '11px',
                     opacity: (!ready || !input.trim()) ? 0.4 : 1,

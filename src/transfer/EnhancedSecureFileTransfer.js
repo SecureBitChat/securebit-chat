@@ -1277,7 +1277,7 @@ class EnhancedSecureFileTransfer {
                     throw new Error('Data channel not ready');
                 }
                 await this.waitForBackpressure();
-                dc.send(messageString);
+                await dc.send(messageString);
                 return; // success
             } catch (error) {
                 const msg = String(error?.message || '');

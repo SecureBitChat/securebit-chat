@@ -1,3 +1,6 @@
+import {isSb3Qr} from './sb3/qr.mjs';
+import {attachMessenger} from './sb3/messenger.mjs';
+import {VerifiedChats,createMeshLink} from './sb3/groups.mjs';
 import { installDebugWindowHooks } from './utils/debugWindowHooks.js';
 import { loadIceSettings, saveIceSettings, clearIceSettings } from './network/iceSettingsStore.js';
 import { configureHostedTurn, startTurnCredentialRefresh } from './network/turnCredentials.js';
@@ -1556,7 +1559,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     const segToggle = atIntro && h('div', { key: 'seg', style: { position: 'relative', display: 'flex', padding: '4px', borderRadius: '12px', border: '1px solid rgba(var(--sb-ink), 0.07)', background: 'var(--sb-surface)', marginBottom: '26px' } }, [
                         h('div', { key: 'ind', style: { position: 'absolute', top: '4px', bottom: '4px', insetInlineStart: '4px', width: 'calc(50% - 4px)', borderRadius: '9px', background: 'rgba(var(--sb-ink), 0.07)', border: '1px solid rgba(var(--sb-ink), 0.08)', transform: isCreate ? 'translateX(0%)' : `translateX(${100 * DIR}%)`, transition: 'transform .26s cubic-bezier(.3,.8,.3,1)' } }),
                         h('button', { key: 'c', className: 'sb-seg-btn', onClick: () => setMode('create'), style: { position: 'relative', zIndex: 1, flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '11px', border: 'none', background: 'transparent', color: isCreate ? 'var(--sb-text-1)' : 'var(--sb-text-8)', fontFamily: 'inherit', fontSize: '14px', fontWeight: 700, cursor: 'pointer' } }, [fa('fa-plus', { key: 'i' }), t('action.create')]),
-                        h('button', { key: 'j', className: 'sb-seg-btn', onClick: () => setMode('join'), style: { position: 'relative', zIndex: 1, flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '11px', border: 'none', background: 'transparent', color: !isCreate ? 'var(--sb-text-1)' : 'var(--sb-text-8)', fontFamily: 'inherit', fontSize: '14px', fontWeight: 700, cursor: 'pointer' } }, [fa('fa-link', { key: 'i' }), t('action.join')])
+                        h('button', { key: 'j', id: 'sb-seg-join', className: 'sb-seg-btn', onClick: () => setMode('join'), style: { position: 'relative', zIndex: 1, flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '11px', border: 'none', background: 'transparent', color: !isCreate ? 'var(--sb-text-1)' : 'var(--sb-text-8)', fontFamily: 'inherit', fontSize: '14px', fontWeight: 700, cursor: 'pointer' } }, [fa('fa-link', { key: 'i' }), t('action.join')])
                     ]);
 
                     const backButton = (key) => h('button', { key: key || 'back', className: 'sb-soft-btn', onClick: resetToSelect, style: { display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '14px', paddingBlock: '6px', paddingInlineStart: '8px', paddingInlineEnd: '11px', borderRadius: '8px', border: '1px solid rgba(var(--sb-ink), 0.08)', background: 'transparent', color: 'var(--sb-text-6)', fontFamily: 'inherit', fontSize: '12.5px', fontWeight: 600, cursor: 'pointer' } }, [fa('fa-chevron-left', { key: 'i' }), t('action.back')]);
@@ -1759,7 +1762,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         inner = h('div', { key: 'introC', style: { animation: 'sbUp .28s ease' } }, [
                             h('h2', { key: 'h', style: { margin: '0 0 6px', fontSize: '23px', fontWeight: 800, letterSpacing: '-0.5px', color: 'var(--sb-text-1)' } }, t('intro.createTitle')),
                             h('p', { key: 'p', style: { margin: '0 0 22px', fontSize: '14px', lineHeight: 1.55, color: 'var(--sb-text-7)' } }, t('intro.createDesc')),
-                            h('button', { key: 'gen', className: 'sb-gen-btn', onClick: () => { requestNotificationPermissionOnInteraction(); if (webrtcManagerRef.current) handleCreateOffer(); }, style: { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px', padding: '15px', borderRadius: '13px', border: 'none', background: C_ORANGE_SOLID, color: 'var(--sb-on-accent)', fontFamily: 'inherit', fontSize: '15px', fontWeight: 700, cursor: 'pointer', boxShadow: '0 8px 24px rgba(var(--sb-orange-rgb), 0.28)' } }, [fa('fa-bolt', { key: 'i' }), t('intro.createCta')])
+                            h('button', { key: 'gen', id: 'create-offer-btn', className: 'sb-gen-btn', onClick: () => { requestNotificationPermissionOnInteraction(); if (webrtcManagerRef.current) handleCreateOffer(); }, style: { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px', padding: '15px', borderRadius: '13px', border: 'none', background: C_ORANGE_SOLID, color: 'var(--sb-on-accent)', fontFamily: 'inherit', fontSize: '15px', fontWeight: 700, cursor: 'pointer', boxShadow: '0 8px 24px rgba(var(--sb-orange-rgb), 0.28)' } }, [fa('fa-bolt', { key: 'i' }), t('intro.createCta')])
                         ]);
                     } else {
                         // JOIN intro — same card language as the invitation/answer screens:
@@ -1782,10 +1785,10 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                 h('div', { key: 'div', style: { height: '1px', background: 'rgba(var(--sb-ink), 0.06)' } }),
                                 h('div', { key: 'paste', style: { padding: '12px 16px 16px' } }, [
                                     h('div', { key: 'l', style: { fontSize: '12.5px', fontWeight: 600, color: 'var(--sb-text-6)', marginBottom: '10px' } }, t('intro.orPasteCode')),
-                                    h('textarea', { key: 'ta', dir: 'ltr', value: offerInput, onChange: (e) => { setOfferInput(e.target.value); if (e.target.value.trim().length > 0 && typeof markAnswerCreated === 'function') markAnswerCreated(); }, rows: 3, placeholder: t('intro.pastePlaceholder'), style: { display: 'block', width: '100%', resize: 'none', borderRadius: '11px', border: `1px solid ${hasInvite ? 'rgba(var(--sb-orange-rgb), 0.45)' : 'rgba(var(--sb-ink), 0.05)'}`, background: 'var(--sb-bg)', outline: 'none', color: 'var(--sb-text-2)', fontFamily: MONO, fontSize: '12.5px', lineHeight: 1.5, padding: '11px 13px', transition: 'border-color .15s' } })
+                                    h('textarea', { key: 'ta', id: 'offer-input', dir: 'ltr', value: offerInput, onChange: (e) => { setOfferInput(e.target.value); if (e.target.value.trim().length > 0 && typeof markAnswerCreated === 'function') markAnswerCreated(); }, rows: 3, placeholder: t('intro.pastePlaceholder'), style: { display: 'block', width: '100%', resize: 'none', borderRadius: '11px', border: `1px solid ${hasInvite ? 'rgba(var(--sb-orange-rgb), 0.45)' : 'rgba(var(--sb-ink), 0.05)'}`, background: 'var(--sb-bg)', outline: 'none', color: 'var(--sb-text-2)', fontFamily: MONO, fontSize: '12.5px', lineHeight: 1.5, padding: '11px 13px', transition: 'border-color .15s' } })
                                 ])
                             ]),
-                            h('button', { key: 'connect', onClick: () => { requestNotificationPermissionOnInteraction(); onCreateAnswer(); }, disabled: !canJoin, style: { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px', height: '50px', borderRadius: '13px', border: 'none', background: canJoin ? C_ORANGE_SOLID : 'rgba(var(--sb-ink), 0.05)', color: canJoin ? 'var(--sb-on-accent)' : 'var(--sb-text-faint)', fontFamily: 'inherit', fontSize: '14.5px', fontWeight: 700, cursor: canJoin ? 'pointer' : 'not-allowed', transition: 'background .2s, color .2s' } }, connectionStatus === 'connecting' ? t('intro.connecting') : t('intro.connect'))
+                            h('button', { key: 'connect', id: 'process-offer-btn', onClick: () => { requestNotificationPermissionOnInteraction(); onCreateAnswer(); }, disabled: !canJoin, style: { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px', height: '50px', borderRadius: '13px', border: 'none', background: canJoin ? C_ORANGE_SOLID : 'rgba(var(--sb-ink), 0.05)', color: canJoin ? 'var(--sb-on-accent)' : 'var(--sb-text-faint)', fontFamily: 'inherit', fontSize: '14.5px', fontWeight: 700, cursor: canJoin ? 'pointer' : 'not-allowed', transition: 'background .2s, color .2s' } }, connectionStatus === 'connecting' ? t('intro.connecting') : t('intro.connect'))
                         ]);
                     }
 
@@ -1801,12 +1804,12 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     // /download/v0.3.0/SecureBit.Chat_0.1.0_x64-setup.exe, a file that never
                     // existed, and the download 404s. A pinned tag keeps serving a real
                     // installer instead.
-                    const SB_DESKTOP_VERSION = '1.0.6';
+                    const SB_DESKTOP_VERSION = '1.0.7';
                     const SB_DESKTOP_RELEASE = `https://github.com/SecureBitChat/securebit-desktop/releases/download/v${SB_DESKTOP_VERSION}`;
                     // The Android APK is served from this site (/downloads/, see
                     // deploy/nginx.conf), not from a store. Keep ANDROID_APK_VERSION in
                     // step with CommunityCTA.jsx and DownloadApps.jsx.
-                    const ANDROID_APK_VERSION = '0.8.1';
+                    const ANDROID_APK_VERSION = '0.8.2';
                     const DOWNLOADS = {
                         android: { name: 'Android', format: '.apk · Android 8.0+', icon: 'fab fa-android', url: `/downloads/SecureBit-${ANDROID_APK_VERSION}.apk` },
                         mac: { name: 'macOS', format: '.dmg · Apple Silicon & Intel', icon: 'fab fa-apple', url: `${SB_DESKTOP_RELEASE}/SecureBit.Chat_${SB_DESKTOP_VERSION}_x64.dmg` },
@@ -2381,7 +2384,12 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             const PHONE_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
                             const VIDEO_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2.5"/></svg>';
                             return [
-                                React.createElement('button', { key: 'call-audio', className: callReady ? 'sb-call-btn' : 'sb-call-btn sb-call-off', disabled: !callReady, onClick: () => startCall(false), title: callReady ? (webrtcManager._config?.webrtc?.sframeAudio ? 'SFrame · ' : '') + t('chat.startVoiceCall') : t('chat.verifyForCalls'), style: callBtnStyle, dangerouslySetInnerHTML: { __html: PHONE_SVG } }),
+                                webrtcManager?.addParticipant && React.createElement('button', {
+                                    key:'add-participant', id:'sb3-add-participant','data-link':webrtcManager.groupLinkId, className:'sb-call-btn',
+                                    title:t('group.addParticipant'), 'aria-label':t('group.addParticipant'),
+                                    onClick:webrtcManager.addParticipant,style:callBtnStyle,
+                                }, React.createElement('span',{'aria-hidden':true,style:{fontSize:'22px'}},'+')),
+                                React.createElement('button', { key: 'call-audio', id:'sb3-audio', className: callReady ? 'sb-call-btn' : 'sb-call-btn sb-call-off', disabled: !callReady, onClick: () => startCall(false), title: callReady ? (webrtcManager._config?.webrtc?.sframeAudio ? 'SFrame · ' : '') + t('chat.startVoiceCall') : t('chat.verifyForCalls'), style: callBtnStyle, dangerouslySetInnerHTML: { __html: PHONE_SVG } }),
                                 React.createElement('button', { key: 'call-video', className: callReady ? 'sb-call-btn' : 'sb-call-btn sb-call-off', disabled: !callReady, onClick: () => startCall(true), title: callReady ? t('chat.startVideoCall') : t('chat.verifyForCalls'), style: callBtnStyle, dangerouslySetInnerHTML: { __html: VIDEO_SVG } })
                             ];
                         })()),
@@ -2753,7 +2761,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
 
             // ---- input row ----
             const sendBtn = React.createElement('button', {
-                key: 'send', onClick: onSendMessage, disabled: !hasText, title: t('chat.send'), className: 'sb-send',
+                key: 'send', id:'sb3-send', onClick: onSendMessage, disabled: !hasText, title: t('chat.send'), className: 'sb-send',
                 style: { flex: 'none', width: '44px', height: '44px', borderRadius: '11px', border: 'none', display: 'grid', placeItems: 'center', cursor: hasText ? 'pointer' : 'default', background: hasText ? 'var(--sb-orange-solid)' : 'rgba(var(--sb-ink), 0.05)', color: hasText ? 'var(--sb-on-accent)' : 'var(--sb-text-faint)', transition: 'all .15s' }
             }, React.createElement('i', { className: 'fas fa-paper-plane sb-mirror-rtl', style: { fontSize: '15px' } }));
             const micBtn = React.createElement('button', {
@@ -2776,7 +2784,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
             }, [
                 React.createElement('div', { key: 'ta-wrap', style: { flex: 1, minWidth: 0 } }, [
                     React.createElement('textarea', {
-                        key: 'ta',
+                        key: 'ta', id:'sb3-text',
                         value: messageInput,
                         ref: taRef,
                         onChange: (e) => setMessageInput(e.target.value),
@@ -3050,7 +3058,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
 
                     // ---- Expanded list row ----
                     const expandedRow = (c) => h('div', {
-                        key: c.id,
+                        key: c.id, 'data-chat-id': c.id,
                         onClick: () => onSelect(c.id),
                         style: { position: 'relative', display: 'flex', alignItems: 'center', gap: '12px', padding: '11px 12px', marginBottom: '4px', borderRadius: '11px', background: c.active ? 'var(--sb-surface)' : 'transparent', border: '1px solid ' + (c.active ? 'rgba(var(--sb-ink), 0.08)' : 'transparent'), cursor: 'pointer' }
                     }, [
@@ -3160,7 +3168,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             h('div', { key: 'gh', style: { marginTop: '14px', padding: '0 2px 6px', display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' } }, [
                                 h('span', { key: 'l', style: { fontFamily: "'JetBrains Mono',monospace", fontSize: '10px', fontWeight: 600, color: 'var(--sb-text-faint)', textTransform: 'uppercase', letterSpacing: '1.3px' } }, t('chat.groupChats')),
                                 h('button', {
-                                    key: 'add', onClick: onNewGroup, title: t('chat.newGroup'),
+                                    key: 'add', id:'group-new', onClick: onNewGroup, title: t('chat.newGroup'),
                                     style: { border: 'none', background: 'transparent', color: 'var(--sb-orange)', cursor: 'pointer', fontFamily: "'JetBrains Mono',monospace", fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.9px', padding: 0 }
                                 }, t('chatHdr.newChat'))
                             ]),
@@ -3189,7 +3197,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                 ])))
                         ]),
                         h('div', { key: 'new', style: { flex: 'none', padding: '12px' } }, h('button', {
-                            onClick: onNewChat,
+                            id:'sb3-new-chat',onClick: onNewChat,
                             style: { width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '9px', padding: '12px', borderRadius: '11px', border: 'none', background: 'var(--sb-orange-solid)', color: 'var(--sb-on-accent)', fontFamily: 'inherit', fontSize: '14px', fontWeight: 700, cursor: 'pointer', boxShadow: '0 8px 24px rgba(var(--sb-orange-rgb), 0.28)' }
                         }, [icon(SB_SVG.plus, { key: 'p' }), t('chat.newChat')])),
                         presencePanelExpanded
@@ -3430,6 +3438,8 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                      *
                      * meshSessionId -> { manager, gid, fp, sessionId }
                      */
+                    const [verifiedChats] = React.useState(() => new VerifiedChats());
+                    const [sb3Contacts, setSb3Contacts] = React.useState([]);
                     const meshLinksRef = React.useRef(new Map());
 
                     /**
@@ -3443,7 +3453,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     const sendGroupFrame = React.useMemo(() => createGroupSender({
                         // A group frame leaves over whichever kind of link carries that member:
                         // an ordinary 1:1 chat, or a connection the group dialled itself.
-                        getManager: (sessionId) => managersRef.current.get(sessionId)
+                        getManager: (sessionId) => verifiedChats.links.get(sessionId)
                             || meshLinksRef.current.get(sessionId)?.manager
                             || null
                     }), []);
@@ -3504,6 +3514,15 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                         groupsDispatch({ type: GA.INCREMENT_UNREAD, id: gid });
                                     }
                                 }
+                                break;
+                            case 'outgoing':
+                                groupsDispatch({ type: GA.ADD_MESSAGE, id: gid,
+                                    message: buildGroupMessage(payload.body, 'sent', {
+                                        seq: payload.seq, total: payload.total, confirmed: 0,
+                                    }) });
+                                break;
+                            case 'receipt':
+                                groupsDispatch({ type: GA.RECEIPT, id: gid, seq: payload.seq, confirmed: payload.confirmed });
                                 break;
                             case 'message':
                                 groupsDispatch({
@@ -3566,11 +3585,13 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                      * create group state on its own.
                      */
                     const handleGroupFrame = React.useCallback((sessionId, frame) => {
+                        if (!verifiedChats.links.has(sessionId) && meshLinksRef.current.get(sessionId)?.gid !== frame.gid) return;
                         const runtime = groupRuntimesRef.current.get(frame.gid);
                         if (!runtime) {
                             if (groupFrameType(frame) === GROUP_FRAMES.INVITE) {
                                 let invite = null;
                                 try { invite = decodeEnvelope(frame); } catch (_) { return; }
+                                verifiedChats.links.get(sessionId)?.hideForInvite?.();
                                 setPendingInvite((current) => current || {
                                     gid: invite.gid,
                                     name: String(invite.name || 'Group').slice(0, GROUP_LIMITS.MAX_NAME_BYTES),
@@ -4331,7 +4352,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                     // Group traffic rides this channel but is never part of the
                                     // 1:1 conversation. It is lifted out here, before anything
                                     // can reach the transcript of the chat it travelled over.
-                                    if (isGroupFrame(parsedMessage)) {
+                                    if (manager._handshakeMode !== 'sb3' && isGroupFrame(parsedMessage)) {
                                         handleGroupFrameRef.current(id, parsedMessage);
                                         return;
                                     }
@@ -4848,182 +4869,47 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     const closeMeshLinkRef = React.useRef(closeMeshLink);
                     closeMeshLinkRef.current = closeMeshLink;
 
-                    /**
-                     * A manager for one mesh link, wired to the group instead of to a chat.
-                     *
-                     * The callbacks are where a mesh link differs from a 1:1 session. Inbound
-                     * traffic goes to the group router and nowhere else — a mesh link has no
-                     * transcript for a stray message to land in. And nobody is ever shown a
-                     * verification code: when the in-band exchange completes, the link is
-                     * released on the group's authority instead. See markGroupLinkVerified for
-                     * why that is a move of the guarantee rather than a hole in it.
-                     */
-                    const buildMeshLink = React.useCallback((gid, fp) => {
-                        const sessionId = 'mesh:' + Array.from(crypto.getRandomValues(new Uint8Array(8)))
-                            .map((b) => b.toString(16).padStart(2, '0')).join('');
-                        const entry = { manager: null, gid, fp, sessionId };
+                    const prepareGroupIceRef = React.useRef(null);
+                    prepareGroupIceRef.current = () => webrtcManagerRef.current.prepareSb3Ice(relayOnlyMode);
 
-                        const onMessage = (message) => {
-                            if (typeof message !== 'string' || !message.trim().startsWith('{')) return;
-                            let parsed;
-                            try { parsed = JSON.parse(message); } catch (_) { return; }
-                            if (isGroupFrame(parsed)) handleGroupFrameRef.current(sessionId, parsed);
-                        };
-
-                        const onStatusChange = (status) => {
-                            // isVerified is the authority, not the status word: the manager
-                            // reports 'connected' at points in its own lifecycle where the link
-                            // is not yet releasable, and a group must not start routing over a
-                            // link whose peer has not proved who it is.
-                            const dead = status === 'disconnected'
-                                || status === 'failed'
-                                || status === 'peer_disconnected'
-                                || status === 'recovery_failed';
-                            syncGroupLinksRef.current(sessionId, !dead && entry.manager?.isVerified === true);
-
-                            // Beyond repair — the manager has exhausted its own ICE restarts.
-                            // Release the member so the mesh can dial them again through
-                            // whoever can still reach them. This is the difference between a
-                            // mesh that heals and one that only ever degrades: a link dying is
-                            // not the same as the member going away.
-                            if (status === 'recovery_failed' || status === 'failed') {
-                                const runtime = groupRuntimesRef.current.get(gid);
-                                try { runtime?.unbindSession(fp); } catch (_) {}
-                                closeMeshLinkRef.current(sessionId);
-                            }
-                        };
-
-                        const onVerificationRequired = (code) => {
-                            if (!code || !entry.manager) return;
-                            try {
-                                entry.manager.markGroupLinkVerified(`group:${gid}`);
-                            } catch (_) {
-                                // The link cannot be released, so it is no use to the group.
-                                // Dropping it puts the pair back on the relay path, which is
-                                // where they were before the dial started.
-                                closeMeshLinkRef.current(sessionId);
-                                syncGroupLinksRef.current(sessionId, false);
-                            }
-                        };
-
-                        const manager = new EnhancedSecureWebRTCManager(
-                            onMessage,
-                            onStatusChange,
-                            () => {},                  // key exchange: no fingerprint UI to update
-                            onVerificationRequired,
-                            () => {},                  // answer errors surface as a failed dial
-                            () => {},                  // no verification UI to keep in step
-                            {
-                                // A mesh link has no window of its own, so it must not
-                                // announce itself to the application: its lifecycle events
-                                // would reset the header and the connection banner belonging
-                                // to whichever chat the user is actually looking at.
-                                emitGlobalEvents: false,
-                                webrtc: {
-                                    relayOnly: relayOnlyMode,
-                                    iceServers: (Array.isArray(customIceServers) && customIceServers.length)
-                                        ? customIceServers
-                                        : (Array.isArray(window.SECUREBIT_ICE_SERVERS) ? window.SECUREBIT_ICE_SERVERS : undefined)
+                    const makeMeshAdapter = React.useCallback(gid => {
+                        async function dial(fp, offer) {
+                            const runtime = groupRuntimesRef.current.get(gid);
+                            if (!runtime?.sasConfirmed || runtime.phase !== GROUP_PHASE.READY) throw Error('Group not verified');
+                            const sessionId = 'mesh-' + crypto.randomUUID();
+                            const manager = createMeshLink({
+                                gid,sessionId,
+                                factory:async (role,pc)=>(await import('./sb3/web.mjs')).webPeer(role,pc),
+                                prepareIce:()=>prepareGroupIceRef.current(),
+                                onFrame:(sid,frame)=>handleGroupFrameRef.current(sid,frame),
+                                onState:(sid,up)=>runtime.setSessionState(sid,up),
+                                onDead:sid=>{
+                                    if (runtime.members.get(fp)?.sessionId===sid) runtime.unbindSession(fp);
+                                    closeMeshLinkRef.current(sid);
                                 }
-                            }
-                        );
-                        entry.manager = manager;
-                        meshLinksRef.current.set(sessionId, entry);
-                        return entry;
-                    }, [relayOnlyMode, customIceServers]);
-                    const buildMeshLinkRef = React.useRef(buildMeshLink);
-                    buildMeshLinkRef.current = buildMeshLink;
-
-                    /** The transport half of the mesh, as one group's GroupSession sees it. */
-                    const makeMeshAdapter = React.useCallback((gid) => ({
-                        createOffer: async (fp) => {
-                            const entry = buildMeshLinkRef.current(gid, fp);
+                            });
+                            meshLinksRef.current.set(sessionId,{gid,fp,manager});
                             try {
-                                const offer = await entry.manager.createSecureOffer();
-                                // Only the compact descriptor fits a group frame. If this build
-                                // ever emits the old handshake, the dial fails and the pair
-                                // stays relayed rather than silently exceeding the budget.
-                                if (!offer || typeof offer.sbq2 !== 'string') {
-                                    throw new Error('mesh dial needs a compact descriptor');
-                                }
-                                return { sessionId: entry.sessionId, descriptor: offer.sbq2 };
+                                const descriptor = offer===null ? await manager.createOffer() : await manager.createAnswer(offer);
+                                return {sessionId,descriptor};
                             } catch (error) {
-                                closeMeshLinkRef.current(entry.sessionId);
+                                closeMeshLinkRef.current(sessionId);
                                 throw error;
-                            }
-                        },
-                        createAnswer: async (fp, descriptor) => {
-                            const entry = buildMeshLinkRef.current(gid, fp);
-                            try {
-                                const answer = await entry.manager.createSecureAnswer({ t: 'offer', sbq2: descriptor });
-                                if (!answer || typeof answer.sbq2 !== 'string') {
-                                    throw new Error('mesh answer needs a compact descriptor');
-                                }
-                                return { sessionId: entry.sessionId, descriptor: answer.sbq2 };
-                            } catch (error) {
-                                closeMeshLinkRef.current(entry.sessionId);
-                                throw error;
-                            }
-                        },
-                        acceptAnswer: async (sessionId, descriptor) => {
-                            const entry = meshLinksRef.current.get(sessionId);
-                            if (!entry) throw new Error('that mesh dial is no longer open');
-                            await entry.manager.handleSecureAnswer({ t: 'answer', sbq2: descriptor });
-                        },
-                        close: (sessionId) => closeMeshLinkRef.current(sessionId),
-                        /**
-                         * The key fingerprint of a pairwise session, for link probes.
-                         *
-                         * Both endpoints of a session derive the same value from the shared
-                         * secret and nobody else can, which is exactly what makes it usable as
-                         * proof that a probe was written for THIS link. Only a verified session
-                         * has one worth anything.
-                         */
-                        linkFingerprint: (sessionId) => {
-                            const manager = managersRef.current.get(sessionId)
-                                || meshLinksRef.current.get(sessionId)?.manager
-                                || null;
-                            if (!manager || manager.isVerified !== true) return '';
-                            return typeof manager.keyFingerprint === 'string' ? manager.keyFingerprint : '';
-                        },
-                    }), []);
-
-                    /**
-                     * Offer every verified chat to every ready group as a link it may adopt.
-                     *
-                     * Two members who were already talking before the group existed do not
-                     * need a second connection dialled between them. probeSession is idempotent
-                     * — it self-limits to one probe per session per epoch and refuses outright
-                     * unless the group is ready — so running this whenever either registry
-                     * changes costs a map walk and nothing else.
-                     */
-                    React.useEffect(() => {
-                        for (const [gid, runtime] of groupRuntimesRef.current) {
-                            const group = groupsState.groups[gid];
-                            if (!group || group.phase !== GROUP_PHASE.READY || !group.sasConfirmed) continue;
-                            for (const sid of sessionsState.order) {
-                                const session = sessionsState.sessions[sid];
-                                if (!session || !session.sas.isVerified) continue;
-                                runtime.probeSession(sid).catch(() => { /* a probe is an offer, not a request */ });
                             }
                         }
-                    }, [groupsState, sessionsState]);
+                        return {
+                            createOffer:fp=>dial(fp,null),
+                            createAnswer:(fp,text)=>dial(fp,text),
+                            acceptAnswer:(sid,text)=>{
+                                const entry=meshLinksRef.current.get(sid);
+                                if(!entry||entry.gid!==gid) throw Error('Unknown SB3 link');
+                                return entry.manager.acceptAnswer(text);
+                            },
+                            close:sid=>closeMeshLinkRef.current(sid)
+                        };
+                    }, []);
 
-                    // ---- Groups: user actions ----
-
-                    /**
-                     * Only VERIFIED 1:1 chats may become group members.
-                     *
-                     * A group built on an unverified session inherits that session's open
-                     * question — whether the peer is who they claim — and then hides it behind
-                     * a group code that looks like it settled the matter. The picker simply
-                     * does not offer them.
-                     */
-                    const groupCandidates = React.useMemo(() => sessionsState.order
-                        .map((id) => sessionsState.sessions[id])
-                        .filter((s) => s && s.sas && s.sas.isVerified)
-                        .map((s) => ({ id: s.id, name: s.peerLabel, mono: monoInitials(s.peerLabel) })),
-                        [sessionsState]);
+                    const groupCandidates = sb3Contacts;
 
                     const handleSelectGroup = React.useCallback((gid) => {
                         groupsDispatch({ type: GA.SET_ACTIVE_GROUP, id: gid });
@@ -5053,7 +4939,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             });
                             await runtime.invite(sessionIds.map((sid) => ({
                                 sessionId: sid,
-                                name: sessionsState.sessions[sid]?.peerLabel || 'Member'
+                                name: verifiedChats.links.get(sid)?.name || 'Member'
                             })));
                         } catch (error) {
                             groupRuntimesRef.current.delete(gid);
@@ -5157,10 +5043,6 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         setGroupInput('');
                         try {
                             const { unreachable } = await runtime.sendText(body);
-                            groupsDispatch({
-                                type: GA.ADD_MESSAGE, id: gid,
-                                message: buildGroupMessage(body, 'sent')
-                            });
 
                             // A group with no server has nobody to hold a message for a member
                             // who is offline, so the sender is told rather than left to assume
@@ -5215,7 +5097,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         try {
                             await runtime.addMembers(sessionIds.map((sid) => ({
                                 sessionId: sid,
-                                name: sessionsState.sessions[sid]?.peerLabel || 'Member'
+                                name: verifiedChats.links.get(sid)?.name || 'Member'
                             })));
                         } catch (error) {
                             setGroupError(error?.code === 'invitations_could_not_be_sent'
@@ -5290,7 +5172,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             await existing.leave().catch(() => {});
                         }
                         const media = new GroupCallMedia({
-                            getManager: (sessionId) => managersRef.current.get(sessionId)
+                            getManager: (sessionId) => verifiedChats.links.get(sessionId)
                                 || meshLinksRef.current.get(sessionId)?.manager
                                 || null,
                             onChange: (snapshot) => {
@@ -5872,830 +5754,44 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     };
 
                     const handleQRScan = async (scannedData) => {
-                        try {
-                            console.log('QR Code scanned:', scannedData.substring(0, 100) + '...');
-                            console.log('Current buffer state:', qrChunksBufferRef.current);
-
-                            // An SBQ2 invitation is ONE frame, always. It has to be
-                            // recognised before any chunk logic runs: the assembler
-                            // below assumes a fixed four-frame split (that is what
-                            // an SB1 payload is cut into) and the fallback branch
-                            // claims every non-JSON string over 100 characters — a
-                            // 151-character SB2: code matches, is filed as chunk 1
-                            // of 4, and the scanner waits for three frames that do
-                            // not exist.
-                            if (scannedData.startsWith('SB2:') || scannedData.charCodeAt(0) === 0x02) {
-                                qrChunksBufferRef.current = { id: null, total: 0, seen: new Set(), items: [] };
-                                if (showOfferStep) {
-                                    setAnswerInput(scannedData);
-                                } else {
-                                    setOfferInput(scannedData);
-                                }
-                                setMessages(prev => [...prev, {
-                                    message: t('flow.invitationCaptured'),
-                                    type: 'success'
-                                }]);
-                                setShowQRScannerModal(false);
-                                return Promise.resolve(true);
-                            }
-
-                            
-                            // Check if this is a binary chunk (starts with SB1:bin: or is a raw binary chunk)
-                            if (scannedData.startsWith('SB1:bin:') || (qrChunksBufferRef.current && qrChunksBufferRef.current.id)) {
-                                console.log('Binary chunk detected:', scannedData.substring(0, 50) + '...');
-                                
-                                // This is a binary chunk - add to buffer
-                                if (!qrChunksBufferRef.current.id) {
-                                    console.log('Initializing buffer for binary chunks');
-                                    // Initialize buffer for binary chunks
-                                    qrChunksBufferRef.current = { 
-                                        id: `bin_${Date.now()}`, 
-                                        // SB1 payloads are split into exactly four
-                                        // frames by the generator above. SBQ2 never
-                                        // reaches here — it is one frame and is
-                                        // handled at the top of this function.
-                                        total: 4,
-                                        seen: new Set(), 
-                                        items: [],
-                                        lastUpdateMs: Date.now()
-                                    };
-                                }
-                                
-                                // Add chunk to buffer (use data hash as identifier)
-                                const chunkHash = scannedData.substring(0, 50); // Use first 50 chars as hash
-                                
-                                // Check if this chunk was already scanned
-                                if (qrChunksBufferRef.current.seen.has(chunkHash)) {
-                                    console.log(`Chunk already scanned, ignoring...`);
-                                    return Promise.resolve(false);
-                                }
-                                
-                                qrChunksBufferRef.current.seen.add(chunkHash);
-                                qrChunksBufferRef.current.items.push(scannedData);
-                                qrChunksBufferRef.current.lastUpdateMs = Date.now();
-                                
-                                // Emit progress and force re-render
-                                try {
-                                    const uniqueCount = qrChunksBufferRef.current.seen.size;
-                                    document.dispatchEvent(new CustomEvent('qr-scan-progress', { 
-                                        detail: { 
-                                            id: qrChunksBufferRef.current.id, 
-                                            seq: uniqueCount, 
-                                            total: qrChunksBufferRef.current.total 
-                                        } 
-                                    }));
-                                    
-                                    // Force re-render to update progress indicator
-                                    setQrFramesTotal(qrChunksBufferRef.current.total);
-                                    setQrFrameIndex(uniqueCount);
-                                } catch {}
-                                
-                                // Check if we have all chunks
-                                const isComplete = qrChunksBufferRef.current.seen.size >= qrChunksBufferRef.current.total;
-                                console.log(`Chunks collected: ${qrChunksBufferRef.current.seen.size}/${qrChunksBufferRef.current.total}, complete: ${isComplete}`);
-                                
-                                if (!isComplete) {
-                                    // Keep scanner open for more chunks
-                                    console.log(`Scanned chunk ${qrChunksBufferRef.current.seen.size}/${qrChunksBufferRef.current.total}, waiting for more...`);
-                                    return Promise.resolve(false);
-                                }
-                                
-                                // All chunks collected - reconstruct binary data
-                                try {
-                                    const fullBinaryData = qrChunksBufferRef.current.items.join('');
-                                    // Store the original binary data, not decoded JSON
-                                    if (showOfferStep) {
-                                        setAnswerInput(fullBinaryData);
-                                    } else {
-                                        setOfferInput(fullBinaryData);
-                                    }
-                                    
-                                    setMessages(prev => [...prev, { 
-                                        message: 'All binary chunks captured. Payload reconstructed.', 
-                                        type: 'success' 
-                                    }]);
-                                    
-                                    // Clear buffer and close scanner
-                                    qrChunksBufferRef.current = { id: null, total: 0, seen: new Set(), items: [] };
-                                    setShowQRScannerModal(false);
-                                    return Promise.resolve(true);
-                                } catch (e) {
-                                    console.warn('Binary chunks reconstruction failed:', e);
-                                    return Promise.resolve(false);
-                                }
-                            }
-                            
-                            // Check if this might be a binary chunk (long string without JSON structure)
-                            if (scannedData.length > 100 && !scannedData.startsWith('{') && !scannedData.startsWith('[')) {
-                                console.log('Detected potential binary chunk (long non-JSON string):', scannedData.substring(0, 50) + '...');
-                                
-                                // Initialize buffer if not exists
-                                if (!qrChunksBufferRef.current.id) {
-                                    console.log('Initializing buffer for potential binary chunks');
-                                    qrChunksBufferRef.current = { 
-                                        id: `bin_${Date.now()}`, 
-                                        // SB1 payloads are split into exactly four
-                                        // frames by the generator above. SBQ2 never
-                                        // reaches here — it is one frame and is
-                                        // handled at the top of this function.
-                                        total: 4,
-                                        seen: new Set(), 
-                                        items: [],
-                                        lastUpdateMs: Date.now()
-                                    };
-                                }
-                                
-                                // Add chunk to buffer (use data hash as identifier)
-                                const chunkHash = scannedData.substring(0, 50); // Use first 50 chars as hash
-                                
-                                // Check if this chunk was already scanned
-                                if (qrChunksBufferRef.current.seen.has(chunkHash)) {
-                                    console.log(`Chunk already scanned, ignoring...`);
-                                    return Promise.resolve(false);
-                                }
-                                
-                                qrChunksBufferRef.current.seen.add(chunkHash);
-                                qrChunksBufferRef.current.items.push(scannedData);
-                                qrChunksBufferRef.current.lastUpdateMs = Date.now();
-                                
-                                // Force re-render to update progress indicator
-                                try {
-                                    const uniqueCount = qrChunksBufferRef.current.seen.size;
-                                    document.dispatchEvent(new CustomEvent('qr-scan-progress', { 
-                                        detail: { 
-                                            id: qrChunksBufferRef.current.id, 
-                                            seq: uniqueCount, 
-                                            total: qrChunksBufferRef.current.total 
-                                        } 
-                                    }));
-                                    
-                                    // Force re-render to update progress indicator
-                                    setQrFramesTotal(qrChunksBufferRef.current.total);
-                                    setQrFrameIndex(uniqueCount);
-                                } catch {}
-                                
-                                // Check if we have all chunks
-                                const isComplete = qrChunksBufferRef.current.seen.size >= qrChunksBufferRef.current.total;
-                                console.log(`Chunks collected: ${qrChunksBufferRef.current.seen.size}/${qrChunksBufferRef.current.total}, complete: ${isComplete}`);
-                                
-                                if (!isComplete) {
-                                    // Keep scanner open for more chunks
-                                    console.log(`Scanned chunk ${qrChunksBufferRef.current.seen.size}/${qrChunksBufferRef.current.total}, waiting for more...`);
-                                    return Promise.resolve(false);
-                                }
-                                
-                                // All chunks collected - reconstruct binary data
-                                try {
-                                    const fullBinaryData = qrChunksBufferRef.current.items.join('');
-                                    // Store the original binary data, not decoded JSON
-                                    if (showOfferStep) {
-                                        setAnswerInput(fullBinaryData);
-                                    } else {
-                                        setOfferInput(fullBinaryData);
-                                    }
-                                    
-                                    setMessages(prev => [...prev, { 
-                                        message: 'All binary chunks captured. Payload reconstructed.', 
-                                        type: 'success' 
-                                    }]);
-                                    
-                                    // Clear buffer and close scanner
-                                    qrChunksBufferRef.current = { id: null, total: 0, seen: new Set(), items: [] };
-                                    setShowQRScannerModal(false);
-                                    return Promise.resolve(true);
-                                } catch (e) {
-                                    console.warn('Binary chunks reconstruction failed:', e);
-                                    return Promise.resolve(false);
-                                }
-                            }
-                            
-                            // Single QR code - try to decode directly
-                            // Removed verbose debug log
-                            let parsedData;
-                            if (typeof window.decodeAnyPayload === 'function') {
-                                const any = window.decodeAnyPayload(scannedData);
-                                if (typeof any === 'string') {
-                                    parsedData = JSON.parse(any);
-                                } else {
-                                    parsedData = any; // object from binary
-                                }
-                            } else {
-                                const maybeDecompressed = (typeof window.decompressIfNeeded === 'function') ? window.decompressIfNeeded(scannedData) : scannedData;
-                                parsedData = JSON.parse(maybeDecompressed);
-                            }
-                            console.log('Decoded data:', parsedData);
-                            
-                            // QR with hdr/body: COSE or RAW/BIN animated frames
-                            if (parsedData.hdr && parsedData.body) {
-                                const { hdr } = parsedData;
-                                // Initialize/rotate buffer by id
-                                if (!qrChunksBufferRef.current.id || qrChunksBufferRef.current.id !== hdr.id) {
-                                    qrChunksBufferRef.current = { id: hdr.id, total: hdr.total || 1, seen: new Set(), items: [], lastUpdateMs: Date.now() };
-                                    try {
-                                        document.dispatchEvent(new CustomEvent('qr-scan-progress', { detail: { id: hdr.id, seq: 0, total: hdr.total || 1 } }));
-                                    } catch {}
-                                }
-                                // Deduplicate & record
-                                if (!qrChunksBufferRef.current.seen.has(hdr.seq)) {
-                                    qrChunksBufferRef.current.seen.add(hdr.seq);
-                                    qrChunksBufferRef.current.items.push(scannedData);
-                                    qrChunksBufferRef.current.lastUpdateMs = Date.now();
-                                }
-                                // Emit progress based on unique frames captured
-                                try {
-                                    const uniqueCount = qrChunksBufferRef.current.seen.size;
-                                    document.dispatchEvent(new CustomEvent('qr-scan-progress', { detail: { id: hdr.id, seq: uniqueCount, total: qrChunksBufferRef.current.total || hdr.total || 0 } }));
-                                } catch {}
-                                const isComplete = qrChunksBufferRef.current.seen.size >= (qrChunksBufferRef.current.total || 1);
-                                if (!isComplete) {
-                                    // Explicitly keep scanner open
-                                    return Promise.resolve(false);
-                                }
-                                // Completed: decide RAW vs BIN vs COSE
-                                if (hdr.rt === 'raw') {
-                                    try {
-                                        // Sort by seq and concatenate bodies
-                                        const parts = qrChunksBufferRef.current.items
-                                            .map(s => JSON.parse(s))
-                                            .sort((a, b) => (a.hdr.seq || 0) - (b.hdr.seq || 0))
-                                            .map(p => p.body || '');
-                                        const fullText = parts.join('');
-                                        const payloadObj = JSON.parse(fullText);
-                                        if (showOfferStep) {
-                                            setAnswerInput(JSON.stringify(payloadObj, null, 2));
-                                        } else {
-                                            setOfferInput(JSON.stringify(payloadObj, null, 2));
-                                        }
-                                        setMessages(prev => [...prev, { message: 'All frames captured. RAW payload reconstructed.', type: 'success' }]);
-                                        try { document.dispatchEvent(new CustomEvent('qr-scan-complete', { detail: { id: hdr.id } })); } catch {}
-                                        // Close scanner from caller by returning true
-                                        qrChunksBufferRef.current = { id: null, total: 0, seen: new Set(), items: [] };
-                                        setShowQRScannerModal(false);
-                                        return Promise.resolve(true);
-                                    } catch (e) {
-                                        console.warn('RAW multi-frame reconstruction failed:', e);
-                                        return Promise.resolve(false);
-                                    }
-                                } else if (hdr.rt === 'bin') {
-                                    try {
-                                        const parts = qrChunksBufferRef.current.items
-                                            .map(s => JSON.parse(s))
-                                            .sort((a, b) => (a.hdr.seq || 0) - (b.hdr.seq || 0))
-                                            .map(p => p.body || '');
-                                        const fullText = parts.join(''); // SB1:bin:...
-                                        let payloadObj;
-                                        if (typeof window.decodeAnyPayload === 'function') {
-                                            const any = window.decodeAnyPayload(fullText);
-                                            payloadObj = (typeof any === 'string') ? JSON.parse(any) : any;
-                                        } else {
-                                            payloadObj = JSON.parse(fullText);
-                                        }
-                                        if (showOfferStep) {
-                                            setAnswerInput(JSON.stringify(payloadObj, null, 2));
-                                        } else {
-                                            setOfferInput(JSON.stringify(payloadObj, null, 2));
-                                        }
-                                        setMessages(prev => [...prev, { message: 'All frames captured. BIN payload reconstructed.', type: 'success' }]);
-                                        try { document.dispatchEvent(new CustomEvent('qr-scan-complete', { detail: { id: hdr.id } })); } catch {}
-                                        qrChunksBufferRef.current = { id: null, total: 0, seen: new Set(), items: [] };
-                                        setShowQRScannerModal(false);
-                                        return Promise.resolve(true);
-                                    } catch (e) {
-                                        console.warn('BIN multi-frame reconstruction failed:', e);
-                                        return Promise.resolve(false);
-                                    }
-                                } else if (window.receiveAndProcess) {
-                                    try {
-                                        const results = await window.receiveAndProcess(qrChunksBufferRef.current.items);
-                                    if (results.length > 0) {
-                                        const { payloadObj } = results[0];
-                                        if (showOfferStep) {
-                                            setAnswerInput(JSON.stringify(payloadObj, null, 2));
-                                        } else {
-                                            setOfferInput(JSON.stringify(payloadObj, null, 2));
-                                            }
-                                            setMessages(prev => [...prev, { message: 'All frames captured. COSE payload reconstructed.', type: 'success' }]);
-                                            try { document.dispatchEvent(new CustomEvent('qr-scan-complete', { detail: { id: hdr.id } })); } catch {}
-                                            qrChunksBufferRef.current = { id: null, total: 0, seen: new Set(), items: [] };
-                                            setShowQRScannerModal(false);
-                                            return Promise.resolve(true);
-                                        }
-                                    } catch (e) {
-                                        console.warn('COSE multi-chunk processing failed:', e);
-                                    }
-                                    return Promise.resolve(false);
-                                } else {
-                                    return Promise.resolve(false);
-                                }
-                            }
-                            
-                            // Check if this is a template-based QR code
-                            if (parsedData.type === 'enhanced_secure_offer_template') {
-                                console.log('QR scan: Template-based offer detected, reconstructing...');
-                                const fullOffer = reconstructFromTemplate(parsedData);
-                                
-                                // Determine which input to populate based on current mode
-                                if (showOfferStep) {
-                                    // In "Waiting for peer's response" mode - populate answerInput
-                                    setAnswerInput(JSON.stringify(fullOffer, null, 2));
-                                    console.log('📱 Template data populated to answerInput (waiting for response mode)');
-                                } else {
-                                    // In "Paste secure invitation" mode - populate offerInput
-                                    setOfferInput(JSON.stringify(fullOffer, null, 2));
-                                    console.log('📱 Template data populated to offerInput (paste invitation mode)');
-                                }
-                                setMessages(prev => [...prev, {
-                                    message: '📱 QR code scanned successfully! Full offer reconstructed from template.',
-                                    type: 'success'
-                                }]);
-                                setShowQRScannerModal(false); // Close QR scanner modal
-                                return true;
-                            }
-                            // Reference-based QR codes are no longer produced or read:
-                            // the payload they pointed at lived in the *sender's*
-                            // localStorage, so a scan on the peer's device never had
-                            // anything to resolve, and the records leaked the session's
-                            // SDP, keys and SAS code onto disk forever. See the note
-                            // where createQRReference used to be.
-                            else if (parsedData.type === 'secure_offer_reference') {
-                                setMessages(prev => [...prev, {
-                                    message: t('err.retiredQr'),
-                                    type: 'error'
-                                }]);
-                                return false;
-                            } else {
-                                // If payload was compressed, it's already decompressed above; keep legacy warning only when clearly incomplete
-                                if (!parsedData.sdp && parsedData.type === 'enhanced_secure_offer') {
-                                    setMessages(prev => [...prev, {
-                                        message: t('err.compressedQrNote'),
-                                        type: 'warning'
-                                    }]);
-                                }
-                                
-                                // Determine which input to populate based on current mode
-                                if (showOfferStep) {
-                                    // In "Waiting for peer's response" mode - populate answerInput
-                                    console.log('QR scan: Populating answerInput with:', parsedData);
-                                    setAnswerInput(JSON.stringify(parsedData, null, 2));
-                                } else {
-                                    // In "Paste secure invitation" mode - populate offerInput
-                                    console.log('QR scan: Populating offerInput with:', parsedData);
-                                    setOfferInput(JSON.stringify(parsedData, null, 2));
-                                }
-                                setMessages(prev => [...prev, {
-                                    message: '📱 QR code scanned successfully!',
-                                    type: 'success'
-                                }]);
-                                setShowQRScannerModal(false);
-                                return true;
-                            }
-                        } catch (error) {
-                            // If not JSON, use as plain text
-                            if (showOfferStep) {
-                                // In "Waiting for peer's response" mode - populate answerInput
-                                setAnswerInput(scannedData);
-                            } else {
-                                // In "Paste secure invitation" mode - populate offerInput
-                                setOfferInput(scannedData);
-                            }
-                            setMessages(prev => [...prev, {
-                                message: '📱 QR code scanned successfully!',
-                                type: 'success'
-                            }]);
-                            setShowQRScannerModal(false);
-                            return true;
+                        const current = isSb3Qr(scannedData);
+                        if (current) {
+                            if (showOfferStep) setAnswerInput(scannedData);
+                            else setOfferInput(scannedData);
                         }
+                        setMessages(prev => [...prev, {
+                            message: current ? t('flow.invitationCaptured') : t('err.retiredQr'),
+                            type: current ? 'success' : 'error'
+                        }]);
+                        setShowQRScannerModal(false);
+                        return true;
                     };
 
-
-
-        
-                    const handleCreateOffer = async () => {
-                        try {
-                            // All security features are enabled by default
-                            setIsGeneratingKeys(true);
-                            setOfferData('');
-                            setShowOfferStep(false);
-                            setShowQRCode(false);
-                            setQrCodeUrl('');
-                            
-                            const [offer] = await Promise.all([
-                                webrtcManagerRef.current.createSecureOffer(),
-                                window.loadQrBundle()
-                            ]);
-                            
-                            // Store offer data directly (no encryption needed with SAS)
-                            setOfferData(offer);
-                            setShowOfferStep(true);
-                            
-                            // Generate QR code with binary format and chunking
-                            const offerString = typeof offer === 'object' ? JSON.stringify(offer) : offer;
-                            try {
-                                if (typeof window.encodeBinaryToPrefixed === 'function') {
-                                    const bin = window.encodeBinaryToPrefixed(offerString);
-                                    // Force chunking into 4 parts - split binary data directly
-                                    const TARGET_CHUNKS = 4;
-                                    let total = TARGET_CHUNKS;
-                                    let FRAME_MAX = Math.max(200, Math.ceil(bin.length / TARGET_CHUNKS));
-                                    if (FRAME_MAX <= 0) FRAME_MAX = 200;
-                                    
-                                    // Ensure we don't exceed TARGET_CHUNKS
-                                    if (bin.length <= FRAME_MAX) {
-                                        total = 1;
-                                        FRAME_MAX = bin.length;
-                                    } else {
-                                        // Recalculate to ensure exactly TARGET_CHUNKS parts
-                                        FRAME_MAX = Math.ceil(bin.length / TARGET_CHUNKS);
-                                        total = TARGET_CHUNKS;
-                                    }
-                                    
-                                    const id = `bin_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-                                    const chunks = [];
-                                    for (let i = 0; i < total; i++) {
-                                        const seq = i + 1;
-                                        const part = bin.slice(i * FRAME_MAX, (i + 1) * FRAME_MAX);
-                                        // Store binary chunks directly without JSON wrapper
-                                        chunks.push(part);
-                                    }
-                                    
-                                    // Seed first frame and start auto-advance immediately
-                                    const isDesktop = (typeof window !== 'undefined') && ((window.innerWidth || 0) >= 1024);
-                                    const QR_SIZE = isDesktop ? 720 : 512;
-                                    if (window.generateQRCode && chunks.length > 0) {
-                                        const firstUrl = await window.generateQRCode(chunks[0], { errorCorrectionLevel: 'M', size: QR_SIZE, margin: 2 });
-                                        if (firstUrl) setQrCodeUrl(firstUrl);
-                                    }
-                                    
-                                    // Store precomputed chunks to ref, ready for animation
-                                    try { if (qrAnimationRef.current && qrAnimationRef.current.timer) { clearInterval(qrAnimationRef.current.timer); } } catch {}
-                                    qrAnimationRef.current = { timer: null, chunks, idx: 0, active: true };
-                                    setQrFramesTotal(chunks.length);
-                                    setQrFrameIndex(1);
-                                    setQrManualMode(false);
-                                    
-                                    // Start auto-advance loop for Offer immediately
-                                    const intervalMs = 3000;
-                                    qrAnimationRef.current.timer = setInterval(renderAndAdvance, intervalMs);
-                                    
-                                    // Show QR immediately for Offer flow
-                                    try { setShowQRCode(true); } catch {}
-                                } else {
-                                    // Fallback to single QR
-                                    await generateQRCode(offer);
-                                    try { setShowQRCode(true); } catch {}
-                                }
-                            } catch (e) {
-                                console.warn('Offer QR generation failed:', e);
-                            }
-        
-                            const existingMessages = messages.filter(m => 
-                                m.type === 'system' && 
-                                (m.message.includes(t('flow.invitationCreated')) || m.message.includes(t('flow.sendEncryptedCode')))
-                            );
-                            
-                            if (existingMessages.length === 0) {
-                                setMessages(prev => [...prev, { 
-                                    message: t('flow.invitationCreatedBang'), 
-                                    type: 'system',
-                                    id: Date.now(),
-                                    timestamp: Date.now()
-                                }]);
-                                
-                                setMessages(prev => [...prev, { 
-                                    message: t('flow.sendInvitation'),
-                                    type: 'system',
-                                    id: Date.now(),
-                                    timestamp: Date.now()
-                                }]);
-        
-                            }
-        
-                            if (!window.isUpdatingSecurity) {
-                                updateSecurityLevel().catch(console.error);
-                            }
-                                                } catch (error) {
-                                    setMessages(prev => [...prev, { 
-                                        message: `Error creating invitation: ${error.message}`, 
-                                        type: 'system',
-                                        id: Date.now(),
-                                        timestamp: Date.now()
-                                    }]);
-                                } finally {
-                                    setIsGeneratingKeys(false);
-                                }
+                    // Personal invitations have one route. A failed SB3 step never
+                    // dispatches to a legacy handshake.
+                    const openPersonalChat = async invitation => {
+                        const manager = webrtcManagerRef.current;
+                        const { openWebSb3 } = await import('./sb3/web.mjs');
+                        openWebSb3(invitation, () => manager.prepareSb3Ice(relayOnlyMode), {
+                            adopt: binding => {
+                                if (managersRef.current.get(activeSessionId) !== manager) throw Error('Session changed');
+                                attachMessenger(manager,binding);
+                            },
+                            show: () => handleSelectSession(activeSessionId),
+                            chats: verifiedChats, back: t('desktop.backToChats'), peer: t('sasv.peer'),
+                            addLabel: t('group.addParticipant'),
+                            addParticipant: id => { setSidebarDrawerOpen(false); setShowCreateGroup(id); },
+                            change:(id,up)=>{
+                                setSb3Contacts(verifiedChats.candidates());
+                                syncGroupLinksRef.current(id,up);
+                            },
+                            minimized:()=>setSidebarDrawerOpen(true),
+                            route:(id,frame)=>handleGroupFrameRef.current(id,frame)
+                        });
                     };
-        
-                    const handleCreateAnswer = async () => {
-                        try {
-                            
-                            if (!offerInput.trim()) {
-                                setMessages(prev => [...prev, { 
-                                    message: t('err.needInvitation'), 
-                                    type: 'system',
-                                    id: Date.now(),
-                                    timestamp: Date.now()
-                                }]);
-                                return;
-                            }
-        
-                            try {
-                                await window.loadQrBundle();
-                                setMessages(prev => [...prev, { 
-                                    message: t('flow.processingInvitation'), 
-                                    type: 'system',
-                                    id: Date.now(),
-                                    timestamp: Date.now()
-                                }]);
-        
-                                let offer;
-                                try {
-                                    // Prefer binary decode first, then gzip JSON
-                                    if (typeof window.decodeAnyPayload === 'function') {
-                                        const any = window.decodeAnyPayload(offerInput.trim());
-                                        offer = (typeof any === 'string') ? JSON.parse(any) : any;
-                                    } else {
-                                        const rawText = (typeof window.decompressIfNeeded === 'function') ? window.decompressIfNeeded(offerInput.trim()) : offerInput.trim();
-                                        offer = JSON.parse(rawText);
-                                    }
-                                } catch (parseError) {
-                                    throw new Error(`Invalid invitation format: ${parseError.message}`);
-                                }
-        
-                                    if (!offer || typeof offer !== 'object') {
-                                        throw new Error('The invitation must be an object');
-                                    }
-        
-                                    // Support both compact and legacy offer formats
-                                    const isValidOfferType = (offer.t === 'offer') || (offer.type === 'enhanced_secure_offer');
-                                    if (!isValidOfferType) {
-                                        throw new Error('Invalid invitation type. Expected offer or enhanced_secure_offer');
-                                    }
+                    const handleCreateOffer = () => openPersonalChat(null);
+                    const handleCreateAnswer = () => openPersonalChat(offerInput.trim());
 
-                                    const answer = await webrtcManagerRef.current.createSecureAnswer(offer);
-                                    
-                                    // Store answer data directly (no encryption needed with SAS)
-                                    setAnswerData(answer);
-                                    setShowAnswerStep(true);
-                                    
-                                    // Generate QR code with binary format and chunking
-                                    const answerString = typeof answer === 'object' ? JSON.stringify(answer) : answer;
-                                    try {
-                                        if (typeof window.encodeBinaryToPrefixed === 'function') {
-                                            const bin = window.encodeBinaryToPrefixed(answerString);
-                                            // Force chunking into 4 parts - split binary data directly
-                                            const TARGET_CHUNKS = 4;
-                                            let total = TARGET_CHUNKS;
-                                            let FRAME_MAX = Math.max(200, Math.ceil(bin.length / TARGET_CHUNKS));
-                                            if (FRAME_MAX <= 0) FRAME_MAX = 200;
-                                            
-                                            // Ensure we don't exceed TARGET_CHUNKS
-                                            if (bin.length <= FRAME_MAX) {
-                                                total = 1;
-                                                FRAME_MAX = bin.length;
-                                            } else {
-                                                // Recalculate to ensure exactly TARGET_CHUNKS parts
-                                                FRAME_MAX = Math.ceil(bin.length / TARGET_CHUNKS);
-                                                total = TARGET_CHUNKS;
-                                            }
-                                            
-                                            const id = `ans_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-                                            const chunks = [];
-                                            for (let i = 0; i < total; i++) {
-                                                const seq = i + 1;
-                                                const part = bin.slice(i * FRAME_MAX, (i + 1) * FRAME_MAX);
-                                                // Store binary chunks directly without JSON wrapper
-                                                chunks.push(part);
-                                            }
-                                            
-                                            const isDesktop = (typeof window !== 'undefined') && ((window.innerWidth || 0) >= 1024);
-                                            const QR_SIZE = isDesktop ? 720 : 512;
-                                            if (window.generateQRCode && chunks.length > 0) {
-                                                const firstUrl = await window.generateQRCode(chunks[0], { errorCorrectionLevel: 'M', size: QR_SIZE, margin: 2 });
-                                                if (firstUrl) setQrCodeUrl(firstUrl);
-                                            }
-                                            
-                                            try { if (qrAnimationRef.current && qrAnimationRef.current.timer) { clearInterval(qrAnimationRef.current.timer); } } catch {}
-                                            qrAnimationRef.current = { timer: null, chunks, idx: 0, active: true };
-                                            setQrFramesTotal(chunks.length);
-                                            setQrFrameIndex(1);
-                                            setQrManualMode(false);
-                                            
-                                            const intervalMs = 3000;
-                                            qrAnimationRef.current.timer = setInterval(renderAndAdvance, intervalMs);
-                                            
-                                            // Show QR immediately for Answer flow
-                                            try { setShowQRCode(true); } catch {}
-                                        } else {
-                                            // Fallback to single QR
-                                            await generateQRCode(answer);
-                                            try { setShowQRCode(true); } catch {}
-                                        }
-                                    } catch (e) {
-                                        console.warn('Answer QR generation failed:', e);
-                                    }
-                                    
-                                    // Mark generated answers as active immediately.
-                                    // `answerInput` is empty on the joiner path
-                                    // because the response was created locally,
-                                    // not pasted by the user.
-                                    if (typeof markAnswerCreated === 'function') {
-                                        markAnswerCreated();
-                                    }
-
-        
-                                const existingResponseMessages = messages.filter(m => 
-                                    m.type === 'system' && 
-                                    (m.message.includes(t('flow.responseCreated')) || m.message.includes(t('flow.sendTheResponse')))
-                                );
-                                
-                                if (existingResponseMessages.length === 0) {
-                                    setMessages(prev => [...prev, { 
-                                        message: t('flow.responseCreatedBang'), 
-                                        type: 'system',
-                                        id: Date.now(),
-                                        timestamp: Date.now()
-                                    }]);
-                                    
-                                    setMessages(prev => [...prev, { 
-                                        message: t('flow.sendResponse'), 
-                                        type: 'system',
-                                        id: Date.now(),
-                                        timestamp: Date.now()
-                                    }]);
-        
-                                }
-                                    
-                                    // Update security level after creating answer
-                                    if (!window.isUpdatingSecurity) {
-                                        updateSecurityLevel().catch(console.error);
-                                    }
-                                } catch (error) {
-                                    console.error('Error in handleCreateAnswer:', error);
-                                    setMessages(prev => [...prev, { 
-                                        message: `Error processing the invitation: ${error.message}`, 
-                                        type: 'system',
-                                        id: Date.now(),
-                                        timestamp: Date.now()
-                                    }]);
-                                }
-                        } catch (error) {
-                            console.error('Error in handleCreateAnswer:', error);
-                            setMessages(prev => [...prev, { 
-                                message: `Invitation processing error: ${error.message}`, 
-                                type: 'system',
-                                id: Date.now(),
-                                timestamp: Date.now()
-                            }]);
-                        }
-                    };
-        
-                    const handleConnect = async () => {
-                        try {
-                            if (!answerInput.trim()) {
-                                setMessages(prev => [...prev, { 
-                                    message: t('err.needResponse'), 
-                                    type: 'system',
-                                    id: Date.now(),
-                                    timestamp: Date.now()
-                                }]);
-                                return;
-                            }
-        
-                            try {
-                                await window.loadQrBundle();
-                                setMessages(prev => [...prev, { 
-                                    message: t('flow.processingResponse'), 
-                                    type: 'system',
-                                    id: Date.now(),
-                                    timestamp: Date.now()
-                                }]);
-        
-                                let answer;
-                                try {
-                                    // Prefer binary decode first, then gzip JSON
-                                    if (typeof window.decodeAnyPayload === 'function') {
-                                        const anyAnswer = window.decodeAnyPayload(answerInput.trim());
-                                        answer = (typeof anyAnswer === 'string') ? JSON.parse(anyAnswer) : anyAnswer;
-                                    } else {
-                                        const rawText = (typeof window.decompressIfNeeded === 'function') ? window.decompressIfNeeded(answerInput.trim()) : answerInput.trim();
-                                        answer = JSON.parse(rawText);
-                                    }
-                                } catch (parseError) {
-                                    throw new Error(`Invalid response format: ${parseError.message}`);
-                                }
-        
-                                    if (!answer || typeof answer !== 'object') {
-                                        throw new Error('The response must be an object');
-                                    }
-        
-                                    // Support both compact and legacy formats
-                                    const answerType = answer.t || answer.type;
-                                    if (!answerType || (answerType !== 'answer' && answerType !== 'enhanced_secure_answer')) {
-                                        throw new Error('Invalid response type. Expected answer or enhanced_secure_answer');
-                                    }
-
-                                    await webrtcManagerRef.current.handleSecureAnswer(answer);
-                                    
-                                    // All security features are enabled by default - no session activation needed
-                                    if (pendingSession) {
-                                            setPendingSession(null);
-                                            setMessages(prev => [...prev, { 
-                                            message: `All security features enabled by default`, 
-                                                type: 'system',
-                                                id: Date.now(),
-                                                timestamp: Date.now()
-                                            }]);
-                                    }
-                                    
-                                    setMessages(prev => [...prev, { 
-                                        message: t('flow.finalizing'), 
-                                        type: 'system',
-                                        id: Date.now(),
-                                        timestamp: Date.now()
-                                    }]);
-                                    
-                                    // Update security level after handling answer
-                                    if (!window.isUpdatingSecurity) {
-                                        updateSecurityLevel().catch(console.error);
-                                    }
-                                } catch (error) {
-                                    console.error('Error in handleConnect inner try:', error);
-                                    
-                                    // Более детальная обработка ошибок
-                                    let errorMessage = t('err.setupError');
-                                    if (error.message.includes('CRITICAL SECURITY FAILURE')) {
-                                        if (error.message.includes('ECDH public key structure')) {
-                                            errorMessage = t('err.responseNoKey');
-                                        } else if (error.message.includes('ECDSA public key structure')) {
-                                            errorMessage = t('err.responseNoSignKey');
-                                        } else {
-                                            errorMessage = t('err.securityValidation');
-                                        }
-                                    } else if (error.message.includes('too old') || error.message.includes('replay')) {
-                                        errorMessage = t('err.responseOutdated');
-                                    } else if (error.message.includes('MITM') || error.message.includes('signature')) {
-                                        errorMessage = t('err.securityBreach');
-                                    } else if (error.message.includes('Invalid') || error.message.includes('format')) {
-                                        errorMessage = t('err.responseFormat');
-                                    } else {
-                                        errorMessage = ` ${error.message}`;
-                                    }
-                                    
-                                    setMessages(prev => [...prev, { 
-                                        message: errorMessage, 
-                                        type: 'system',
-                                        id: Date.now(),
-                                        timestamp: Date.now(),
-                                        showRetryButton: true
-                                    }]);
-
-                                    if (!error.message.includes('too old') && !error.message.includes('replay')) {
-                                        setPendingSession(null);
-                                        setSessionTimeLeft(0);
-                                    }
-
-                                    setConnectionStatus('failed');
-                                    
-                                } 
-                        } catch (error) {
-                            console.error('Error in handleConnect outer try:', error);
-
-                            let errorMessage = t('err.setupError');
-                            if (error.message.includes('CRITICAL SECURITY FAILURE')) {
-                                if (error.message.includes('ECDH public key structure')) {
-                                    errorMessage = t('err.responseNoKey');
-                                } else if (error.message.includes('ECDSA public key structure')) {
-                                    errorMessage = t('err.responseNoSignKey');
-                                } else {
-                                    errorMessage = t('err.securityValidation');
-                                }
-                            } else if (error.message.includes('too old') || error.message.includes('replay')) {
-                                errorMessage = t('err.responseOutdated');
-                            } else if (error.message.includes('MITM') || error.message.includes('signature')) {
-                                errorMessage = t('err.securityBreach');
-                            } else if (error.message.includes('Invalid') || error.message.includes('format')) {
-                                errorMessage = t('err.responseFormat');
-                            } else {
-                                errorMessage = `${error.message}`;
-                            }
-                            
-                            setMessages(prev => [...prev, { 
-                                message: errorMessage, 
-                                type: 'system',
-                                id: Date.now(),
-                                timestamp: Date.now(),
-                                showRetryButton: true
-                            }]);
-
-                            if (!error.message.includes('too old') && !error.message.includes('replay')) {
-                                setPendingSession(null);
-                                setSessionTimeLeft(0);
-                            }
-
-                            setConnectionStatus('failed');
-                        }
-                    };
-        
                     const handleVerifyConnection = async (userCode, isValid = true) => {
                         if (isValid) {
                             webrtcManagerRef.current.confirmVerification(userCode);
@@ -7138,8 +6234,6 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                         return;
                                     }
                                     
-                                    console.log('QR Code scanned:', decodedText);
-                                    console.log('Current buffer state:', qrChunksBufferRef.current);
                                     
                                     handleQRScan(decodedText).then((success) => {
                                         console.log('QR scan result:', success);
@@ -7227,7 +6321,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     // the rail only shows up after the first secure channel is actually established.
                     // A group also brings the rail up: it is built out of verified sessions, so
                     // by the time one exists the single-column setup screen is behind us.
-                    const showSidebar = sessionsState.order.length > 1 || groupsState.order.length > 0 || sessionsState.order.some((id) => {
+                    const showSidebar = sb3Contacts.length > 0 || sessionsState.order.length > 1 || groupsState.order.length > 0 || sessionsState.order.some((id) => {
                         const s = sessionsState.sessions[id];
                         return s && s.sas && s.sas.isVerified;
                     });
@@ -7321,11 +6415,24 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             onToggleCollapse: () => setSidebarCollapsed(v => !v),
                             // Picking a 1:1 chat drops the group out of the foreground, and
                             // vice versa — one conversation is on screen at a time.
-                            onSelect: (id) => { groupsDispatch({ type: GA.SET_ACTIVE_GROUP, id: null }); handleSelectSession(id); },
+                            onSelect: (id) => { groupsDispatch({ type: GA.SET_ACTIVE_GROUP, id: null });
+                                const link = verifiedChats.links.get(id);
+                                if (link) {
+                                    setSidebarDrawerOpen(false);
+                                    link.show();
+                                    return;
+                                }
+                                handleSelectSession(id);
+                            },
                             onSelectGroup: handleSelectGroup,
                             onNewChat: handleNewChat,
                             onNewGroup: () => { setShowCreateGroup(true); setSidebarDrawerOpen(false); },
-                            onRename: handleRenameSession,
+                            onRename:(id,name)=>{
+                                const chat=verifiedChats.links.get(id);
+                                if(!chat)return handleRenameSession(id,name);
+                                if(name.trim())chat.name=name.trim().slice(0,32);
+                                setSb3Contacts(verifiedChats.candidates());
+                            },
                             onCloseDrawer: () => setSidebarDrawerOpen(false),
                             myStatus: myStatus,
                             onSetStatus: setMyStatus
@@ -7333,16 +6440,20 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         // ---- Group dialogs ----
                         showCreateGroup && React.createElement(CreateGroupModal, {
                             key: 'create-group',
-                            candidates: groupCandidates,
+                            requiredId: typeof showCreateGroup === 'string' ? showCreateGroup : null,
+                            candidates: groupCandidates.map(c => ({...c, mono: monoInitials(c.name)})),
                             relayOnly: relayOnlyMode,
                             onCreate: handleCreateGroup,
-                            onCancel: () => setShowCreateGroup(false)
+                            onCancel: () => {
+                                setShowCreateGroup(false);
+                                verifiedChats.links.get(showCreateGroup)?.show();
+                            }
                         }),
                         pendingInvite && React.createElement(GroupInviteModal, {
                             key: 'group-invite',
                             invite: {
                                 name: pendingInvite.name,
-                                fromLabel: sessionsState.sessions[pendingInvite.sessionId]?.peerLabel || 'A verified contact'
+                                fromLabel: verifiedChats.links.get(pendingInvite.sessionId)?.name || 'A verified contact'
                             },
                             onAccept: handleAcceptInvite,
                             onDecline: () => setPendingInvite(null)
@@ -7421,7 +6532,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             onAddMembers: () => setShowAddMembers(true),
                             isAdmin: activeGroup.isAdmin,
                             scrollRef: groupScrollRef,
-                            onStartCall: handleStartGroupCall,
+                            onStartCall: null, // SB3 group links carry authenticated text only.
                             callActive: !!groupCallState[activeGroup.id],
                             // The overlay renders nothing when there is no call, and a
                             // dismissed ring is treated as no call for this device only —
@@ -7491,7 +6602,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                 : React.createElement(EnhancedConnectionSetup, {
                                     onCreateOffer: handleCreateOffer,
                                     onCreateAnswer: handleCreateAnswer,
-                                    onConnect: handleConnect,
+                                    onConnect: () => {},
                                     onClearData: handleClearData,
                                     onVerifyConnection: handleVerifyConnection,
                                     connectionStatus: connectionStatus,

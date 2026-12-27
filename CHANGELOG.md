@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.10.0 — SB3 comes to web chats and groups
+
+Both browsers now need a fresh SB3 invitation. Compare the seven digits together before you confirm. If one person still has an older version open, reload both pages and start again.
+
+To make a group, open your first verified chat and choose **Add participant**. A count of **2/2** means both other clients accepted the message. It does not tell you who read it.
+
+Files and one-to-one calls are available in the verified chat. Voice calls require SFrame support at both ends. Video calls use DTLS-SRTP. Group calls are unavailable in SB3.
+
 ## v6.9.1 — More reliable connections after updates
 
 We fixed a connection issue that could send the web app to an old TURN service when its network settings failed to load. The installed app now picks up fresh settings without interrupting an open chat.

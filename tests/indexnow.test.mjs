@@ -32,3 +32,9 @@ test('submit one public batch and surface rate limits',async()=>{
     });
     await assert.rejects(notify([doc],key,async()=>({status:429})),/429/);
 });
+test('check internal destinations, including relative locale links and the unlisted preview',()=>{
+    const base='<title>Guide</title><link rel="canonical" href="'+guide+'">';
+    const page=href=>verifyPage(guide,base+'<a href="'+href+'">Test</a>',after);
+    for(const href of ['/uk/audio-lab/chat/','../he/','/changelog']) assert.throws(()=>page(href),/Unknown internal link/);
+    for(const href of ['/docs/#faq','/audio-lab/chat/','https://example.org/']) page(href);
+});

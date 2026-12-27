@@ -1,6 +1,6 @@
 {
   "name": "securebit-chat",
-  "version": "6.9.1",
+  "version": "6.10.0",
   "description": "Secure P2P Communication Application with End-to-End Encryption",
   "main": "index.html",
   "scripts": {
@@ -10,7 +10,8 @@
     "test:indexnow": "node --test tests/indexnow.test.mjs",
     "build": "npm run build:i18n && npm run build:docs && npm run build:js && npm run build:css && npm run post-build",
     "build:css": "npx tailwindcss -i src/styles/tw-input.css -o assets/tailwind.css --minify --content \"./index.html,./src/**/*.jsx,./src/**/*.js\" && node scripts/build-css.js",
-    "test:protected-audio": "node tests/relay-issuer.test.mjs && node tests/audio-lab/cloudflare-turn.test.mjs && node tests/audio-lab/sframe.test.mjs && node tests/audio-lab/hybrid.test.mjs && node tests/product-build.test.cjs && node tests/product-audio.cjs",
+    "test:pq-messages": "node tests/pq-hybrid-handshake.test.mjs && node tests/product-pq-messages.cjs",
+    "test:protected-audio": "node tests/media-ice.test.mjs && node tests/relay-issuer.test.mjs && node tests/audio-lab/cloudflare-turn.test.mjs && node tests/audio-lab/sframe.test.mjs && node tests/audio-lab/hybrid.test.mjs && node tests/product-build.test.cjs && node tests/product-audio.cjs",
     "build:protected-audio": "node scripts/build-protected-audio.cjs",
     "build:js": "npx esbuild src/network/sframe/worker.mjs --bundle --format=esm --outfile=dist/sframe-worker.js --minify && npx esbuild src/app.jsx --bundle --format=esm --outfile=dist/app.js --minify --sourcemap && npx esbuild src/scripts/app-boot.js --bundle --format=esm --outfile=dist/app-boot.js --minify --sourcemap && npx esbuild src/scripts/qr-local.js --bundle --format=esm --outfile=dist/qr-local.js --minify --sourcemap",
     "build:i18n": "node scripts/build-i18n.js",

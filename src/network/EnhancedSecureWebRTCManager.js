@@ -1,3 +1,4 @@
+import { PQ_REQUIRED_KEY, readPqRequired, writePqRequired } from './pqPreference.js';
 import { prepareHostedIce } from './turnCredentials.js';
 import { audioPrefix, createAudioCall, verifiedAudio } from './sframe/audioCall.js';
 // Import EnhancedSecureFileTransfer
@@ -296,21 +297,9 @@ class EnhancedSecureWebRTCManager {
     // offers it is simply answered classically.
     static PQ_KEM_ENABLED = true;
 
-    // localStorage key for "refuse sessions without post-quantum protection".
-    // Off by default while older clients are still in circulation.
-    static PQ_REQUIRED_PREF_KEY = 'securebit.requirePostQuantum';
-
-    static isPostQuantumRequired() {
-        try { return localStorage.getItem(EnhancedSecureWebRTCManager.PQ_REQUIRED_PREF_KEY) === '1'; }
-        catch (_) { return false; }
-    }
-
-    static setPostQuantumRequired(on) {
-        try {
-            if (on) localStorage.setItem(EnhancedSecureWebRTCManager.PQ_REQUIRED_PREF_KEY, '1');
-            else localStorage.removeItem(EnhancedSecureWebRTCManager.PQ_REQUIRED_PREF_KEY);
-        } catch (_) { /* storage unavailable: the setting just does not persist */ }
-    }
+    static PQ_REQUIRED_PREF_KEY = PQ_REQUIRED_KEY;
+    static isPostQuantumRequired() { return readPqRequired(); }
+    static setPostQuantumRequired(on) { writePqRequired(on); }
 
     static PROTOCOL_VERSION = '4.1';
     // Double Ratchet wire version. Bump only on an incompatible ratchet change;
@@ -4125,12 +4114,13 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
         }
         
         this.isVerified = verified;
-        this._mutualAudioSas = verified && verificationMethod === 'MUTUAL_SAS_CONFIRMED' &&
+        this._mutualAudioSas = verified && this._sb3 && verificationMethod === 'MUTUAL_SAS_CONFIRMED'
+            ? this._sb3 : verified && verificationMethod === 'MUTUAL_SAS_CONFIRMED' &&
             this._localAudioSas === this._sbq2 ? this._sbq2 : null;
         if (!verified) this._protectedAudio?.end(false);
         // The ratchet responder has no sending chain until the first encrypted
         // frame. Prime it only after mutual SAS, never with static message keys.
-        if (this._config?.webrtc?.sframeAudio && this._mutualAudioSas && verifiedAudio(this)) {
+        if (!this._sb3 && this._config?.webrtc?.sframeAudio && this._mutualAudioSas && verifiedAudio(this)) {
             this._sendAudioControl(this._ratchet, {type:'ready', data:{}}).catch(() => {});
         }
         
@@ -4762,12 +4752,14 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
                 `handshake format cannot change mid-session (${this._handshakeMode} -> ${mode})`
             );
         }
+        if (mode !== 'sbq2' && readPqRequired()) throw Error('ML-KEM is required. Please update both clients.');
         this._handshakeMode = mode;
     }
 
     _sbq2State() {
         if (!this._sbq2) {
             this._sbq2 = {
+                requirePq: readPqRequired(),
                 role: null,              // KX_ROLE.OFFER | KX_ROLE.ANSWER
                 localDescriptor: null,   // Uint8Array, our descriptor verbatim
                 remoteDescriptor: null,  // Uint8Array, peer's descriptor verbatim
@@ -5000,7 +4992,7 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
                 st.pq = !!(peerEk && st.kemPair);
                 if (!st.pq) {
                     if (st.kemPair) { wipePqSecret(st.kemPair.decapsulationKey); st.kemPair = null; }
-                    if (EnhancedSecureWebRTCManager.isPostQuantumRequired()) {
+                    if (st.requirePq || EnhancedSecureWebRTCManager.isPostQuantumRequired()) {
                         this._sbq2Abort('pq_required',
                             'The other app does not support post-quantum encryption, and your settings require it. Ask them to update, or turn the requirement off.');
                         return;
@@ -7949,7 +7941,7 @@ async processOrderedPackets() {
             });
 
             this._secureLog('debug', '🔧 Sending system message', { type: messageData.type });
-            this.dataChannel.send(systemMessage);
+            await this.dataChannel.send(systemMessage);
             return true;
         } catch (error) {
             this._secureLog('error', '❌ Failed to send system message:', { errorType: error?.constructor?.name || 'Unknown' });
@@ -8884,6 +8876,13 @@ async processMessage(data) {
         });
     }
 
+    async prepareSb3Ice(requireRelay = false) {
+        await prepareHostedIce(this._config.webrtc.iceServers);
+        const config = this._buildPeerConnectionConfig();
+        if (requireRelay) config.iceTransportPolicy = 'relay';
+        return config;
+    }
+
     _buildPeerConnectionConfig() {
         const relayOnly = this._isRelayOnlyMode();
         const config = {
@@ -9487,6 +9486,13 @@ async processMessage(data) {
         }
     }
     async _sendAudioControl(ratchet, packet, guard) {
+        if (this._handshakeMode === 'sb3') {
+            try {
+                guard?.();
+                if (!verifiedAudio(this) || this._sb3 !== ratchet) throw Error('SB3 audio unavailable');
+                return await this.sendSb3Audio(packet);
+            } finally { packet.data?.key?.fill(0); }
+        }
         const channel = this.dataChannel;
         await ratchetOperation(this, ratchet, async r => {
             guard?.();
@@ -11896,6 +11902,9 @@ async processMessage(data) {
         if (offerData && typeof offerData.sbq2 === 'string') {
             return this._createSbq2Answer(offerData);
         }
+        if (this._handshakeMode === 'sbq2' || readPqRequired()) {
+            throw Error('This connection requires an SBQ2 invitation and response. Please update both clients.');
+        }
         return this._withMutex('connectionOperation', async (operationId) => {
             this._secureLog('info', 'Creating secure answer with mutex', {
                 operationId: operationId,
@@ -12813,6 +12822,9 @@ async processMessage(data) {
     async handleSecureAnswer(answerData) {
         if (answerData && typeof answerData.sbq2 === 'string') {
             return this._handleSbq2Answer(answerData);
+        }
+        if (this._handshakeMode === 'sbq2' || readPqRequired()) {
+            throw Error('This connection requires an SBQ2 invitation and response. Please update both clients.');
         }
         try {
 
@@ -13737,6 +13749,10 @@ async processMessage(data) {
             
             try {
                 //   Accept strings and objects; stringify objects
+                if (this._handshakeMode === 'sb3') {
+                    if (!this._sb3 || message.type !== 'message') throw Error('SB3 message unavailable');
+                    return await this.sendSb3Text(message);
+                }
                 const textToSend = typeof validation.sanitizedData === 'string' ? validation.sanitizedData : JSON.stringify(validation.sanitizedData);
                 const sanitizedMessage = window.EnhancedSecureCryptoUtils.sanitizeMessage(textToSend);
                 const messageId = `msg_${Date.now()}_${this.messageCounter++}`;
@@ -15749,7 +15765,7 @@ checkFileTransferReadiness() {
             this._secureLog('warn', '⚠️ startCall ignored — a call is already active');
             return;
         }
-        if (!withVideo && this._config?.webrtc?.sframeAudio && !this._callGroupContext) {
+        if (!withVideo && (this._sb3 || (this._config?.webrtc?.sframeAudio && !this._callGroupContext))) {
             return this._beginProtectedAudio(crypto.randomUUID(), true);
         }
         const callId = (crypto?.randomUUID?.() || String(Date.now()) + Math.random().toString(36).slice(2));

@@ -17,6 +17,7 @@ import { SUPPORTED_LOCALES, currentLocale, languageLinks, rememberLocale, t } fr
 
 const LanguageSwitcher = () => {
     if (SUPPORTED_LOCALES.length < 2) return null;
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/audio-lab/')) return null;
 
     const [open, setOpen] = React.useState(false);
     const rootRef = React.useRef(null);

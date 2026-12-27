@@ -68,6 +68,7 @@ import {
     signMemberOp,
     verifyMemberOp,
     hashBody,
+    receiptPayload,
     signGroupMessage,
     verifyGroupMessage,
     computeGroupSas,
@@ -102,6 +103,7 @@ export const GROUP_FRAMES = Object.freeze({
     COMMIT: 'g_commit',
     REVEAL: 'g_reveal',
     MESSAGE: 'g_msg',
+    RECEIPT: 'g_ack',
     RELAY: 'g_relay',
     LEAVE: 'g_leave',
     // Mesh link establishment. These carry SBQ2 descriptors between two members
@@ -271,6 +273,7 @@ export class GroupSession {
         this.sasConfirmed = false;
 
         this.seq = 0;
+        this.pendingReceipts = new Map();
         /**
          * Sender fingerprint -> Map(seq -> body hash). Does double duty: it
          * absorbs the duplicates that fan-out and relay inevitably produce, and
@@ -404,6 +407,7 @@ export class GroupSession {
         this.sessionToFp.clear();
 
         this.transcript.clear();
+        this.pendingReceipts.clear();
         this._pendingCeremony = [];
         this._pendingKeys.clear();
         this._pendingAdd = null;
@@ -1587,11 +1591,15 @@ export class GroupSession {
         if (!body.trim()) throw new GroupSessionError('empty message', 'empty');
 
         const seq = ++this.seq;
+        const epoch = this.epoch;
         const bodyHash = await hashBody(this.subtle, body);
         const sig = await signGroupMessage(this.subtle, this.identity.keyPair.privateKey, {
-            groupId: this.groupId, epoch: this.epoch, seq, senderFp: this.selfFp, bodyHash,
+            groupId: this.groupId, epoch, seq, senderFp: this.selfFp, bodyHash,
         });
 
+        if (epoch !== this.epoch || !this.sasConfirmed || this.phase !== GROUP_PHASE.READY) {
+            throw new GroupSessionError('group changed during send', 'not_ready');
+        }
         const frame = {
             type: GROUP_FRAMES.MESSAGE,
             gid: this.groupId,
@@ -1602,8 +1610,31 @@ export class GroupSession {
             body,
             sig: toB64(sig),
         };
+        const waiting = new Set(this.members.keys());
+        waiting.delete(this.selfFp);
+        const total = waiting.size;
+        this.pendingReceipts.set(seq, { epoch, bodyHash, waiting, total });
+        if (this.pendingReceipts.size > 512) this.pendingReceipts.delete(this.pendingReceipts.keys().next().value);
+        // Register the row before sending. A nearby peer can reply before fan-out finishes.
+        this._emit('outgoing', { seq, body, total });
         const { delivered, unreachable } = await this._broadcast(frame);
-        return { seq, delivered, total: this.members.size - 1, unreachable };
+        return { seq, delivered, total, unreachable };
+    }
+
+    async _onReceipt(frame) {
+        if (this.phase !== GROUP_PHASE.READY || !this.sasConfirmed || frame.to !== this.selfFp) return;
+        const { seq, epoch, fp } = frame;
+        const pending = this.pendingReceipts.get(seq);
+        if (!pending || epoch !== this.epoch || pending.epoch !== epoch || !pending.waiting.has(fp)) return;
+        const key = this.members.get(fp)?.publicKey;
+        if (!key) return;
+        const payload = receiptPayload({groupId:this.groupId, epoch, seq, senderFp:this.selfFp, bodyHash:pending.bodyHash}, fp);
+        const signature = fromB64(String(frame.sig || ''), { max: GROUP_LIMITS.MAX_SIG_BYTES });
+        const ok = await this.subtle.verify({name:'ECDSA', hash:'SHA-384'}, key, signature, payload);
+        if (!ok || this.epoch !== epoch || !this.sasConfirmed || this.pendingReceipts.get(seq) !== pending) return;
+        if (!pending.waiting.delete(fp)) return;
+        if (!pending.waiting.size) this.pendingReceipts.delete(seq);
+        this._emit('receipt', {seq, confirmed:pending.total - pending.waiting.size});
     }
 
     async _onMessage(frame, { relayed = false } = {}) {
@@ -1661,6 +1692,17 @@ export class GroupSession {
             // in a position to notice that is still happening.
             relayed,
         });
+        if (this.phase !== GROUP_PHASE.READY || !this.sasConfirmed || epoch !== this.epoch) return;
+        // A failed return route leaves delivery unconfirmed. Never undo the accepted text.
+        try {
+            const payload = receiptPayload({groupId:this.groupId, epoch, seq, senderFp, bodyHash}, this.selfFp);
+            const sig = await this.subtle.sign({name:'ECDSA', hash:'SHA-384'}, this.identity.keyPair.privateKey, payload);
+            if (epoch !== this.epoch || !this.sasConfirmed || this.phase !== GROUP_PHASE.READY) return;
+            await this._sendTo(senderFp, {
+                type: GROUP_FRAMES.RECEIPT, gid:this.groupId, epoch, seq,
+                fp:this.selfFp, to:senderFp, sig:toB64(new Uint8Array(sig)),
+            });
+        } catch { /* no receipt on a closed route */ }
     }
 
     // -----------------------------------------------------------------------
@@ -1953,6 +1995,8 @@ export class GroupSession {
                 return this._onCommit(frame);
             case GROUP_FRAMES.REVEAL:
                 return this._onReveal(frame);
+            case GROUP_FRAMES.RECEIPT:
+                return this._onReceipt(frame);
             case GROUP_FRAMES.MESSAGE:
                 return this._onMessage(frame, { relayed });
             case GROUP_FRAMES.LEAVE:

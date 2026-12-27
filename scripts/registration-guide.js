@@ -8,7 +8,7 @@ function previews(ui) {
     return [
         label('intro.createCta', true) + invitation,
         label('intro.joinTitle') + invitation + label('intro.connect', true),
-        field(esc(ui['flow.sendTheResponse'])) + label('sas.makeSure')
+        field(esc(ui['handshake.sendAnswerTitle'])) + label('sas.makeSure')
     ];
 }
 

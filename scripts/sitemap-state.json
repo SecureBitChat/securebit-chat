@@ -1,87 +1,87 @@
 {
   "https://securebit.chat/": {
-    "digest": "1dacd87e0a3f1b0b3e177437768974a14feac946868f10e5555cff24595b9afb",
-    "date": "2026-12-16"
+    "digest": "f3db3e1063db8fedf77adbc31e581d43288a2426e9fd14444cad662a56d644b2",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/": {
-    "digest": "13de50301b32413591bca923d8bebaf1404a54285655fc999346f189d518cf9c",
-    "date": "2026-12-16"
+    "digest": "7a99ccb4e0881c95a624c2da18ee361ec8c51b79a47d53bdd4988fdcc9be052a",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/": {
-    "digest": "20d68e217b7df73550c01a8f22c41feae73959a8a9122fb2df4a091dac7a58e0",
-    "date": "2026-12-16"
+    "digest": "76a4a4e3997c5252f32a05d3bee418e27a46d2d9d47ac6cee91423fbed317dfc",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/": {
-    "digest": "81a685369d3f0170ab79c68332f4c2242472b30ee1244196a9949894c156d07e",
-    "date": "2026-12-16"
+    "digest": "fcd1f8bb0b04dcf31916aa37c438d133b7ba9a0e7096158f3963d5ea42c96b54",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/": {
-    "digest": "c05e4fa64009411dc4f3ac01909ebdd0bf8bfcbc2030d6c826de2a186f05ea2c",
-    "date": "2026-12-16"
+    "digest": "78f3d98ebb9bac0971a45a55f6d8f5741e3bacc5be37fa7df8f55f354993fc7f",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/": {
-    "digest": "90baf1e35bf3ed12d4cbeb7f0596f9e4ab3f9e44d7755036ba08532c150d3dc7",
-    "date": "2026-12-16"
+    "digest": "14ae6cd19b2c476c800ec80b45f51f99e3944e143e1359a6aa3536644066a9f5",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/": {
-    "digest": "231e5852ac363bf8db6d06afc6cc9f38be8dd082644229ca2dddb369c9f194c8",
-    "date": "2026-12-16"
+    "digest": "d92fabe3c5dd6cd50a08755e704346e1fb4f42f82d9af49d5808cdacc353ecaa",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/": {
-    "digest": "ab2f0ac36350045955aabd75c837f2b69c27a5f84c3dc579a678216a4846866f",
-    "date": "2026-12-16"
+    "digest": "fa11ac37d741c3ed41f59603535105033eb70d4dd3fb40d15517f617d2a50ccb",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/": {
-    "digest": "4a15a3ba23df3c8a868f8093c4e94b6509e4ca3d4a2267d160cb8d61c7d6dd76",
-    "date": "2026-12-16"
+    "digest": "2c0285f0b6b5fc44a4687b651f49caa7bba0228f7b6461202df48180626c3904",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/": {
-    "digest": "ce45d6258a934acf33e5a8fd2a4c66b7ec0df149f61bf9f44b83d6259641e155",
-    "date": "2026-12-16"
+    "digest": "f559323c68e599392eee6c266530720d78f0500ac18dc33d30bf4da664469e5d",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/": {
-    "digest": "78ea0eda4443eb4c37d11e88bb1a180e740d87baae1aa0fa01063d3141db6f66",
-    "date": "2026-12-16"
+    "digest": "93f6b365f8f3bda8c305f2529e799143524c8a65bc70bd03cd19adfb88b1c16e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/": {
-    "digest": "5250fac85f5a3cb3dc551caf0b5a25cfd34ed6e4869adedeffe32c15b3c55877",
-    "date": "2026-12-16"
+    "digest": "9c4fc92cddb2dd8ece2146eaf0cefd4215aac64e8d251de7e270dc0f965b19fa",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/": {
-    "digest": "50f810f87ca4767615dbe26c76efd94d71fc046a1de70886e3c011aa360e309e",
-    "date": "2026-12-16"
+    "digest": "a8f38da24e45ae537bd9035e5c1aa41ba851ff9ec93150f79a7581ca55b4f10a",
+    "date": "2026-12-27"
   },
   "/docs/": {
-    "digest": "9e3bee3c3b87da705e22ef97095bd8f9a8acdb7a2dbc4f77b3d14eaa88612b9e",
-    "date": "2026-12-15"
+    "digest": "ef9e569b46bbe45c16c1b77ae1a5cd61b51ff1df8b84d586372b9fd25bd8de00",
+    "date": "2026-12-27"
   },
   "/docs/faq/": {
-    "digest": "3bdb976337655c5c4a71cc02716bd41912eb93266574c9fb456bea5f02a5a4f6",
-    "date": "2026-12-18"
+    "digest": "c874b45309ad266af318b9c84056a0a4c4ff898b0bc27933a1c59a05a72385f2",
+    "date": "2026-12-27"
   },
   "/docs/architecture/": {
-    "digest": "13e4033a0adf64b9dce1d01b0093530ed2a5ccc892b72a5abf7e4e7dcb2b39c0",
-    "date": "2026-12-18"
+    "digest": "b2e6ae457e8333563163056a6e81ce605074973d05c0d9c1ab64451e45184fa4",
+    "date": "2026-12-27"
   },
   "/docs/cryptography/": {
-    "digest": "7da039d08553bc7e1e9f233b9db7639675e52ce180baad4b90ec3fb6f6156afb",
-    "date": "2026-12-24"
+    "digest": "e20d526220a7f087a48fb7f80afbaca17a5b2e5f331adb2406f7446f8d700512",
+    "date": "2026-12-27"
   },
   "/docs/descriptor-sbq2/": {
-    "digest": "d8055776e4613454f3e5a3ac8f5b143350740d4e88f907f2355ee8889798a30f",
-    "date": "2026-12-15"
+    "digest": "95c4ddc5eaa9d17b49f0d39a1b20e3d1fdf3cbe0fdd236effd23fc19e29c6f2c",
+    "date": "2026-12-27"
   },
   "/docs/configuration/": {
-    "digest": "38928d92c875b34bb5552ffc84be7356ced465632eaf429d250ad1e76e28e5db",
-    "date": "2026-12-24"
+    "digest": "329163d94ee8544fb8cd57c684e3f059c534182107f95b9af0e9e643281dba8f",
+    "date": "2026-12-27"
   },
   "/docs/calls/": {
-    "digest": "b6ac0d56793d5e94a7d327cb506bfbb691b33237621a4bf52763692303fb0ace",
-    "date": "2026-12-24"
+    "digest": "744b2893a41d81e8fa166a7517171f1533c7b06e2747f6ef60c0151cbe8eac12",
+    "date": "2026-12-27"
   },
   "/docs/api/": {
-    "digest": "609ea7edc073a8b67a2abb3c061a6333eb81fd2ad767563cc99c6c52072f2c69",
-    "date": "2026-12-18"
+    "digest": "6f579a60c3843e3eea89551577174e2acef9bd328d147c38f073afb799b5d028",
+    "date": "2026-12-27"
   },
   "/docs/contributing/": {
     "digest": "19975ee1111c1f8b9dae3b74dd2beb4bb783da43759ba03a106ff4c2d613ce3e",
@@ -91,472 +91,476 @@
     "digest": "9176b018fcb9f6373367b00a5fdc07b8fd78209759e5d7f77f3d67ab1540f0d8",
     "date": "2026-12-15"
   },
+  "/docs/changelog/": {
+    "digest": "9a934a9ee8689f7d3a5fd101325dbe0b2f4964edeea3d106df8d1ebae3552e42",
+    "date": "2026-12-27"
+  },
   "https://securebit.chat/encrypted-file-transfer/": {
-    "digest": "c92eba312eca76e0008f0124dce00572e5e2271270579f073615903b9ef5c8e6",
-    "date": "2026-12-24"
+    "digest": "57d220b7eef32694333924e203c60881fb00fbbbdd7ec590bb493af835a98729",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/p2p-chat/": {
-    "digest": "aaf5bca7651577f791764228700bbb40c5f29a6c00d147b106d9a65ac1a5410f",
-    "date": "2026-12-24"
+    "digest": "c3919a119c832988cf9de7a2771fa20b4cabad3e47522f2bec42e1589b211f49",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/chat-without-registration/": {
-    "digest": "a5aebf5892ca72dd4439c38e322da4118f365cd2aa19dbb7b1160b4948e5adc5",
-    "date": "2026-12-24"
+    "digest": "ae277b5bf66f9105074bbb0b5f378a75bb012b7ae56999b6ab2704f317923084",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/chat-without-phone-number/": {
-    "digest": "cb4b17954a7cabff10a011456bd5be3af4c47f2b95a1a7bf4d3c381ab7cac4ca",
-    "date": "2026-12-24"
+    "digest": "e81b2841bd83fbc256163b772498f66d76fd6afda94961e4a64782348cb99c80",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/video-call-without-registration/": {
-    "digest": "c70bd1d26c2b3375ab86752dc0251b74d2db5405faa5fc8567825810bdc024a0",
-    "date": "2026-12-24"
+    "digest": "cd6dfd97fdce28ec400c0667f5de4ea5952f34568b1cdd38e8a59998a19bc99a",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/encrypted-chat/": {
-    "digest": "8c713036f6d2428bbc6e18c04748e042bf16257b714db103bc6865f2faa57c7a",
-    "date": "2026-12-24"
+    "digest": "6d647b68c69a05a2ac749d08891642817082a5eea597a615a2b7ddf25f977d87",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/securebit-vs-signal/": {
-    "digest": "fa3100f47e89955545935a58ef688b0b7860c30184e54b698ee9a97eb3e0d09f",
-    "date": "2026-12-24"
+    "digest": "882c7e916fc06408f4815cc0934e5a7f4e6085ed79e8f1459113261c34978cf5",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/securebit-vs-telegram/": {
-    "digest": "3485c2d6bc6d6d0810cd3c5e6fa74e118d22d3a74a063fad4321e268553c385b",
-    "date": "2026-12-24"
+    "digest": "957e674a90c815429e7f3a053cb2b6d88b64824fb946cf24a4c509e483e6bebb",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/securebit-vs-whatsapp/": {
-    "digest": "66debfa8ed5c919cdd0c41b24125cfd53c1ab62f30f48e75740adb195c34b713",
-    "date": "2026-12-24"
+    "digest": "917765c596290a845d4e7f5ade64f98dac7296019a15ebed60dd083bbfb2b259",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/encrypted-file-transfer/": {
-    "digest": "04a692a356a72f40f48591b4d5ddf4121a0f3e03b3e7f1fc326a613a3cb91ffb",
-    "date": "2026-12-24"
+    "digest": "3c4ed76270a1099e79120f359269f541881eef8a676cf3bfd51453a0c50b4057",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/p2p-chat/": {
-    "digest": "a80617917f5e099569acf67f254c7a534f00488f36e7e5a2bb052c390e1cbada",
-    "date": "2026-12-24"
+    "digest": "fcf82632a33a7027701eaa4d655634c9832d2997b50d2c8c54fa5b2889c00a09",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/chat-without-registration/": {
-    "digest": "b8a0155ec1e487a462bd7b14dead9e3382334adb4ba47dd61581821451fd5d38",
-    "date": "2026-12-24"
+    "digest": "942a898bd05bee8bc9ae78113d96011d6916a56a2f99627b8f5e5e9c45245af8",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/chat-without-phone-number/": {
-    "digest": "a268bf1bc2d555927ef88b32e4e4d3826caf7b29e252a64fb6f58fad56a155ad",
-    "date": "2026-12-24"
+    "digest": "fb5c8e66d6569221d6c3910ae98983e63b1d1eb076313900a0c1b146cf94ce47",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/video-call-without-registration/": {
-    "digest": "fce96942a19eb2e15eb93149db18bed540c9f88e7c047896520156ad302919f1",
-    "date": "2026-12-24"
+    "digest": "9325d55dc378840a45482f6ed7b5af9e4e6c006b9c3956b25f577c39beb30c08",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/encrypted-chat/": {
-    "digest": "3ff2a54ae1d16fb9168ce75b145637fc02cca58b4ec52177ecb2d628a492bbd3",
-    "date": "2026-12-24"
+    "digest": "3f59e2918e01af36bfcf194eb5f1cd7557d811878236b41f9e44baac0ccb272d",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/securebit-vs-signal/": {
-    "digest": "7d5bcd663bf9dbb1186eaf9f7d9d3bc6118ffd696d53bbc15f7b2efa108b3488",
-    "date": "2026-12-24"
+    "digest": "55fde32b7d14cf141c9dbb0c01563ef4d1f4d44eaf90fb2e3afb3051ec3f4847",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/securebit-vs-telegram/": {
-    "digest": "b507c26d301ae564af8bc71215fe61f257ca81d611d720cb2984b6b3810b676d",
-    "date": "2026-12-24"
+    "digest": "565250e1815161f73556a1dbf6268bf9661b280de9029a1df496f1c0fd631eb7",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/de/securebit-vs-whatsapp/": {
-    "digest": "f2db7b42ee9a352bd56a409a5b694f6470cf40f0e22fbd3d71375e9ece1685ed",
-    "date": "2026-12-24"
+    "digest": "53aef807cb7241d3920608ddf16034f194f755f7144af9b3ede188319fa19613",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/encrypted-file-transfer/": {
-    "digest": "1e2e91c9956bfe2d84863fe263b219f3aefe89a8eb302171cb1c30610a42a2a8",
-    "date": "2026-12-24"
+    "digest": "cde5eb0a3edb6e927c82088bbc1316edab846d5906442552ba8227a6c3c4fa8e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/p2p-chat/": {
-    "digest": "6dab4378e38e1878bbcd723f3cd343c0d1d99070116ec61a23e1091ec171a670",
-    "date": "2026-12-24"
+    "digest": "26eadf864ea88f47496854722dd7361a1ae2b671b790ab42c7632d6ea5b0bb32",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/chat-without-registration/": {
-    "digest": "ee8a6fbc94ecce0ee68599c76750b633afc5b07e3e2dd6f206c15d1151c21da0",
-    "date": "2026-12-24"
+    "digest": "c5a0f75385a6c2d66f7a5e9efd50a537c73cd00f09509b473bf04874df3d1e36",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/chat-without-phone-number/": {
-    "digest": "4159527e8a8768e3c327dc94bd84b00ac2d1c1c69820901c764ca8dc26418e09",
-    "date": "2026-12-24"
+    "digest": "fbda4d87f30c0dc09080cb673de2878743a28dc6e3ac45e0d44f5e3df600bd6e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/video-call-without-registration/": {
-    "digest": "eae4cde84e4a3534365e9f65103fbe115ddd5534516000bcf409e6dd85545e61",
-    "date": "2026-12-24"
+    "digest": "8d1e5f2d1e66c035cd766f115925077edcb3124413d11408fdde13c5ce01a8b5",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/encrypted-chat/": {
-    "digest": "6eef61c3568f9ae32d7ae7343b0d8dca1d70dd4b88aee920619c8a9ddb23ba16",
-    "date": "2026-12-24"
+    "digest": "dd13a8b32469c6076698bb8d37b68d48917601aa148d87b870495f0d050356eb",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/securebit-vs-signal/": {
-    "digest": "280f9293dfb2fdf3521a83a426eb46fae855522e6cd4b428149d944cdcd2c919",
-    "date": "2026-12-24"
+    "digest": "0f0d2de616cf94390e91f68aaab1d1f9efaed15e01f5d61c5ce694f16700863d",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/securebit-vs-telegram/": {
-    "digest": "3d0fe8a4429c1854469a109894295e5cd63c7c8c7e098ba3f63cb2d68b191c35",
-    "date": "2026-12-24"
+    "digest": "4ad51c491bd116be913396baf4865c23afc49ea3c943089e77ff6cdc57e7b5b8",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fr/securebit-vs-whatsapp/": {
-    "digest": "b52bd47569c142f9c06b968859e2d53ed2cd05d2e98a18f0306e0fabbca3c863",
-    "date": "2026-12-24"
+    "digest": "00958f658d7c11685cd2a971abb8247b88ac8e48e234c646af731568fd1cef5e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/encrypted-file-transfer/": {
-    "digest": "41d896c9d490053a8c67b44ddfd3e2435388f2c1d72d367d72bb608faf51d287",
-    "date": "2026-12-24"
+    "digest": "09c76c28f57f526b2778bf3ee3d176426c69385b65b9be01fc8b2005c9e44e94",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/p2p-chat/": {
-    "digest": "21f384a5e3c7249e9be6aa91a3331d64af92c6d14eded0938b48511a082275a2",
-    "date": "2026-12-24"
+    "digest": "09e13e3b26227c260a07ec6f019b304e1da9f1c98f459fb62d760992f7ebe906",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/chat-without-registration/": {
-    "digest": "dd81d511385aef5445183bd3748fd436fdc4e637cfbb26d4f48da1f3cd83f755",
-    "date": "2026-12-24"
+    "digest": "81080c51ead9f5a6b91ac03e324ca40b3290b3960e0bcaea176bd2a5cc4717fd",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/chat-without-phone-number/": {
-    "digest": "0005d7a097f99f9dc8d8c34c8f81042ab291e0b493a868e5314cbde8dc84dc7d",
-    "date": "2026-12-24"
+    "digest": "2038365cee15f2f64206881a7748a7bfd33608960ec5d851a0ecbaecdc845d30",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/video-call-without-registration/": {
-    "digest": "58e3fea8e5b9635daf011a905d2c19f3b3642e75f276c089a83456e77111d919",
-    "date": "2026-12-24"
+    "digest": "75362ff9c781ee8ebd32aed9855e50f7aef5ee55dfa2392f2b40305f424184c7",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/encrypted-chat/": {
-    "digest": "220265b01faadb29f295996a0280622fecbf83a361119a1e8466b7a5ae3b12dd",
-    "date": "2026-12-24"
+    "digest": "51d264c4b890b503451eded7714868d66cfe82f9bdaa3b105c0ca3c5af00ec23",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/securebit-vs-signal/": {
-    "digest": "e905db3884d53d5f685af7cae3994fe63a4c331c9adaad120c77063dce890f80",
-    "date": "2026-12-24"
+    "digest": "8b23f5cd1923b7812d603e0cfc216b80277e4a86325cadee43a161294d6728d6",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/securebit-vs-telegram/": {
-    "digest": "3a92d77f8e3a0c217ad51fd899f90b122def85c4dab56b3926342bc37deec5aa",
-    "date": "2026-12-24"
+    "digest": "6554605f780d7967a511e3437338998489b1c27bd24ccae7e75a0c36a2823b72",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/es/securebit-vs-whatsapp/": {
-    "digest": "7a4edbf8121eb2d077c56fb088c00e8df439ceadb778adf680c7bebc9a53ffe7",
-    "date": "2026-12-24"
+    "digest": "d4ab6feed9f7c4ea27f15d6d60da0ec6edc17af9d2ec5b84764d37a0d178224e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/encrypted-file-transfer/": {
-    "digest": "7597e13256772edc8f66419ee4df2f22c95170d0caf6349d95fe9ec4e3caf0e8",
-    "date": "2026-12-24"
+    "digest": "0312989d3c65b71ff6ccae1c74897906d9fffb74736a6f502ef7193663721397",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/p2p-chat/": {
-    "digest": "894fcf3d64c508994367e53e55e4862f2e4efbb0928122d5b50637220f80ddfe",
-    "date": "2026-12-24"
+    "digest": "b64a1065c305c6d42264577f18661e5ce83b712936605291b3b7648508973218",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/chat-without-registration/": {
-    "digest": "b089830dbd96bcb2d29fe846e58b2838e1972c16782bee17a237566d1185a22a",
-    "date": "2026-12-24"
+    "digest": "de6c0fa5467e82a57621533150a83546e2f3258d605a1a9a69a4473233a771eb",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/chat-without-phone-number/": {
-    "digest": "e29c4a25807e298d915a38a7c0266fffe7ce0808a4274915bfa2db605120c87c",
-    "date": "2026-12-24"
+    "digest": "ba572bebc5176b5866332405cee134531d86e03cdd09809cfbdf6c777dc98c76",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/video-call-without-registration/": {
-    "digest": "66c7314b3fb7f31fcd83590ede8be06ddb3acc82297372edae96ab684e7ce216",
-    "date": "2026-12-24"
+    "digest": "81fbbd14338ef86445e1630fe0b41e1de003361d0b503e26e542cc3fa17fff4a",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/encrypted-chat/": {
-    "digest": "e75c95b88eab77d2df9b9a406be946f1272666b69072169a5f7ee139c1d4f8d3",
-    "date": "2026-12-24"
+    "digest": "e70f5ad56d045a690cc76570e7b491f624e6b73a59da1c300daf85eb99fc7d05",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/securebit-vs-signal/": {
-    "digest": "9a1410fe3423d4b8b7c40d14ea1b0f3d8829a740c4ae58e5abcd3c4d7a51b9a7",
-    "date": "2026-12-24"
+    "digest": "a306ee687ef44bc173e01abebb6576af1684f5e2afde4c96d94ef2308cef85b5",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/securebit-vs-telegram/": {
-    "digest": "03b6875e3119646d9cd31b66f247cc58e177a8ffbab164faee3f77a0f4ec1bf6",
-    "date": "2026-12-24"
+    "digest": "9fd90c5b420fe66547ccec6b72f03d9f74e80f89f9c377ad6740a77a875e92bb",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/uk/securebit-vs-whatsapp/": {
-    "digest": "17fa13476cd190501119018a55d67c2b6f031d21c67a1fe9aa67fe2e050bf9e2",
-    "date": "2026-12-24"
+    "digest": "3618770f797bbd3e68aa1d390897a58277fdd66b5ec94027851d50d06293cfc9",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/encrypted-file-transfer/": {
-    "digest": "73e0490a6e075774eecee48b9c1d0b8e87cac09a9be3a53d3b4b0c74afd7cae2",
-    "date": "2026-12-24"
+    "digest": "718098c56e882db7747f1ee361b30e5c6feb984d4cde9f7c8e9dfa9dc437ebe8",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/p2p-chat/": {
-    "digest": "8828c200d77f47d39336ed3b9be36a8cf9dca578f2ea3c3c6caf77a33ddd5415",
-    "date": "2026-12-24"
+    "digest": "2267883e8062a74e543c78ce4741487e0ad50c66bade1df42fc7d32a579560ed",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/chat-without-registration/": {
-    "digest": "a228ff34a875b697f3850fad9fa84865b0301ad91f9b73a9970ed786eb638219",
-    "date": "2026-12-24"
+    "digest": "d2e05f7f4dd5c436f62f90b8dca869933615bfd98893774e9ffff27f79a9efb7",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/chat-without-phone-number/": {
-    "digest": "8b658fd38742203ec20a6c435b8d899ba4b5e7bcdaa111ff14272043827b64c7",
-    "date": "2026-12-24"
+    "digest": "b90b4e290b2ea6ddbf524be59525430b9c624d66a9f9cae6d9e42a27cc03e752",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/video-call-without-registration/": {
-    "digest": "f2288228a2760d8c318177a73d1ee43cdcf72c65d6186c9cdfe1164b92255191",
-    "date": "2026-12-24"
+    "digest": "214cef2ffe1bb9404c1182d83ae99be5833e9cef60d15d4dd853dcd0841ab753",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/encrypted-chat/": {
-    "digest": "aa9c4d8c3cc9eb869256813b15543692971c003101484e52fead29dca9fbfad0",
-    "date": "2026-12-24"
+    "digest": "211f7a63cb957aa368a9ce7407a44aafdb6d0944effaf0d24779138084f01028",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/securebit-vs-signal/": {
-    "digest": "42d3108cc24f8dbc5bdead16109658c9024e9ed7132e0f53a759199ea85f6736",
-    "date": "2026-12-24"
+    "digest": "8163e1433d291c8dabe5ba9b327337cbff73cc7922de1f7c5bf0ee159d13794a",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/securebit-vs-telegram/": {
-    "digest": "bc8b49053fe4ccec8696a384ca66ecc217effd7759c7d4fb9ddab7651a8bb3fe",
-    "date": "2026-12-24"
+    "digest": "18418ee7e715caba9167ab6f792b5668f0591685a877920063040dfd2fc45355",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ru/securebit-vs-whatsapp/": {
-    "digest": "fe860be8269403e028b523b0ba2e9a3c1d7358879433d45a0c19a1a3bab2b7c0",
-    "date": "2026-12-24"
+    "digest": "5f10b6e42c82197ceca91dc5143351f56a4f26ddc7d810c27d10d721811244a2",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/encrypted-file-transfer/": {
-    "digest": "42c41ee0e48ef95aab8a2f47436c10acf10f1669d71cebefc3a4aad823e781bd",
-    "date": "2026-12-24"
+    "digest": "25fc5b48d6bfc5a448641d1656bfde300f59c95f9c14cee60dd620aab4ea5d06",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/p2p-chat/": {
-    "digest": "e3019a42cdbac30f8a09686c08126209e04a6c1bd78e985746b921bae2e9607b",
-    "date": "2026-12-24"
+    "digest": "3a1abf5eb7a732fa1632cccec7e64c77968c480bf29f17044ed718df1a2ac454",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/chat-without-registration/": {
-    "digest": "b3e8312af21363f718ed5a5d10e643f7f51e13c233f0580608a1339fd5f4a5f4",
-    "date": "2026-12-24"
+    "digest": "aecc7467026a120a40e136b86261db17a5da5baa72249ff410f80953c351bc86",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/chat-without-phone-number/": {
-    "digest": "29d2aa914b4f4695f60a5ac02781359a4310231b7672d970eda346c65874c00d",
-    "date": "2026-12-24"
+    "digest": "869bcd5ad4d43bf04faea25b4bcb27d8dd2b49b1c6d0c766b6daebee98982a44",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/video-call-without-registration/": {
-    "digest": "cf7f5d9db8b9264d749b1aec2f50b57012f569d37f4cbdc7c2267a37e399faf6",
-    "date": "2026-12-24"
+    "digest": "f86f50270215730a69769995c95fe7ca77359e5c1100d0190db9efaf0c6c765a",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/encrypted-chat/": {
-    "digest": "41f672848f8145dec75c9b67b4ce80f0931b6e12e4e26c244bcad6aafc9e3085",
-    "date": "2026-12-24"
+    "digest": "a3b9ca5c8f0df8cda2ac0129a3763e24558fa0acbba10526472506a0b1460736",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/securebit-vs-signal/": {
-    "digest": "5d58b68de7c359b69f68cb586e62e0f18a5de89713f1039150cc6725433b823a",
-    "date": "2026-12-24"
+    "digest": "b1288a2830e4973c11d792136f012691a9d531085016cfffe4b10eb0008ea600",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/securebit-vs-telegram/": {
-    "digest": "c6be02781e806b5cc62f22e450043198701ea7c5200b36d8f278295aba1c7abf",
-    "date": "2026-12-24"
+    "digest": "45edb8ea03b0b75d016479235e9a1ccdd7d8047feaa5cfc833bc5120809cef0e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/zh/securebit-vs-whatsapp/": {
-    "digest": "0f284f0bd4002811cb67407743e9e693b269261292465b2234e6c62aee7733b5",
-    "date": "2026-12-24"
+    "digest": "b5499013a3cdca0bec9320baa0b1f66c1c03ce9be254162bcc6242179ddaff4e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/encrypted-file-transfer/": {
-    "digest": "d3d778131c89ddb68448e3072120a127a238cdb04050dbc3b77e9ca4bb8e6092",
-    "date": "2026-12-24"
+    "digest": "c1915ae16b049b0488cef2b19c1c66a736c252825489626fc08e8de5bb0b0360",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/p2p-chat/": {
-    "digest": "a751567f40c1aa7b69f088491a5514ab6a07763a5548fbb71c7eebbf00d17f33",
-    "date": "2026-12-24"
+    "digest": "76673ccb264515910fadc98c43da0cd3a905051c520f5c6441fb8b89aa39ee54",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/chat-without-registration/": {
-    "digest": "27cf10fbbaeb6485a6cf21694a7dd2ca7f42a55ced091b79dd1a268f1aa82581",
-    "date": "2026-12-24"
+    "digest": "e99cc299869cf1e44b4ebd9376f59f8b1ef4db724faa4ab71366d1653549cc22",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/chat-without-phone-number/": {
-    "digest": "2384329bc3a191169d2842d45ea39961be324f44cea62323d670ae4425105493",
-    "date": "2026-12-24"
+    "digest": "10f4e728e12460e7a785a84e84733390cc72509342f06fb675e97e534670a723",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/video-call-without-registration/": {
-    "digest": "76cb84e22d1e48e863e85ea6c5b079b7aa87e585c069467d9c34054c281298e5",
-    "date": "2026-12-24"
+    "digest": "450c5a1ec9f66f5ba47d2d2a80178de4f77740f36971679937ee7b13abd3216d",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/encrypted-chat/": {
-    "digest": "fbecb334bf011275ee673816c4557bea9fb8d7248ac8c59de42ba75a3b9eba74",
-    "date": "2026-12-24"
+    "digest": "fb4c04925d1c3490c2cc2d863a4519bd725910c9b98367bbf101138d2ba826e7",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/securebit-vs-signal/": {
-    "digest": "fee08013d483cf4367b88a45bd882233012baacbc0aad5df5dcc4ec3d29318e9",
-    "date": "2026-12-24"
+    "digest": "b9a228bfea38672ccf658a2f48f8a6f1c02d19e7d5169ef1aa9ec40e9dc9708c",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/securebit-vs-telegram/": {
-    "digest": "0e720c8f062bda8952bf8b0abead31e7ccaf6468a7f41eeed9ac0b7cb6cf9828",
-    "date": "2026-12-24"
+    "digest": "f33688b6a5e6bd01ebf8fd9203ef730e3d21b079dbf9fa07ba9c95478bd45e68",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ko/securebit-vs-whatsapp/": {
-    "digest": "9dcd0f704794917e259be5ef32672b0eeb7ce9ccdf81fe970c4dc520b7c5a1c2",
-    "date": "2026-12-24"
+    "digest": "094757e6c038ee9d6d77f5415569cb496cebf6ec54f9a659eb148ee7cc08b5b2",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/encrypted-file-transfer/": {
-    "digest": "fded64704cdc9b64fca9093f1326be74518a2c734334d0e360696ac37643ecd3",
-    "date": "2026-12-24"
+    "digest": "f989d9fcf1a935c928fbf9644017cdc80ed68ad04d93a56038d5b00d2097941a",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/p2p-chat/": {
-    "digest": "2180dab62dc1a756225d29899378adde73bf72ccf3dd9baef6cb37b718f4aa78",
-    "date": "2026-12-24"
+    "digest": "895bc09cca62de467bb288a1a12bdfe2f078606988a7afda4cce42703c596a2b",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/chat-without-registration/": {
-    "digest": "e603ccacc4142e858f264c4c8247e47571bf91bda30c59d7a28feedf820be17e",
-    "date": "2026-12-24"
+    "digest": "ffbcea79fb6f82031c4cf87e3d7a8f7ae9fd3363031fc29c98aa7dc53da1d667",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/chat-without-phone-number/": {
-    "digest": "ec1d8427a150ec96aa5749be20aed005d8efd747d94c651be8f24f4f3e971ff5",
-    "date": "2026-12-24"
+    "digest": "14fdbdad5ecdc70f516b2022b7511a02276d120a75a2691db30999798c88f53e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/video-call-without-registration/": {
-    "digest": "59587b98ec1fe5968def8eb1006a86d1ab6725b89763d65d5fa24f91d62119ad",
-    "date": "2026-12-24"
+    "digest": "f471dc1fcded9e4e04f3fda0517eeca6fa1453c327cd9ad4ff1d9554a2e9b876",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/encrypted-chat/": {
-    "digest": "adabb02efefd7a6df42ec1e43eb1c912f2c6aba04f2a7f0460615c3994ff51c4",
-    "date": "2026-12-24"
+    "digest": "0273bb4bc958fc87d45203d5f7105de214e269a8289d9ac1b8d0a78fbdcb2915",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/securebit-vs-signal/": {
-    "digest": "a76b7e15c2f28216a903b22f059752a2c960c65cf1bc13cc036890e3987f5c49",
-    "date": "2026-12-24"
+    "digest": "9676388b9b15f6f860177271d45ff5311cf5aae7b26d04360bfd59f31d017dff",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/securebit-vs-telegram/": {
-    "digest": "c40b4caddf5ba55f226a09e60ffff8b11ebef8d10981c85b9a140c5fac031825",
-    "date": "2026-12-24"
+    "digest": "df5ac550e769461e8f4e8a28421dcb673ce28e402014cba454c487390b819bdf",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/hi/securebit-vs-whatsapp/": {
-    "digest": "847795b04b62612e801516f719d62364b0b72ba28b3d451d9baa88db8ec946ce",
-    "date": "2026-12-24"
+    "digest": "1578de21dbcd7ee33bfa80dabf8e673f90edc1953c477c4a8ff7aca774e5ef0d",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/encrypted-file-transfer/": {
-    "digest": "27e010363507bc1f36f8a3c92d781f07845d10d86b83b40bb28fe1b262d8316c",
-    "date": "2026-12-24"
+    "digest": "4a0312218e4d17a8896a29c0b98281df0bd7e89a34287c412b8fb50a4707aaa9",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/p2p-chat/": {
-    "digest": "ec749bc8cb5962209e7f32d58af564b2fa2a4dcbdef722a5cfd807ac561f414a",
-    "date": "2026-12-24"
+    "digest": "0fa00dce8aab1bc25f3fa8fd539b79997714dc0e130de733d45794aa8a069a44",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/chat-without-registration/": {
-    "digest": "1e4772e14c2510b2f1ccb6571b6de731209a7a86208c21c904fd457ac2fbac4a",
-    "date": "2026-12-24"
+    "digest": "774f4db16d6517ec212f77d310dc329cfe1a22e616e0bd35027bd4c8036602c7",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/chat-without-phone-number/": {
-    "digest": "f8117aec6cd2bf9110852a8a3955de101a5b46a842df1a5cbbd11bcf0a5c1de0",
-    "date": "2026-12-24"
+    "digest": "d842a757ded9a750e740879e20ebfd55541dc5f281ae0fcb146f7311e853ca1b",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/video-call-without-registration/": {
-    "digest": "37e3d69dbf8da2d0a0c0f0e3774d2bee83e41c0cddc4ae96a5f8d91bddf23f81",
-    "date": "2026-12-24"
+    "digest": "90bf9c98da79e3e4567556b0b4544f7ce7e1caed88f92d837862e3136d5d2553",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/encrypted-chat/": {
-    "digest": "266c85e30b42085b3ad6b72f79d28d6bc676077fb88a4a123c0fcb8561d8b2e5",
-    "date": "2026-12-24"
+    "digest": "669507d09db0c35b09c62d42f2713a964f78bdc26ab85109fe4faee877f252dd",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/securebit-vs-signal/": {
-    "digest": "e181faf2a8d1506f4488bce63640f43bb41695cd53a0c1bf9dfd1268d488a705",
-    "date": "2026-12-24"
+    "digest": "d1d9c0787e0cb180510a73e80ceddfc169909d16bfc2b0a08e102ce2535c2e6d",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/securebit-vs-telegram/": {
-    "digest": "1993fed8c30baf3b5929409d870d093d75d9e72ab966d4cf168fde0faafa567e",
-    "date": "2026-12-24"
+    "digest": "2f1052a238086ff4b3fe947b80f490bf7c3b42f6480ed5c3e64aa9b1c8403256",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ar/securebit-vs-whatsapp/": {
-    "digest": "d2b4c343e4e17d850b48cff46c6515d171f05abbaf297c26f4bbb61c80021a33",
-    "date": "2026-12-24"
+    "digest": "37c0d45a8373e8ec84567ad8fe50212b1a081ac2e1ab61ea3cceadfda090d9b1",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/encrypted-file-transfer/": {
-    "digest": "8bd34be10a711fe1cea921f5253a5c9e3c79d8b84579bd7c8103e2960aacaf1c",
-    "date": "2026-12-24"
+    "digest": "c1c90fe3d27264260fb3a0a78bd427f577585cd3514aa9baba78e7e45b690b6e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/p2p-chat/": {
-    "digest": "5f9eeae3a1721907b4516ce1254fc62fe5d3fc65758ccb6366da4d39f8edb918",
-    "date": "2026-12-24"
+    "digest": "a6fe5f60bb0fb82ee1ef6fca0d967a201e9a2e94e0ee4dc0b4cf71a0c17fac28",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/chat-without-registration/": {
-    "digest": "8cd87837406e235d6a6cc381042efc411115065a238c313b4892238e1df68472",
-    "date": "2026-12-24"
+    "digest": "fc04ca3953f2961c45f05cbac09ec8a9ced08e6ac785ab1780534c8fa4da3923",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/chat-without-phone-number/": {
-    "digest": "82c3d8f5fbc98f913a7eb49043ab9c26af68ee38e22587e27270ee9c29080bb0",
-    "date": "2026-12-24"
+    "digest": "86b449195b85e72b94ae4322efdbe10316f1cb2cf0df4e5e4e84e01bb5c9de1b",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/video-call-without-registration/": {
-    "digest": "b162cf4d2a1af52ffe79fdb82b05e2f5929c702ccd2fa9c9f29ed5ed1c18d0d1",
-    "date": "2026-12-24"
+    "digest": "cc479c4409efbae1fd6ad0b37a999b03f20e2f5a2198d35bcdb3977f5b79be23",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/encrypted-chat/": {
-    "digest": "06a0e3b62161c01ae5789a8f1743940e2016015c2037b89b3b53b8069d95d2d1",
-    "date": "2026-12-24"
+    "digest": "3fa375ae9fa06f3f45eed5c459b036d2761b6a105b77adbd1da02d4abfe4d76f",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/securebit-vs-signal/": {
-    "digest": "1df7db2cb79539912b2e2a27ca60af7ebfd0589fb8881f743e255d39be86f2c0",
-    "date": "2026-12-24"
+    "digest": "fa26b8cd6e9e99dfe6375694d054a71215dc2c3d49a6e838ff653c49b946a1f8",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/securebit-vs-telegram/": {
-    "digest": "d181b0a6b73030929631354ed333888433cadd91a69e1a809afe101e542cef78",
-    "date": "2026-12-24"
+    "digest": "8020b6f62ad53d6645e1c8a9567ffa78e9b6e177a6642e599448682afc99d567",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/he/securebit-vs-whatsapp/": {
-    "digest": "187882cb8ee9705f0425db1b0254dba4f0de3d4cb8f34fcfb9d53e41205b2791",
-    "date": "2026-12-24"
+    "digest": "e8ba3b0b38a4317b1581f80a32d22e0f9edfe5eacddb4db3147ed0a4e1c350b0",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/encrypted-file-transfer/": {
-    "digest": "65811cf35ef730b530b197d4b71826e646c0558b05748ea97596ef36eed66df0",
-    "date": "2026-12-24"
+    "digest": "36880ebe512d82bb6bfc35a3704b9bbff8b01a4571a345426bbf751442244e12",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/p2p-chat/": {
-    "digest": "f743e076bb77fccbadf463cd63885bc88c3616cf555280650f6d33197d90eeb8",
-    "date": "2026-12-24"
+    "digest": "63d30b79e452e37d7c6878adc2c75014a4743d1233df9a49d30fce2c01be0dd4",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/chat-without-registration/": {
-    "digest": "f610d76e7452024115b3b57e65a2a02e107dfe45f44ff2a79b78c0b2a65552f8",
-    "date": "2026-12-24"
+    "digest": "4c619b1216bcf501aee19a5edb634bee96bb8fddbc5a58b0e9138326d47d2d8c",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/chat-without-phone-number/": {
-    "digest": "258e78084c274f117cb2d5b78cd5d86c11d3bfdc158949d9d8f058423c737aa8",
-    "date": "2026-12-24"
+    "digest": "c87da6e0c493544ad37ae77c96094738cc7ed847f6942d641f644fc2bc1a2a98",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/video-call-without-registration/": {
-    "digest": "19bb4fdd9fffa0201df732682e2bb66ce4f02bb606862d82d56f0843baa39a4f",
-    "date": "2026-12-24"
+    "digest": "8cf1d8b5bd45e67bd622c05e6641694e1c9f98332084f5ecce62575f11279fa2",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/encrypted-chat/": {
-    "digest": "3e8d22541d4f02b06b1deeabe55cde0587387dd5d4f76c615ac6f4c64ff55ebc",
-    "date": "2026-12-24"
+    "digest": "b178e25eaa84b7463c142c946bf5a9be8260555155634b214dc8a5907041a848",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/securebit-vs-signal/": {
-    "digest": "607c23c984ccd7193eaa206048eeb07c0c038f1aa3779e509de0e80c1a6010f7",
-    "date": "2026-12-24"
+    "digest": "0af7f1a0deb587190ee6440f08db4e9d50ee41c9e6479476e27a571153d6f412",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/securebit-vs-telegram/": {
-    "digest": "9aa01ca88a67b141d095a67836587cc488f3599cdafc6e0be704b6f5c2794027",
-    "date": "2026-12-24"
+    "digest": "3b9e3f28e970ea6fe3404a8478ecd6833427db862ebb53d78f6c506c7e30f784",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/fa/securebit-vs-whatsapp/": {
-    "digest": "cb48f8241086e253c3386113e811589b4187a702808e95925fd3c0c222bd7c3f",
-    "date": "2026-12-24"
+    "digest": "a51c6a1c8f12ca23702032895ad6afbf7ead8c2e24e358edcf2a5101b0a11b47",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/encrypted-file-transfer/": {
-    "digest": "748492ee87fa0b5924ad6cbf265cdcf9f41542017d75aeb760a049d95bdd69d9",
-    "date": "2026-12-24"
+    "digest": "7022f8c95a92e26621913b51843824333f8b6c28a933b4479a08ca2729803a38",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/p2p-chat/": {
-    "digest": "e6a6c2b88633391cec31611c4d7e64293c4c9c774f3f5690fe8de0008c4606f0",
-    "date": "2026-12-24"
+    "digest": "4428c04bdc482f52bad31e75177defe427e76e5a875c814af25d5d506533a4c3",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/chat-without-registration/": {
-    "digest": "9dff3b292183c16ac01583f6203a5dbd1e2dc20cda778d1ffeca340661f7c774",
-    "date": "2026-12-24"
+    "digest": "d6f81648813c971dc3b457b8d28dfc56b60021e8611f9777fac3ee306ffb1411",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/chat-without-phone-number/": {
-    "digest": "a84f6471c69bd70c3ec650d1216451888e387679f021a6168888c8031d622b23",
-    "date": "2026-12-24"
+    "digest": "8ef655c46ac9bb797b4e9023df659b40a865fe9e61ac151fb596ee7c3463c3b9",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/video-call-without-registration/": {
-    "digest": "ce6dbd61ba7ee7b5ba9d139c1d1e872f5c4960a15662a39664e632d4f181ad6e",
-    "date": "2026-12-24"
+    "digest": "70996e2cf9437cbb897015bcbf733d71717ca509b3d1123a070b274679f75e66",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/encrypted-chat/": {
-    "digest": "ba3e07546b6f40ef7c4155dfa8329d4146838bce642c79b9a64e4fd55fd8e30e",
-    "date": "2026-12-24"
+    "digest": "051df103dbaf02b06d0e0932a9e79ef01b9227f89d5d22b0540c72438250a520",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/securebit-vs-signal/": {
-    "digest": "17206ac94bc0767c8f4d09ba66c60918199d3bc170c9aa19d923b691d476c74e",
-    "date": "2026-12-24"
+    "digest": "c82c41de479e3046b4364b392984cd5ee09afc045122bcc3673dbde8ebf6e71e",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/securebit-vs-telegram/": {
-    "digest": "ae3097ee0ae5e0582e5f1641aee5ff79c06a8a1ca1bff12f3b202eb0a17f65b1",
-    "date": "2026-12-24"
+    "digest": "b935ab00e6e148a87a779faa39f41f54c4bd7d77c52908376f10836dbe684bad",
+    "date": "2026-12-27"
   },
   "https://securebit.chat/ur/securebit-vs-whatsapp/": {
-    "digest": "0c69d05452ec88d1f20af6a7ddfdcb604ae2d7d1ff79c13b2e35cc1fd0278a61",
-    "date": "2026-12-24"
+    "digest": "954299932e4eae63f71e70714738cd53404a1f936a9789156bcecb3544758c60",
+    "date": "2026-12-27"
   }
 }

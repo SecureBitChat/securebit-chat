@@ -11,7 +11,7 @@ function tablet(data, ui) {
     const screens = [
         `<span class="mock on">${esc(ui['intro.joinTitle'])}</span>
         <span class="field" dir="ltr">SB2: A7k3…9pQ</span>
-        <span class="mock">${esc(ui['flow.sendTheResponse'])}</span>`,
+        <span class="mock">${esc(ui['handshake.sendAnswerTitle'])}</span>`,
         `<span>${esc(ui['sas.safetyNumber'])}</span>
         <b dir="ltr">482 7163</b><span>${esc(data.readCode)}</span>`,
         `<svg viewBox="0 0 400 234" aria-hidden="true">

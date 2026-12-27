@@ -2,7 +2,7 @@
 // Build stamp — rewritten by scripts/post-build.js on every release so this file's
 // bytes change each deploy. That is what makes the browser detect a new Service Worker,
 // reinstall it, drop stale caches and (via controllerchange) prompt the page to update.
-const SW_BUILD_VERSION = '1798076586563';
+const SW_BUILD_VERSION = '1798339697639';
 
 // Cache names must survive worker restarts, even offline and during rolling deploys.
 const APP_VERSION = SW_BUILD_VERSION;

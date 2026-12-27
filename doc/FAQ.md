@@ -26,7 +26,7 @@ You still exchange the invitation and answer yourself by QR code, text or link. 
 
 ## What encryption does SecureBit.chat use?
 
-Compatible web clients combine ECDH P-384 with ML-KEM-1024. Enable the post-quantum requirement in Network settings to refuse older handshakes. ECDSA signatures remain classical. Messages use AES-256-GCM with the Double Ratchet. See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) for the key schedule and [CALLS.md](CALLS.md) for audio and video.
+Web 6.10.0 requires SB3. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See [Cryptography](CRYPTOGRAPHY.md).
 
 ## What is the safety code, and why do I have to compare it?
 
@@ -72,12 +72,7 @@ No. On securebit.chat, leave Advanced network settings at their defaults. The br
 
 ## Does TURN change call encryption?
 
-No. TURN forwards encrypted traffic and can observe connection metadata. Normal calls use DTLS-SRTP. Both people can open the [audio preview](https://securebit.chat/audio-lab/chat/) for additional SFrame protection after hybrid key exchange and SAS confirmation. Video stays on DTLS-SRTP.
-
-One thing worth knowing: any TURN credential sent to a browser is public by
-definition, because the browser has to read it. Apply quotas on the TURN server
-rather than relying on the credential staying secret. [CONFIGURATION.md](CONFIGURATION.md)
-covers the setup and how to verify it works.
+No. TURN forwards encrypted traffic and can observe connection metadata. One-to-one voice requires SFrame over DTLS-SRTP. A video call uses DTLS-SRTP for sound and picture. See [Calls](CALLS.md).
 
 ## Can I send files, and how large?
 
@@ -92,11 +87,7 @@ extension, not the browser-supplied MIME type, is the boundary that decides.
 
 ## Are group chats and calls supported?
 
-Yes. In the web app, up to eight people including the organizer can verify a
-shared safety code and open an end-to-end encrypted group chat. Start a voice
-call or video conference from the group. SecureBit does not store the group's
-messages on its servers. To send a file to just one person, open a private chat
-with that recipient. [CALLS.md](CALLS.md) describes how calls adapt to your network.
+Group text is available. Select **Add participant** in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Calls are one-to-one only.
 
 ## Is there a mobile app?
 

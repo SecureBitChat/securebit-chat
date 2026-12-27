@@ -31,6 +31,7 @@ export const GROUP_ACTIONS = Object.freeze({
     SET_SAS: 'SET_SAS',
     CONFIRM_SAS: 'CONFIRM_SAS',
     ADD_MESSAGE: 'ADD_MESSAGE',
+    RECEIPT: 'RECEIPT',
     SET_MESSAGES: 'SET_MESSAGES',
     UPDATE_MESSAGE_STATUS: 'UPDATE_MESSAGE_STATUS',
     INCREMENT_UNREAD: 'INCREMENT_UNREAD',
@@ -231,6 +232,14 @@ export function groupsReducer(state, action) {
             if (group.phase !== GROUP_PHASE.AWAITING_SAS) return state;
             if (group.sasConfirmed && group.phase === GROUP_PHASE.READY) return state;
             return patchGroup(state, action.id, { sasConfirmed: true, phase: GROUP_PHASE.READY, error: null });
+        }
+
+        case A.RECEIPT: {
+            const group = state.groups[action.id];
+            if (!group) return state;
+            return patchGroup(state, action.id, {messages: group.messages.map(m =>
+                m.type === 'sent' && m.seq === action.seq
+                    ? {...m, confirmed: Math.max(m.confirmed, action.confirmed)} : m)});
         }
 
         case A.ADD_MESSAGE: {

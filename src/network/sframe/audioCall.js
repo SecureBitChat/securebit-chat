@@ -1,13 +1,16 @@
+import { gatherMedia } from './mediaIce.mjs';
 import { prepareHostedIce } from '../turnCredentials.js';
 // One isolated media PC per call. Only authenticated ratchet messages reach receive().
 export const audioPrefix = '{"type":"fake","sbAudioV1":';
 const check = ok => { if (!ok) throw Error('Protected audio unavailable'); };
 export function verifiedAudio(m) {
-    const st = m._sbq2;
+    const st = m._sb3 || m._sbq2;
+    const authenticated = m._handshakeMode === 'sb3'
+        ? !!m._sb3 && m._ratchet === m._sb3
+        : m._isSbq2() && st?.completed && st.keysDerived && st.proofVerified && st.pq === true;
     return !!(m.isVerified && m.localVerificationConfirmed && m.remoteVerificationConfirmed &&
         m.bothVerificationsConfirmed && !m._callGroupContext && !m._externalMediaStream &&
-        m._mutualAudioSas === st && m._isSbq2() && st?.completed && st.keysDerived && st.proofVerified &&
-        st.pq === true && m.securityFeatures?.hasPostQuantumKeyExchange &&
+        m._mutualAudioSas === st && authenticated && m.securityFeatures?.hasPostQuantumKeyExchange &&
         m.isRatchetActive() && m._ratchet.canEncrypt && m.sessionSalt?.length >= 16 &&
         m.dataChannel?.readyState === 'open');
 }
@@ -24,7 +27,7 @@ const supported = () =>
 export function createAudioCall(m, id, caller) {
     check(supported() && verifiedAudio(m) && !document.hidden);
     const pc = m.peerConnection, channel = m.dataChannel, ratchet = m._ratchet;
-    const handshake = m._sbq2, salt = Uint8Array.from(m.sessionSalt);
+    const handshake = m._sb3 || m._sbq2, salt = Uint8Array.from(m.sessionSalt);
     const ice = { ...m._buildPeerConnectionConfig(), iceCandidatePoolSize: 0 };
     const chatPolicy = pc.getConfiguration().iceTransportPolicy;
     // A settings change cannot retroactively make a direct chat private.
@@ -38,7 +41,7 @@ export function createAudioCall(m, id, caller) {
     let closed = false, phase = caller ? 'inviting' : 'invited', queue = Promise.resolve();
     function guard() {
         check(!closed && m._protectedAudio === api && verifiedAudio(m) &&
-            m._sbq2 === handshake && m._ratchet === ratchet && pc === m.peerConnection &&
+            (m._sb3 || m._sbq2) === handshake && m._ratchet === ratchet && pc === m.peerConnection &&
             channel === m.dataChannel && (!m._isRelayOnlyMode() || ice.iceTransportPolicy === 'relay'));
     }
     async function send(type, data = {}) {
@@ -52,26 +55,50 @@ export function createAudioCall(m, id, caller) {
         return new Uint8Array(await crypto.subtle.deriveBits(
             { name: 'HKDF', hash: 'SHA-256', salt, info }, key, 256));
     }
-    function end(notify = true, error = null) {
-        if (closed) return;
+    let closing, acknowledge;
+    function end(notify = true, error = null, remote = false) {
+        if (closed) return closing;
         closed = true;
         events.abort();
         clearTimeout(timer);
         clearInterval(retry);
         clearInterval(watchdog);
+        // Stop capture and playback immediately. Never detach a transform
+        // from a live sender, even while waiting for the encrypted hangup.
         track?.stop();
-        media?.close();
+        for (const t of m.remoteMediaStream?.getTracks() || []) t.enabled = false;
         worker?.terminate();
         localKey?.fill(0);
         remoteKey?.fill(0);
-        if (m._protectedAudio === api) {
+        function release() {
+            media?.close();
+            if (m._protectedAudio !== api) return;
             m._protectedAudio = null;
             m.localMediaStream = m.remoteMediaStream = null;
             m._updateCallState({active:false, phase:'idle', callId:null, sframe:false,
                 micEnabled:false, withVideo:false, remoteHasVideo:false, error});
         }
-        if (notify && m._ratchet === ratchet && verifiedAudio(m))
-            m._sendAudioControl(ratchet, { type:'end', data:{id} }).catch(() => {});
+        if ((!notify && !remote) || m._ratchet !== ratchet || !verifiedAudio(m)) return release();
+        const signal = type => m._sendAudioControl(ratchet, {type, data:{id}});
+        if (error) {
+            release();
+            return signal('end').catch(() => {});
+        }
+        // The preview disconnects the chat as soon as endCall resolves. Keep
+        // the authenticated channel alive until the peer has handled this ID.
+        // Older clients can close without acknowledging, so bound the wait.
+        closing = new Promise(resolve => {
+            const timeout = setTimeout(resolve, 2000);
+            acknowledge = () => { clearTimeout(timeout); resolve(); };
+            channel.addEventListener('close', acknowledge, {once:true});
+            if (remote) signal('end-ack').then(acknowledge, acknowledge);
+            else signal('end').catch(acknowledge);
+        }).finally(() => {
+            channel.removeEventListener('close', acknowledge);
+            acknowledge = null;
+            release();
+        });
+        return closing;
     }
     const fail = () => end(true, 'sframe_unavailable');
     function enqueue(fn) {
@@ -235,18 +262,8 @@ export function createAudioCall(m, id, caller) {
         link.onconnectionstatechange = link.oniceconnectionstatechange = () => checkConnection(link);
         return link;
     }
-    async function gather(link) {
-        await link.setLocalDescription();
-        while (link.iceGatheringState !== 'complete') {
-            guard();
-            await new Promise((r) => setTimeout(r, 40));
-        }
-        guard();
-        if (ice.iceTransportPolicy === 'relay') {
-            const candidates = link.localDescription.sdp.match(/^a=candidate:.*$/gm);
-            check(candidates?.length && candidates.every(line => / typ relay(?: |$)/.test(line)));
-        }
-        return link.localDescription.toJSON();
+    function gather(link) {
+        return gatherMedia(link, ice.iceTransportPolicy === 'relay', guard);
     }
     let authenticatedReceiver,
         peerAuthenticated = false;
@@ -419,7 +436,13 @@ export function createAudioCall(m, id, caller) {
             });
         },
         receive(packet) {
-            if (packet.type === 'end') return end(false);
+            if (packet.data?.id !== id) return;
+            if (closed) {
+                if (packet.type === 'end-ack' || packet.type === 'end') acknowledge?.();
+                return;
+            }
+            if (packet.type === 'end-ack') return;
+            if (packet.type === 'end') return end(false, null, true);
             return enqueue(() => receive(packet));
         },
         mute(value) {
