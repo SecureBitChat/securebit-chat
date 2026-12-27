@@ -1,28 +1,20 @@
 # Frequently asked questions
 
-Short answers to what people ask before they trust the software with anything.
-Every one of them is drawn from the documents linked alongside it, so if an answer
-here and a document disagree, the document is right and this page is stale.
+Start with [the invitation walkthrough](ARCHITECTURE.md) or [voice and video calls](CALLS.md).
 
 ## Do I need an account?
 
-No. There is nothing to register, no email address, no phone number and no
-password. You open the page, your browser generates a key pair, and you send the
-resulting invitation to the person you want to talk to. Nothing about you is
-stored anywhere, because there is nowhere to store it.
+No. You do not need an email address, phone number or password. Generate an invitation in your browser and share it with your contact. The hosted TURN service uses temporary credentials to relay encrypted packets when needed.
 
 ## Where are my messages stored?
 
-Messages travel between the browsers over WebRTC and are
-held only in the memory of the two devices taking part. There is no message
-server, no database and no backup — which also means a conversation you close is
-gone, and nobody can hand it over later because nobody has it.
+The web conversation lives on the participating devices. SecureBit does not keep a server archive or restore history after a chat closes. A participant can still copy messages, save files or record a call.
 
 ## Is there a server in the middle?
 
 Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.
 
-You still exchange the invitation and answer yourself by QR code, text or link. Compare the safety code over a trusted channel before confirming. See [ARCHITECTURE.md](ARCHITECTURE.md).
+You exchange the invitation and answer yourself by QR code or copied text. Compare the safety code over a trusted channel before confirming. See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## What encryption does SecureBit.chat use?
 
@@ -30,15 +22,11 @@ Web 6.10.0 requires SB3. Both peers use ECDH P-384 with ML-KEM-1024 and sign wit
 
 ## What is the safety code, and why do I have to compare it?
 
-It is a short code derived from both sides of the completed key exchange. If the
-two of you see the same code, nobody sat in the middle of the exchange; if someone
-did, the codes differ and the session is not what it claims to be.
+The seven digits represent the current key exchange. Compare them in person or over a trusted independent channel. Both people enter and confirm the matching code. If the numbers differ, reject the attempt. Never accept a replacement code sent by someone whose identity you have not checked.
 
-The comparison has to happen over a channel an attacker cannot impersonate — in
-person, or a voice you recognise. Comparing it inside the chat itself proves
-nothing. It is enforced rather than merely displayed: until both sides confirm,
-reconnection signalling, call setup, delivery receipts and incoming file
-transfers are all refused, and three incorrect entries end the session.
+## Why does an old invitation fail?
+
+The web client requires SB3 and a fresh invitation. An attempt expires within ten minutes. Update both browsers, reopen the web app and exchange a new invitation and answer. A new chat cannot fall back to SB2.
 
 ## Is it free, and can I read the source?
 
@@ -72,13 +60,17 @@ No. On securebit.chat, leave Advanced network settings at their defaults. The br
 
 ## Does TURN change call encryption?
 
-No. TURN forwards encrypted traffic and can observe connection metadata. One-to-one voice requires SFrame over DTLS-SRTP. A video call uses DTLS-SRTP for sound and picture. See [Calls](CALLS.md).
+No. A relay forwards encrypted packets and can see connection metadata. Private and group calls require SFrame over DTLS-SRTP. Audio and video use separate keys. See [Calls](CALLS.md).
+
+## Can I chat if my browser cannot make a call?
+
+Yes, if the SB3 conversation is verified. Calls additionally require encoded transforms, microphone access and, for video, a camera and VP8. If those requirements are missing the call cannot start in that mode. Try a compatible browser on both devices.
 
 ## Can I send files, and how large?
 
 Yes, over the same encrypted channel, with a per-file AES-GCM key and a SHA-256
 integrity check. The receiver sees name, size and type and has to accept before
-any buffer is allocated or a single chunk is sent.
+the transfer begins. Short voice notes that pass the size and format checks may arrive automatically.
 
 The ceiling is 100 MB per file, with lower limits by category: images 25 MB, PDFs
 50 MB, text 10 MB, archives 100 MB, audio 20 MB. Executable and scriptable formats
@@ -87,13 +79,13 @@ extension, not the browser-supplied MIME type, is the boundary that decides.
 
 ## Are group chats and calls supported?
 
-Group text is available. Select **Add participant** in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Calls are one-to-one only.
+Group text is available. Select **Add participant** in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Use the handset or camera in the verified group to invite members to a voice or video call. Everyone chooses whether to join.
 
 ## Is there a mobile app?
 
 SecureBit has native Android and iOS clients. This site offers an Android APK.
 You can also use SecureBit in a mobile browser and add it to your home screen.
-This installs the web app, which is separate from the native client.
+This installs the web app, which is separate from the native client. For the SB3 and SFrame workflows described here, use the current web app on each device.
 
 ## What does it not protect against?
 

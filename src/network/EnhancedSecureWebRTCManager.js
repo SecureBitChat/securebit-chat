@@ -9520,12 +9520,12 @@ async processMessage(data) {
             return;
         }
         if (packet.type !== 'invite' || this.callState.active || !this._callCanStart()) return;
-        this._beginProtectedAudio(id, false);
+        this._beginProtectedAudio(id, false, packet.data.video === true);
     }
 
-    _beginProtectedAudio(id, caller) {
+    _beginProtectedAudio(id, caller, video = false) {
         try {
-            const call = createAudioCall(this, id, caller);
+            const call = createAudioCall(this, id, caller, video);
             this._protectedAudio = call;
             return call.start();
         } catch (error) {
@@ -15549,7 +15549,7 @@ checkFileTransferReadiness() {
     // reliable source of inbound tracks — ontrack does not re-fire for a reused
     // transceiver on a later call, so relying on it dropped remote audio/video.
     _refreshRemoteStream() {
-        if (this._protectedAudio) return;
+        if (this._protectedAudio || this._sb3 || this._handshakeMode === 'sb3') return;
         const pc = this.peerConnection;
         if (!pc || typeof pc.getReceivers !== 'function') return;
         const live = pc.getReceivers()
@@ -15765,7 +15765,10 @@ checkFileTransferReadiness() {
             this._secureLog('warn', '⚠️ startCall ignored — a call is already active');
             return;
         }
-        if (!withVideo && (this._sb3 || (this._config?.webrtc?.sframeAudio && !this._callGroupContext))) {
+        if (this._handshakeMode === 'sb3' || this._sb3) {
+            return this._beginProtectedAudio(crypto.randomUUID(), true, !!withVideo);
+        }
+        if (!withVideo && this._config?.webrtc?.sframeAudio && !this._callGroupContext) {
             return this._beginProtectedAudio(crypto.randomUUID(), true);
         }
         const callId = (crypto?.randomUUID?.() || String(Date.now()) + Math.random().toString(36).slice(2));
@@ -15795,7 +15798,7 @@ checkFileTransferReadiness() {
 
     // Callee side: an inbound call offer arrived → surface it to the UI.
     async _onIncomingCallOffer(data) {
-        if (this._protectedAudio) return;
+        if (this._protectedAudio || this._sb3 || this._handshakeMode === 'sb3') return;
         if (this._config?.webrtc?.sframeAudio && !this._callGroupContext && data.withVideo !== true) return;
         // A renegotiation of an ALREADY-active call (e.g. audio → video upgrade,
         // or the peer turning their camera on) is auto-accepted transparently.
@@ -15840,6 +15843,7 @@ checkFileTransferReadiness() {
     // Callee accepts the ringing call.
     async acceptCall() {
         if (this._protectedAudio) return this._protectedAudio.accept();
+        if (this._sb3 || this._handshakeMode === 'sb3') throw Error('SFrame required');
         const data = this._pendingCallOffer;
         if (!data) return;
         this._pendingCallOffer = null;
@@ -15938,7 +15942,7 @@ checkFileTransferReadiness() {
     // Turn the camera on/off. Turning it on for an audio-only call adds a video
     // track and renegotiates (an in-call "upgrade to video").
     async setCameraEnabled(enabled) {
-        if (this._protectedAudio) return;
+        if (this._protectedAudio) return this._protectedAudio.camera(enabled);
         if (!enabled) {
             if (this.localMediaStream) {
                 this.localMediaStream.getVideoTracks().forEach(t => { t.enabled = false; });
@@ -15960,7 +15964,7 @@ checkFileTransferReadiness() {
 
     // Add a camera to an in-progress audio call and renegotiate.
     async upgradeToVideo() {
-        if (this._protectedAudio) return;
+        if (this._protectedAudio || this._sb3 || this._handshakeMode === 'sb3') return;
         if (!this.localMediaStream) return;
         try {
             // Add ONLY a camera track to the in-call stream (don't re-capture audio).
@@ -15984,7 +15988,7 @@ checkFileTransferReadiness() {
      * @param {MediaStreamTrack} videoTrack
      */
     async addVideoTrack(videoTrack) {
-        if (this._protectedAudio) return;
+        if (this._protectedAudio || this._sb3 || this._handshakeMode === 'sb3') return;
         if (!videoTrack || !this.localMediaStream || !this.peerConnection) return;
         if (!this.localMediaStream.getVideoTracks().includes(videoTrack)) {
             this.localMediaStream.addTrack(videoTrack);
@@ -16005,14 +16009,14 @@ checkFileTransferReadiness() {
      * @param {MediaStreamTrack} videoTrack
      */
     async replaceVideoTrack(videoTrack) {
-        if (this._protectedAudio) return;
+        if (this._protectedAudio || this._sb3 || this._handshakeMode === 'sb3') return;
         if (!videoTrack || !this._callVideoSender) return;
         await this._callVideoSender.replaceTrack(videoTrack);
     }
 
     // Flip between front/back cameras without renegotiation (replaceTrack).
     async switchCamera() {
-        if (this._protectedAudio) return;
+        if (this._protectedAudio) return this._protectedAudio.flip();
         if (!this._callVideoSender || !this.localMediaStream) return;
         this._callFacingMode = this._callFacingMode === 'user' ? 'environment' : 'user';
         try {
@@ -16048,7 +16052,7 @@ checkFileTransferReadiness() {
 
     // Central inbound call-signal router (called from processMessage).
     async _handleCallSignal(type, data) {
-        if (this._protectedAudio) return;
+        if (this._protectedAudio || this._sb3 || this._handshakeMode === 'sb3') return;
         const T = EnhancedSecureWebRTCManager.MESSAGE_TYPES;
         switch (type) {
             case T.CALL_OFFER: {

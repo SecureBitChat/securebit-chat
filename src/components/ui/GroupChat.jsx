@@ -680,7 +680,7 @@ export function GroupChatView({
             // safety code is confirmed would be media on links nobody has
             // authenticated as belonging to this group.
             (ready && onStartCall) && h('button', {
-                key: 'callvoice', className: 'sb-gh-btn', onClick: () => onStartCall(false), disabled: callActive,
+                id:'group-call-voice', key: 'callvoice', className: 'sb-gh-btn', onClick: () => onStartCall(false), disabled: callActive,
                 title: t('groupCall.startVoice'), 'aria-label': t('groupCall.startVoice'),
                 style: {
                     ...btn(false), flex: 'none', padding: '8px 10px', opacity: callActive ? 0.4 : 1,
@@ -688,7 +688,7 @@ export function GroupChatView({
                 },
             }, svg(ICON.phone, { key: 'i' })),
             (ready && onStartCall) && h('button', {
-                key: 'callvideo', className: 'sb-gh-btn', onClick: () => onStartCall(true), disabled: callActive,
+                id:'group-call-video', key: 'callvideo', className: 'sb-gh-btn', onClick: () => onStartCall(true), disabled: callActive,
                 title: t('groupCall.startVideo'), 'aria-label': t('groupCall.startVideo'),
                 style: {
                     ...btn(false), flex: 'none', padding: '8px 10px', opacity: callActive ? 0.4 : 1,

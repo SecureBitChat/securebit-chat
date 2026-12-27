@@ -1,178 +1,35 @@
 # Voice and video calls
 
-## What is protected in web 6.10.0
+The handset starts a voice call. The camera starts a video call. In both cases the web app requires SFrame in addition to WebRTC transport encryption. This applies to private calls and to each pair in a group.
 
-Start from a verified [SB3 conversation](CRYPTOGRAPHY.md). The two call buttons offer different protection.
+## Call one person
 
-### Voice calls
+1. Open the [verified chat](ARCHITECTURE.md). If you still see the seven digits, finish verification on both devices first.
+2. Select the handset or camera. Allow microphone access, and camera access for video. Your contact must accept.
+3. Wait for the connection to become active. The browser checks protected frames in both directions before enabling live sound or picture.
+4. Mute or unmute the microphone as needed. In a video call you can turn the camera off or switch cameras. To move from voice to video, end the voice call and start a new video call.
+5. Hang up to release the call tracks. The verified text conversation can stay open.
 
-The voice button requires WebRTC encoded transforms. The call uses an isolated media connection with SFrame on top of DTLS-SRTP. The endpoints exchange fresh, sender-specific key material inside the verified SB3 session. TURN does not receive the media keys. Missing support or a failed transform stops the call. The client never retries as an ordinary audio call.
+## Call a group
 
-### Video calls
+Start in the first verified conversation. Use **Add participant** to keep the current contact selected and invite your other verified contacts. Everyone compares the group safety code. Once the group is ready, use the handset or camera in its header.
 
-The video button adds media to the verified chat connection. SB3 protects signalling. DTLS-SRTP protects both microphone and camera tracks in this mode. Video calls do not include the additional SFrame layer. Group calls are disabled.
+Each recipient can join or dismiss the invitation. Joining the text group never turns on a microphone. The browser captures once and sends separately protected streams to the other participants. Each pair needs a working SB3 connection, which may run through TURN. A member who receives a call invitation can still be waiting for a media connection.
 
-### Network interruptions
+A three-person video call needs two outgoing and two incoming connections on each device. Larger groups use more upload bandwidth and processing power. If video stalls, end the call and explicitly start a voice call.
 
-ICE can use TURN if a direct path fails. Relay-only stays relay-only. During a short interruption the voice connection may resume if the chat is still verified. If the chat closes, exchange fresh invitations and verify again. Browser suspension can still interrupt calls.
+## Browser and device checks
 
-The tuning notes below cover the standard video-call pipeline. The protected voice path lives in src/network/sframe.
+Use the latest web app over HTTPS on all devices. Calls require WebRTC encoded transforms through `RTCRtpScriptTransform` and a working media worker. Video also requires VP8. If a browser lacks support or a transform fails, the affected call connection cannot continue. The app never retries with ordinary WebRTC media or an SB2 chat.
 
-## Where the settings attach
+If no one can hear you, check the selected microphone, site permissions and mute button. If one participant is missing, check their connection and browser support. A successful text message alone cannot establish that media works.
 
-A single `RTCRtpSender` cannot express codec ordering or fmtp parameters, so
-configuring a sender is spread across three WebRTC surfaces, each at the point in
-the lifecycle where it works:
+## What happens if the screen locks?
 
-| Concern | Surface | When | Implementation |
-| --- | --- | --- | --- |
-| Codec ordering (RED before Opus) | `transceiver.setCodecPreferences` | before creating the offer or answer | `applyAudioCodecPreferences` in `audio.js` |
-| Opus FEC, DTX, bitrate | SDP `a=fmtp` rewriting | after create, before `setLocalDescription` | `applyOpusSettings` in `sdp.js` |
-| Priority and maximum bitrate | `sender.setParameters` | after `setLocalDescription` | `configureAudioSender` in `audio.js` |
+When the browser hides the page, an established call can pause for up to 30 seconds. Return to the tab promptly. Recovery requires the same verified session and intact transforms. Both sides authenticate fresh recovery data before resuming. The operating system can terminate a background tab. If the chat closed, exchange a fresh invitation and compare the new code before calling again.
 
-Both peers apply the same rewriting, so the negotiated session carries the
-parameters regardless of who called.
+## What the network can see
 
-## Audio
+WebRTC encrypts transport with DTLS-SRTP. SFrame protects the encoded frames with separate keys for each direction and media type. The verified SB3 channel carries call signalling and fresh key material. A TURN relay can observe addresses, timing and traffic volume. It does not receive the media decryption keys. Relay-only mode stops if a relay is unavailable.
 
-Speech has to stay intelligible on a bad link, and that goal drives every value
-below.
-
-### Opus parameters
-
-| Parameter | Value | Reason |
-| --- | --- | --- |
-| `minptime` | 10 | Smaller packetisation interval, lower latency (RFC 7587, section 7) |
-| `useinbandfec` | 1 | In-band forward error correction reconstructs a lost packet from the next one. This is the main lever for staying intelligible at 15 to 20 percent loss (RFC 6716, section 2.1.7) |
-| `usedtx` | 1 | Discontinuous transmission stops sending during silence, leaving the transport free for video and FEC (RFC 7587, section 3.1.3) |
-| `stereo` | 0 | Mono halves the bitrate with no loss for speech |
-| `maxaveragebitrate` | 32000 | Comfortable wideband speech |
-| `cbr` | 0 | Variable bitrate spends bits only when needed |
-
-### Redundancy
-
-RED (RFC 2198) carries the previous frame's payload alongside each packet, so
-isolated losses recover without retransmission. It is enabled only when the
-browser advertises `audio/red` in `RTCRtpSender.getCapabilities('audio')`, which
-Chromium does and others vary on; when absent it is skipped silently. RED is
-ordered before Opus in codec preferences.
-
-### Sender parameters
-
-| Parameter | Value | Reason |
-| --- | --- | --- |
-| `maxBitrate` | 40000 bps | Headroom above the 32 kbps Opus target for RED redundancy |
-| `priority` | `high` | Audio wins bandwidth arbitration against video within the connection |
-| `networkPriority` | `high` | DSCP hint so audio is prioritised on the wire |
-
-Audio is never throttled by the adaptation controller. Under sustained loss the
-video degrades and speech continues.
-
-## Video
-
-Codec preference order is VP9, AV1, H.264, VP8, applied through
-`setCodecPreferences`. Retransmission and FEC codecs are kept after the media
-codecs so they still function. VP9 and AV1 provide scalable coding; H.264 and VP8
-do not.
-
-### Scalable coding rather than simulcast
-
-This is a one-to-one connection with a single receiver, so one encoding with SVC
-is the right tool: a single stream that degrades by spatial or temporal layer. It
-is applied through `sender.setParameters` and needs no `addTransceiver` or rid
-configuration, which keeps it away from the media path that actually works.
-
-| Codec | scalabilityMode | maxBitrate | degradationPreference |
-| --- | --- | --- | --- |
-| VP9 | `L3T3_KEY` (3 spatial, 3 temporal, key-aligned) | 1.5 Mbps | `balanced` |
-| AV1 | `L1T3` | 1.2 Mbps | `maintain-framerate` |
-| H.264, VP8 | none | 1.5 Mbps | `balanced` |
-
-`networkPriority` is `medium`, below audio. If a browser rejects the scalability
-mode, which Firefox and Safari do in places, `configureVideoSender` retries with
-a plain encoding.
-
-### Why media is attached with addTrack
-
-An explicit `addTransceiver({ sendEncodings })` path was built and then removed,
-because it broke media on real devices in two ways. On the answering side,
-reusing the transceiver created by `setRemoteDescription` rejected the SVC
-parameters outright. On repeat and role-reversed calls, the reused transceiver
-directions desynchronised: the call connected and `ontrack` fired, but no media
-flowed.
-
-What ships instead attaches media with `addTrack`, reused across calls through
-`replaceTrack`, and lets the browser manage transceiver direction. This is what
-keeps audio and video flowing across reversed and repeated calls.
-
-Multi-rid simulcast primitives (`buildVideoSendEncodings`) are kept and tested for
-a future group-call path, but are not wired into the one-to-one flow. They need
-`addTransceiver({ sendEncodings })`, which requires the problems above to be
-solved first, ideally with a two-connection browser test rig that is not set up.
-The adaptation controller is already simulcast-aware for when that lands.
-
-## Transport feedback
-
-The call m-lines need RTCP feedback and header extensions present. Most browsers
-emit them already, so this is an idempotent safety net:
-
-| Media | RTCP feedback | Header extension |
-| --- | --- | --- |
-| Video | `transport-cc`, `nack`, `nack pli`, `ccm fir`, `goog-remb` | transport-wide congestion control |
-| Audio | `transport-cc`, `nack` | transport-wide congestion control |
-
-These are added only when missing, never duplicated, and applied only to primary
-codecs. Transport-wide congestion control is what feeds the bandwidth estimator
-that adaptation reads.
-
-Rewritten local SDP is applied with progressive fallback: full rewrite, then Opus
-only, then raw. A browser that rejects an injected line cannot break the call.
-
-## Adaptation
-
-`NetworkAdaptationController` samples `pc.getStats()` every second and reacts:
-
-| Condition | Action |
-| --- | --- |
-| Loss above 10 percent, or round trip above 300 ms | Reduce video `maxBitrate` by 20 percent, floor 100 kbps |
-| Loss below 3 percent and round trip below 150 ms, sustained 5 samples | Raise video `maxBitrate` by 10 percent, up to the ceiling |
-| `qualityLimitationReason` is `cpu` | Scale resolution down by 1.5, bitrate unchanged |
-
-Every change goes through `sender.setParameters`. There is no renegotiation and
-no track restart, so adaptation is invisible to the call. Audio is never touched.
-
-The decision function and the stats parsing are pure and unit-tested against
-recorded `getStats` output.
-
-### Quality indicator
-
-The same sample produces a coarse label shown in the call interface:
-
-| Label | Condition |
-| --- | --- |
-| Excellent | Loss below 3 percent and round trip below 150 ms |
-| Good | Loss below 7 percent and round trip below 250 ms |
-| Fair | Loss below 15 percent and round trip below 400 ms |
-| Weak | Anything else |
-
-It appears in the voice overlay, the video top bar, and as compact bars in the
-minimized widget, and stays hidden until the first sample has data.
-
-## Verifying a change
-
-Unit tests cover SDP rewriting, video codec selection and the adaptation
-decision:
-
-```bash
-npm test
-```
-
-For anything touching media in practice, open `chrome://webrtc-internals` during
-a call and check that:
-
-- outbound audio shows Opus with the fmtp parameters above, appearing as `red`
-  and `opus` on Chromium
-- throttling the link steps outbound video `targetBitrate` down within a second
-  or two and recovers when the link clears
-- audio bitrate holds steady while video adapts
-- the in-call indicator moves through Fair and Weak as the link degrades
+See [Encryption](CRYPTOGRAPHY.md) for the key lifecycle and [Network settings](CONFIGURATION.md) for ICE and TURN.

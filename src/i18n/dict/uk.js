@@ -52,44 +52,44 @@ export const DICTIONARY = {
     "unique.s1.titleTop": "Багатошарове",
     "unique.s1.titleBottom": "ядро шифрування",
     "unique.s1.collapsed": "Ядро шифрування",
-    "unique.s1.desc": "Обмін ключами ECDH P-384, корисне навантаження в AES-256-GCM, підписи ECDSA і повна валідація ASN.1 - зведені в один загартований конвеєр.",
+    "unique.s1.desc": "SB3 поєднує ECDH та ML-KEM для обміну ключами. Обидві сторони підписують обмін за допомогою ECDSA та ML-DSA.",
     "unique.s1.tags": [
         "ECDH P-384",
-        "AES-256-GCM",
-        "ECDSA",
-        "ASN.1"
+        "ML-KEM-1024",
+        "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "Чистий P2P",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "через WebRTC",
-    "unique.s2.collapsed": "Чистий P2P через WebRTC",
-    "unique.s2.desc": "Повідомлення йдуть напряму між пристроями через WebRTC. Жоден relay не тримає ваших даних - сервер лише допомагає двом учасникам знайти одне одного.",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC шукає пряме з’єднання. Якщо мережа його блокує, TURN може переслати зашифровані пакети.",
     "unique.s2.tags": [
-        "DTLS 1.3",
-        "Без relay"
+        "ICE · STUN",
+        "TURN"
     ],
     "unique.s3.titleTop": "Досконала",
     "unique.s3.titleBottom": "пряма секретність",
     "unique.s3.collapsed": "Пряма секретність",
-    "unique.s3.desc": "Сеансові ключі змінюються безперервно й відкидаються після використання, тож один скомпрометований ключ ніколи не відкриє попередніх розмов.",
+    "unique.s3.desc": "Double Ratchet створює окремий ключ для кожного повідомлення. AES-256-GCM шифрує текст і перевіряє його цілісність.",
     "unique.s3.tags": [
-        "Ефемерні ключі",
-        "Автоматична зміна"
+        "Double Ratchet",
+        "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "Маскування",
-    "unique.s4.titleBottom": "трафіку",
-    "unique.s4.collapsed": "Маскування трафіку",
-    "unique.s4.desc": "Розміри пакетів і паузи між ними доповнюються та рандомізуються, тож метадані не складаються в помітний візерунок навіть для того, хто стежить за каналом.",
+    "unique.s4.titleTop": "Звук і відео",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "Звук і відео",
+    "unique.s4.desc": "SFrame окремо шифрує аудіо й відеокадри в особистих і групових дзвінках. Якщо захист не працює, дзвінок зупиняється.",
     "unique.s4.tags": [
-        "Доповнення пакетів",
-        "Розкид у часі"
+        "DTLS-SRTP",
+        "SFrame",
+        "VP8"
     ],
-    "unique.s5.titleTop": "Жодного",
-    "unique.s5.titleBottom": "збору даних",
-    "unique.s5.collapsed": "Жодного збору даних",
-    "unique.s5.desc": "Без облікових записів, без журналів, без збереження повідомлень. На сервері немає нічого, що можна злити, вилучити за ухвалою чи продати.",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "Перевірте співрозмовника",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "Звірте всі сім цифр зі співрозмовником через довірений канал. Підтверджуйте код лише за повного збігу.",
     "unique.s5.tags": [
-        "Без облікових записів",
-        "Без журналів"
+        "SAS",
+        "SB3"
     ],
     "partners.eyebrow": "Партнери та екосистема",
     "partners.heading": "Нам довіряють наші партнери",
@@ -102,17 +102,17 @@ export const DICTIONARY = {
     "partners.inviteCta": "Почати розмову",
     "roadmap.eyebrow": "Дорожня карта",
     "roadmap.heading": "Як розвивався SecureBit",
-    "roadmap.subheading": "Від першого прототипу до децентралізованої мережі, стійкої до квантових обчислень, з повною валідацією ASN.1 на кожному рівні.",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "Пройдено {shipped} з {total} етапів",
     "roadmap.upcoming": "{upcoming} попереду",
     "roadmap.status.dev": "У розробці",
     "roadmap.keyFeatures": "Ключові можливості",
     "hero.headlineTop": "Приватний чат",
     "hero.headlineBottom": "без реєстрації",
-    "hero.subheading": "Ключі створюються на вашому пристрої й передаються напряму між учасниками. Без облікових записів і без серверів, що зберігають ваші повідомлення.",
+    "hero.subheading": "Спілкуйтеся без реєстрації. SB3 захищає повідомлення й файли, а SFrame — звук і відео в особистих та групових дзвінках.",
     "hero.diagramAlt": "Пряма зашифрована лінія до одного учасника, до якої долучаються ще двоє",
     "intro.createTitle": "Створити новий канал",
-    "intro.createDesc": "Ваш пристрій створює ключі та одноразове запрошення. Ніщо з цього не потрапляє на сервер.",
+    "intro.createDesc": "Ключі створюються на вашому пристрої й передаються напряму між учасниками. Без облікових записів і без серверів, що зберігають ваші повідомлення.",
     "intro.createCta": "Створити ключі та запрошення",
     "intro.joinTitle": "Приєднатися до каналу",
     "intro.joinDesc": "Відскануйте QR співрозмовника камерою або вставте його код запрошення.",
@@ -243,14 +243,14 @@ export const DICTIONARY = {
         "Біометрична автентифікація"
     ],
     "roadmap.r11.title": "SB3 · Чати й групи у вебверсії",
-    "roadmap.r11.sub": "Підтвердження доставки в групах",
+    "roadmap.r11.sub": "Звук і відео · SFrame",
     "roadmap.r11.date": "Зараз",
     "roadmap.r11.features": [
         "ECDH P-384 + ML-KEM-1024",
         "ECDSA P-384 + ML-DSA-87",
         "Double Ratchet · AES-256-GCM",
         "Підтвердження доставки в групах",
-        "SFrame · 1:1"
+        "Звук і відео · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "Децентралізована мережа",
     "roadmap.r12.sub": "Повністю децентралізована мережа",
@@ -278,12 +278,12 @@ export const DICTIONARY = {
         "Передбачувальна безпека",
         "Автономний захист від атак"
     ],
-    "handshake.step1": "Створення пари ключів ECDH P-384",
-    "handshake.step2": "Обчислення коду перевірки",
-    "handshake.step3": "Закріплення прямої секретності",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "Захищаємо ваш канал",
     "handshake.answerTitle": "Готуємо вашу відповідь",
-    "handshake.securingDesc": "Створюємо ключі, здатні витримати втручання.",
+    "handshake.securingDesc": "Браузер створить нові ключі й одноразове запрошення.",
     "handshake.shareTitle": "Поділіться запрошенням",
     "handshake.sendAnswerTitle": "Надішліть відповідь назад",
     "handshake.shareDesc": "Покажіть QR-код або надішліть код співрозмовнику. Він одноразовий і скоро втратить чинність.",

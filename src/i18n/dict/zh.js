@@ -52,44 +52,44 @@ export const DICTIONARY = {
     "unique.s1.titleTop": "分层的",
     "unique.s1.titleBottom": "加密内核",
     "unique.s1.collapsed": "加密内核",
-    "unique.s1.desc": "ECDH P-384 密钥交换、AES-256-GCM 载荷、ECDSA 签名与完整的 ASN.1 校验，汇成一条加固的流水线。",
+    "unique.s1.desc": "SB3 结合 ECDH 和 ML-KEM 交换密钥。双方使用 ECDSA 和 ML-DSA 对密钥交换进行签名。",
     "unique.s1.tags": [
         "ECDH P-384",
-        "AES-256-GCM",
-        "ECDSA",
-        "ASN.1"
+        "ML-KEM-1024",
+        "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "纯粹的 P2P",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "基于 WebRTC",
-    "unique.s2.collapsed": "基于 WebRTC 的纯 P2P",
-    "unique.s2.desc": "消息通过 WebRTC 在设备之间直接传递。没有中继保存你的数据 —— 服务器只帮两端彼此找到对方。",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC 尝试直接连接。如果网络阻止直连，TURN 可以转发加密数据包。",
     "unique.s2.tags": [
-        "DTLS 1.3",
-        "无中继"
+        "ICE · STUN",
+        "TURN"
     ],
     "unique.s3.titleTop": "完美的",
     "unique.s3.titleBottom": "前向保密",
     "unique.s3.collapsed": "前向保密",
-    "unique.s3.desc": "会话密钥持续轮换，用后即弃，因此单个泄露的密钥永远打不开此前的对话。",
+    "unique.s3.desc": "Double Ratchet 为每条消息派生新密钥。AES-256-GCM 加密文本并验证其完整性。",
     "unique.s3.tags": [
-        "临时密钥",
-        "自动轮换"
+        "Double Ratchet",
+        "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "流量",
-    "unique.s4.titleBottom": "混淆",
-    "unique.s4.collapsed": "流量混淆",
-    "unique.s4.desc": "数据包的大小与时间间隔会被填充并随机化，即使有人盯着线路，也看不出元数据的规律。",
+    "unique.s4.titleTop": "音视频",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "音视频",
+    "unique.s4.desc": "SFrame 分别加密一对一和群组通话的音频帧和视频帧。保护失效时通话终止。",
     "unique.s4.tags": [
-        "数据包填充",
-        "时间抖动"
+        "DTLS-SRTP",
+        "SFrame",
+        "VP8"
     ],
-    "unique.s5.titleTop": "零数据",
-    "unique.s5.titleBottom": "收集",
-    "unique.s5.collapsed": "零数据收集",
-    "unique.s5.desc": "没有账号，没有日志，不保存消息。服务器上没有任何可以泄露、被调取或被出售的东西。",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "验证对方",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "请通过可信渠道与对方核对全部七位数字。仅在完全一致时确认。",
     "unique.s5.tags": [
-        "无需账号",
-        "没有日志"
+        "SAS",
+        "SB3"
     ],
     "partners.eyebrow": "合作伙伴与生态",
     "partners.heading": "合作伙伴信赖我们",
@@ -102,17 +102,17 @@ export const DICTIONARY = {
     "partners.inviteCta": "开始洽谈",
     "roadmap.eyebrow": "开发路线图",
     "roadmap.heading": "SecureBit 的演进",
-    "roadmap.subheading": "从第一个原型走向抗量子的去中心化网络，每一层都有完整的 ASN.1 校验。",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "已完成 {total} 个里程碑中的 {shipped} 个",
     "roadmap.upcoming": "还有 {upcoming} 个",
     "roadmap.status.dev": "开发中",
     "roadmap.keyFeatures": "核心功能",
     "hero.headlineTop": "私密聊天",
     "hero.headlineBottom": "无需注册",
-    "hero.subheading": "密钥在你的设备上生成，并在两端之间直接交换。无需账号，没有服务器保存你的消息。",
+    "hero.subheading": "无需注册即可聊天。SB3 保护消息和文件，SFrame 保护一对一和群组语音及视频通话。",
     "hero.diagramAlt": "通向一位联系人的直接加密线路，随后又有两位加入",
     "intro.createTitle": "创建新通道",
-    "intro.createDesc": "你的设备会生成密钥和一次性邀请。这些都不会经过任何服务器。",
+    "intro.createDesc": "密钥在你的设备上生成，并在两端之间直接交换。无需账号，没有服务器保存你的消息。",
     "intro.createCta": "生成密钥与邀请",
     "intro.joinTitle": "加入通道",
     "intro.joinDesc": "用相机扫描对方的二维码，或粘贴对方的邀请代码。",
@@ -243,14 +243,14 @@ export const DICTIONARY = {
         "生物识别验证"
     ],
     "roadmap.r11.title": "SB3 · 网页版聊天与群组",
-    "roadmap.r11.sub": "群聊消息送达确认",
+    "roadmap.r11.sub": "音视频 · SFrame",
     "roadmap.r11.date": "当前",
     "roadmap.r11.features": [
         "ECDH P-384 + ML-KEM-1024",
         "ECDSA P-384 + ML-DSA-87",
         "Double Ratchet · AES-256-GCM",
         "群聊消息送达确认",
-        "SFrame · 1:1"
+        "音视频 · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "去中心化网络",
     "roadmap.r12.sub": "完全去中心化的网络",
@@ -278,12 +278,12 @@ export const DICTIONARY = {
         "预测性安全",
         "自主的攻击防护"
     ],
-    "handshake.step1": "正在生成 ECDH P-384 密钥对",
-    "handshake.step2": "正在推导校验码",
-    "handshake.step3": "正在固定前向保密",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "正在保护你的通道",
     "handshake.answerTitle": "正在生成你的应答",
-    "handshake.securingDesc": "正在锻造足以抵御篡改的密钥。",
+    "handshake.securingDesc": "浏览器将生成新密钥和一次性邀请。",
     "handshake.shareTitle": "分享你的邀请",
     "handshake.sendAnswerTitle": "把应答发回去",
     "handshake.shareDesc": "把二维码给对方看，或把代码发给对方。它只能用一次，而且很快过期。",

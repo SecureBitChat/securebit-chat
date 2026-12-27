@@ -32,6 +32,7 @@ export class VerifiedChats {
 }
 
 export function createMeshLink({gid,sessionId,factory,prepareIce,onFrame,onState,onDead}){
+    let media;
     let pc,peer,channel,closed=false,ready=false,started=false,answerApplied=false;
     const check=ok=>{if(closed||!ok)throw Error('SB3 mesh unavailable')};
     const timeout=setTimeout(fail,45000);
@@ -60,15 +61,19 @@ export function createMeshLink({gid,sessionId,factory,prepareIce,onFrame,onState
             // Only GroupSession's signed offer/answer path can create this
             // link. Both commitments are vouched for by the confirmed roster.
             const {code}=await channel.begin();
-            await channel.confirm(code);
+            const session=await channel.confirm(code);
             if(!role)await channel.send('SB3 ready');
             else check(await channel.readMessage()==='SB3 ready');
             check(true);
             clearTimeout(timeout);
+            const {mediaPort}=await import('./groupMedia.mjs');
+            check(true);
+            media=mediaPort(pc,channel,session,()=>ready&&!closed);
             ready=true;
             await onState(sessionId,true);
             while(!closed){
                 const text=await channel.readMessage();
+                if(media.receive(text))continue;
                 check(readRecord(text,frame=>{
                     check(frame.gid===gid);
                     onFrame(sessionId,frame);
@@ -109,7 +114,7 @@ export function createMeshLink({gid,sessionId,factory,prepareIce,onFrame,onState
             return text;
         }catch(e){close();throw e}
     }
-    return {sessionId,close,disconnect:close,isConnected:()=>ready&&!closed,
+    return {get media(){return media},sessionId,close,disconnect:close,isConnected:()=>ready&&!closed,
         createOffer:()=>start(0),createAnswer:text=>start(1,text),
         async acceptAnswer(text){
             try{

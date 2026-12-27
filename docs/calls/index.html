@@ -9,27 +9,27 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <title>Voice and video calls - SecureBit.chat</title>
-    <meta name="description" content="Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.">
+    <meta name="description" content="Make private and group voice or video calls in SecureBit.chat. Learn how SFrame protects each track and what to check if a call cannot connect.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://securebit.chat/docs/calls/">
     <link rel="icon" type="image/x-icon" href="/logo/favicon.ico">
     <meta property="og:site_name" content="SecureBit.chat">
     <meta property="og:title" content="Voice and video calls - SecureBit.chat">
-    <meta property="og:description" content="Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.">
+    <meta property="og:description" content="Make private and group voice or video calls in SecureBit.chat. Learn how SFrame protects each track and what to check if a call cannot connect.">
     <meta property="og:url" content="https://securebit.chat/docs/calls/">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://securebit.chat/assets/social-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Voice and video calls - SecureBit.chat">
-    <meta name="twitter:description" content="Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.">
+    <meta name="twitter:description" content="Make private and group voice or video calls in SecureBit.chat. Learn how SFrame protects each track and what to check if a call cannot connect.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Voice and video calls",
-  "description": "Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.",
+  "description": "Make private and group voice or video calls in SecureBit.chat. Learn how SFrame protects each track and what to check if a call cannot connect.",
   "url": "https://securebit.chat/docs/calls/",
   "inLanguage": "en",
   "isPartOf": {
@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798339697639">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798339697639">
-    <script defer src="/src/scripts/public-header.js?v=1798339697639"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798401784266"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798401784266">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798401784266">
+    <script defer src="/src/scripts/public-header.js?v=1798401784266"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -212,7 +212,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <h2>Concepts</h2>
     <a href="/docs/architecture/">Architecture</a>
     <a href="/docs/cryptography/">Encryption</a>
-    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 (legacy)</a>
     <h2>Operate</h2>
     <a href="/docs/configuration/">Configuration</a>
     <a class="on" aria-current="page" href="/docs/calls/">Voice and video calls</a>
@@ -229,278 +229,28 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <article class="doc">
         <a class="eyebrow" href="/docs/">Documentation</a>
         <h1>Voice and video calls</h1>
+        <p>The handset starts a voice call. The camera starts a video call. In both cases the web app requires SFrame in addition to WebRTC transport encryption. This applies to private calls and to each pair in a group.</p>
 
-<section class="chapter"><h2 id="what-is-protected-in-web-6100">What is protected in web 6.10.0</h2>
-        <p>Start from a verified <a href="/docs/cryptography/">SB3 conversation</a>. The two call buttons offer different protection.</p>
-        <h3 id="voice-calls">Voice calls</h3>
-        <p>The voice button requires WebRTC encoded transforms. The call uses an isolated media connection with SFrame on top of DTLS-SRTP. The endpoints exchange fresh, sender-specific key material inside the verified SB3 session. TURN does not receive the media keys. Missing support or a failed transform stops the call. The client never retries as an ordinary audio call.</p>
-        <h3 id="video-calls">Video calls</h3>
-        <p>The video button adds media to the verified chat connection. SB3 protects signalling. DTLS-SRTP protects both microphone and camera tracks in this mode. Video calls do not include the additional SFrame layer. Group calls are disabled.</p>
-        <h3 id="network-interruptions">Network interruptions</h3>
-        <p>ICE can use TURN if a direct path fails. Relay-only stays relay-only. During a short interruption the voice connection may resume if the chat is still verified. If the chat closes, exchange fresh invitations and verify again. Browser suspension can still interrupt calls.</p>
-        <p>The tuning notes below cover the standard video-call pipeline. The protected voice path lives in src/network/sframe.</p></section>
-<section class="chapter"><h2 id="where-the-settings-attach">Where the settings attach</h2>
-        <p>A single <code>RTCRtpSender</code> cannot express codec ordering or fmtp parameters, so
-        configuring a sender is spread across three WebRTC surfaces, each at the point in
-        the lifecycle where it works:</p>
-        <div class="tablewrap"><table>
-        <thead>
-        <tr>
-        <th>Concern</th>
-        <th>Surface</th>
-        <th>When</th>
-        <th>Implementation</th>
-        </tr>
-        </thead>
-        <tbody><tr>
-        <td>Codec ordering (RED before Opus)</td>
-        <td><code>transceiver.setCodecPreferences</code></td>
-        <td>before creating the offer or answer</td>
-        <td><code>applyAudioCodecPreferences</code> in <code>audio.js</code></td>
-        </tr>
-        <tr>
-        <td>Opus FEC, DTX, bitrate</td>
-        <td>SDP <code>a=fmtp</code> rewriting</td>
-        <td>after create, before <code>setLocalDescription</code></td>
-        <td><code>applyOpusSettings</code> in <code>sdp.js</code></td>
-        </tr>
-        <tr>
-        <td>Priority and maximum bitrate</td>
-        <td><code>sender.setParameters</code></td>
-        <td>after <code>setLocalDescription</code></td>
-        <td><code>configureAudioSender</code> in <code>audio.js</code></td>
-        </tr>
-        </tbody></table></div>
-        <p>Both peers apply the same rewriting, so the negotiated session carries the
-        parameters regardless of who called.</p></section>
-<section class="chapter"><h2 id="audio">Audio</h2>
-        <p>Speech has to stay intelligible on a bad link, and that goal drives every value
-        below.</p>
-        <h3 id="opus-parameters">Opus parameters</h3>
-        <div class="tablewrap"><table>
-        <thead>
-        <tr>
-        <th>Parameter</th>
-        <th>Value</th>
-        <th>Reason</th>
-        </tr>
-        </thead>
-        <tbody><tr>
-        <td><code>minptime</code></td>
-        <td>10</td>
-        <td>Smaller packetisation interval, lower latency (RFC 7587, section 7)</td>
-        </tr>
-        <tr>
-        <td><code>useinbandfec</code></td>
-        <td>1</td>
-        <td>In-band forward error correction reconstructs a lost packet from the next one. This is the main lever for staying intelligible at 15 to 20 percent loss (RFC 6716, section 2.1.7)</td>
-        </tr>
-        <tr>
-        <td><code>usedtx</code></td>
-        <td>1</td>
-        <td>Discontinuous transmission stops sending during silence, leaving the transport free for video and FEC (RFC 7587, section 3.1.3)</td>
-        </tr>
-        <tr>
-        <td><code>stereo</code></td>
-        <td>0</td>
-        <td>Mono halves the bitrate with no loss for speech</td>
-        </tr>
-        <tr>
-        <td><code>maxaveragebitrate</code></td>
-        <td>32000</td>
-        <td>Comfortable wideband speech</td>
-        </tr>
-        <tr>
-        <td><code>cbr</code></td>
-        <td>0</td>
-        <td>Variable bitrate spends bits only when needed</td>
-        </tr>
-        </tbody></table></div>
-        <h3 id="redundancy">Redundancy</h3>
-        <p>RED (RFC 2198) carries the previous frame&#39;s payload alongside each packet, so
-        isolated losses recover without retransmission. It is enabled only when the
-        browser advertises <code>audio/red</code> in <code>RTCRtpSender.getCapabilities(&#39;audio&#39;)</code>, which
-        Chromium does and others vary on; when absent it is skipped silently. RED is
-        ordered before Opus in codec preferences.</p>
-        <h3 id="sender-parameters">Sender parameters</h3>
-        <div class="tablewrap"><table>
-        <thead>
-        <tr>
-        <th>Parameter</th>
-        <th>Value</th>
-        <th>Reason</th>
-        </tr>
-        </thead>
-        <tbody><tr>
-        <td><code>maxBitrate</code></td>
-        <td>40000 bps</td>
-        <td>Headroom above the 32 kbps Opus target for RED redundancy</td>
-        </tr>
-        <tr>
-        <td><code>priority</code></td>
-        <td><code>high</code></td>
-        <td>Audio wins bandwidth arbitration against video within the connection</td>
-        </tr>
-        <tr>
-        <td><code>networkPriority</code></td>
-        <td><code>high</code></td>
-        <td>DSCP hint so audio is prioritised on the wire</td>
-        </tr>
-        </tbody></table></div>
-        <p>Audio is never throttled by the adaptation controller. Under sustained loss the
-        video degrades and speech continues.</p></section>
-<section class="chapter"><h2 id="video">Video</h2>
-        <p>Codec preference order is VP9, AV1, H.264, VP8, applied through
-        <code>setCodecPreferences</code>. Retransmission and FEC codecs are kept after the media
-        codecs so they still function. VP9 and AV1 provide scalable coding; H.264 and VP8
-        do not.</p>
-        <h3 id="scalable-coding-rather-than-simulcast">Scalable coding rather than simulcast</h3>
-        <p>This is a one-to-one connection with a single receiver, so one encoding with SVC
-        is the right tool: a single stream that degrades by spatial or temporal layer. It
-        is applied through <code>sender.setParameters</code> and needs no <code>addTransceiver</code> or rid
-        configuration, which keeps it away from the media path that actually works.</p>
-        <div class="tablewrap"><table>
-        <thead>
-        <tr>
-        <th>Codec</th>
-        <th>scalabilityMode</th>
-        <th>maxBitrate</th>
-        <th>degradationPreference</th>
-        </tr>
-        </thead>
-        <tbody><tr>
-        <td>VP9</td>
-        <td><code>L3T3_KEY</code> (3 spatial, 3 temporal, key-aligned)</td>
-        <td>1.5 Mbps</td>
-        <td><code>balanced</code></td>
-        </tr>
-        <tr>
-        <td>AV1</td>
-        <td><code>L1T3</code></td>
-        <td>1.2 Mbps</td>
-        <td><code>maintain-framerate</code></td>
-        </tr>
-        <tr>
-        <td>H.264, VP8</td>
-        <td>none</td>
-        <td>1.5 Mbps</td>
-        <td><code>balanced</code></td>
-        </tr>
-        </tbody></table></div>
-        <p><code>networkPriority</code> is <code>medium</code>, below audio. If a browser rejects the scalability
-        mode, which Firefox and Safari do in places, <code>configureVideoSender</code> retries with
-        a plain encoding.</p>
-        <h3 id="why-media-is-attached-with-addtrack">Why media is attached with addTrack</h3>
-        <p>An explicit <code>addTransceiver({ sendEncodings })</code> path was built and then removed,
-        because it broke media on real devices in two ways. On the answering side,
-        reusing the transceiver created by <code>setRemoteDescription</code> rejected the SVC
-        parameters outright. On repeat and role-reversed calls, the reused transceiver
-        directions desynchronised: the call connected and <code>ontrack</code> fired, but no media
-        flowed.</p>
-        <p>What ships instead attaches media with <code>addTrack</code>, reused across calls through
-        <code>replaceTrack</code>, and lets the browser manage transceiver direction. This is what
-        keeps audio and video flowing across reversed and repeated calls.</p>
-        <p>Multi-rid simulcast primitives (<code>buildVideoSendEncodings</code>) are kept and tested for
-        a future group-call path, but are not wired into the one-to-one flow. They need
-        <code>addTransceiver({ sendEncodings })</code>, which requires the problems above to be
-        solved first, ideally with a two-connection browser test rig that is not set up.
-        The adaptation controller is already simulcast-aware for when that lands.</p></section>
-<section class="chapter"><h2 id="transport-feedback">Transport feedback</h2>
-        <p>The call m-lines need RTCP feedback and header extensions present. Most browsers
-        emit them already, so this is an idempotent safety net:</p>
-        <div class="tablewrap"><table>
-        <thead>
-        <tr>
-        <th>Media</th>
-        <th>RTCP feedback</th>
-        <th>Header extension</th>
-        </tr>
-        </thead>
-        <tbody><tr>
-        <td>Video</td>
-        <td><code>transport-cc</code>, <code>nack</code>, <code>nack pli</code>, <code>ccm fir</code>, <code>goog-remb</code></td>
-        <td>transport-wide congestion control</td>
-        </tr>
-        <tr>
-        <td>Audio</td>
-        <td><code>transport-cc</code>, <code>nack</code></td>
-        <td>transport-wide congestion control</td>
-        </tr>
-        </tbody></table></div>
-        <p>These are added only when missing, never duplicated, and applied only to primary
-        codecs. Transport-wide congestion control is what feeds the bandwidth estimator
-        that adaptation reads.</p>
-        <p>Rewritten local SDP is applied with progressive fallback: full rewrite, then Opus
-        only, then raw. A browser that rejects an injected line cannot break the call.</p></section>
-<section class="chapter"><h2 id="adaptation">Adaptation</h2>
-        <p><code>NetworkAdaptationController</code> samples <code>pc.getStats()</code> every second and reacts:</p>
-        <div class="tablewrap"><table>
-        <thead>
-        <tr>
-        <th>Condition</th>
-        <th>Action</th>
-        </tr>
-        </thead>
-        <tbody><tr>
-        <td>Loss above 10 percent, or round trip above 300 ms</td>
-        <td>Reduce video <code>maxBitrate</code> by 20 percent, floor 100 kbps</td>
-        </tr>
-        <tr>
-        <td>Loss below 3 percent and round trip below 150 ms, sustained 5 samples</td>
-        <td>Raise video <code>maxBitrate</code> by 10 percent, up to the ceiling</td>
-        </tr>
-        <tr>
-        <td><code>qualityLimitationReason</code> is <code>cpu</code></td>
-        <td>Scale resolution down by 1.5, bitrate unchanged</td>
-        </tr>
-        </tbody></table></div>
-        <p>Every change goes through <code>sender.setParameters</code>. There is no renegotiation and
-        no track restart, so adaptation is invisible to the call. Audio is never touched.</p>
-        <p>The decision function and the stats parsing are pure and unit-tested against
-        recorded <code>getStats</code> output.</p>
-        <h3 id="quality-indicator">Quality indicator</h3>
-        <p>The same sample produces a coarse label shown in the call interface:</p>
-        <div class="tablewrap"><table>
-        <thead>
-        <tr>
-        <th>Label</th>
-        <th>Condition</th>
-        </tr>
-        </thead>
-        <tbody><tr>
-        <td>Excellent</td>
-        <td>Loss below 3 percent and round trip below 150 ms</td>
-        </tr>
-        <tr>
-        <td>Good</td>
-        <td>Loss below 7 percent and round trip below 250 ms</td>
-        </tr>
-        <tr>
-        <td>Fair</td>
-        <td>Loss below 15 percent and round trip below 400 ms</td>
-        </tr>
-        <tr>
-        <td>Weak</td>
-        <td>Anything else</td>
-        </tr>
-        </tbody></table></div>
-        <p>It appears in the voice overlay, the video top bar, and as compact bars in the
-        minimized widget, and stays hidden until the first sample has data.</p></section>
-<section class="chapter"><h2 id="verifying-a-change">Verifying a change</h2>
-        <p>Unit tests cover SDP rewriting, video codec selection and the adaptation
-        decision:</p>
-        <pre><code class="language-bash">npm test
-        </code></pre>
-        <p>For anything touching media in practice, open <code>chrome://webrtc-internals</code> during
-        a call and check that:</p>
-        <ul>
-        <li>outbound audio shows Opus with the fmtp parameters above, appearing as <code>red</code>
-        and <code>opus</code> on Chromium</li>
-        <li>throttling the link steps outbound video <code>targetBitrate</code> down within a second
-        or two and recovers when the link clears</li>
-        <li>audio bitrate holds steady while video adapts</li>
-        <li>the in-call indicator moves through Fair and Weak as the link degrades</li>
-        </ul></section>
+<section class="chapter"><h2 id="call-one-person">Call one person</h2>
+        <ol>
+        <li>Open the <a href="/docs/architecture/">verified chat</a>. If you still see the seven digits, finish verification on both devices first.</li>
+        <li>Select the handset or camera. Allow microphone access, and camera access for video. Your contact must accept.</li>
+        <li>Wait for the connection to become active. The browser checks protected frames in both directions before enabling live sound or picture.</li>
+        <li>Mute or unmute the microphone as needed. In a video call you can turn the camera off or switch cameras. To move from voice to video, end the voice call and start a new video call.</li>
+        <li>Hang up to release the call tracks. The verified text conversation can stay open.</li>
+        </ol></section>
+<section class="chapter"><h2 id="call-a-group">Call a group</h2>
+        <p>Start in the first verified conversation. Use <strong>Add participant</strong> to keep the current contact selected and invite your other verified contacts. Everyone compares the group safety code. Once the group is ready, use the handset or camera in its header.</p>
+        <p>Each recipient can join or dismiss the invitation. Joining the text group never turns on a microphone. The browser captures once and sends separately protected streams to the other participants. Each pair needs a working SB3 connection, which may run through TURN. A member who receives a call invitation can still be waiting for a media connection.</p>
+        <p>A three-person video call needs two outgoing and two incoming connections on each device. Larger groups use more upload bandwidth and processing power. If video stalls, end the call and explicitly start a voice call.</p></section>
+<section class="chapter"><h2 id="browser-and-device-checks">Browser and device checks</h2>
+        <p>Use the latest web app over HTTPS on all devices. Calls require WebRTC encoded transforms through <code>RTCRtpScriptTransform</code> and a working media worker. Video also requires VP8. If a browser lacks support or a transform fails, the affected call connection cannot continue. The app never retries with ordinary WebRTC media or an SB2 chat.</p>
+        <p>If no one can hear you, check the selected microphone, site permissions and mute button. If one participant is missing, check their connection and browser support. A successful text message alone cannot establish that media works.</p></section>
+<section class="chapter"><h2 id="what-happens-if-the-screen-locks">What happens if the screen locks?</h2>
+        <p>When the browser hides the page, an established call can pause for up to 30 seconds. Return to the tab promptly. Recovery requires the same verified session and intact transforms. Both sides authenticate fresh recovery data before resuming. The operating system can terminate a background tab. If the chat closed, exchange a fresh invitation and compare the new code before calling again.</p></section>
+<section class="chapter"><h2 id="what-the-network-can-see">What the network can see</h2>
+        <p>WebRTC encrypts transport with DTLS-SRTP. SFrame protects the encoded frames with separate keys for each direction and media type. The verified SB3 channel carries call signalling and fresh key material. A TURN relay can observe addresses, timing and traffic volume. It does not receive the media decryption keys. Relay-only mode stops if a relay is unavailable.</p>
+        <p>See <a href="/docs/cryptography/">Encryption</a> for the key lifecycle and <a href="/docs/configuration/">Network settings</a> for ICE and TURN.</p></section>
     </article>
     <div class="cta">
         <a class="inl" href="/docs/">All documentation</a>

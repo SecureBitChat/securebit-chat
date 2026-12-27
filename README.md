@@ -27,16 +27,18 @@ SecureBit.chat is a browser-based, peer-to-peer messenger built on **WebRTC** an
 
 - Private messages, files and voice notes in the browser.
 - Group text with signed delivery confirmations.
-- One-to-one voice calls with mandatory SFrame and video calls with DTLS-SRTP.
+- One-to-one and group calls with SFrame protection for both voice and video.
 - Direct WebRTC when available, TURN for restrictive networks and an optional relay-only mode.
 
 ## How it works
 
-Both browsers now need a fresh SB3 invitation. Compare the seven digits together before you confirm. If one person still has an older version open, reload both pages and start again.
+1. Open the current web app on both devices. Choose **Generate keys & invitation** and share the QR code or invitation text privately.
+2. Your contact opens **Join**, scans or pastes the invitation and sends the answer back. Enter that answer in the original chat card and choose **Establish connection**.
+3. Compare all seven digits in person or through a trusted independent channel. Both people enter and confirm the matching code. If anything differs, reject the attempt. New web chats never retry with SB2.
 
 To make a group, open your first verified chat and choose **Add participant**. A count of **2/2** means both other clients accepted the message. It does not tell you who read it.
 
-Files and one-to-one calls are available in the verified chat. Voice calls require SFrame support at both ends. Video calls use DTLS-SRTP. Group calls are unavailable in SB3.
+Start a voice or video call in a verified chat or group. Each pair uses SFrame over DTLS-SRTP, with separate keys for sound and picture. A client that cannot use SFrame cannot join the call. The web app keeps the invitation, QR code and seven-digit check in the original chat setup screen.
 
 ## Security model
 
@@ -123,7 +125,7 @@ Everything technical lives in [`doc/`](doc/README.md).
 | [`doc/ARCHITECTURE.md`](doc/ARCHITECTURE.md) | How a session is established, verified and torn down |
 | [`doc/CRYPTOGRAPHY.md`](doc/CRYPTOGRAPHY.md) | Key schedule, the Double Ratchet, verification, memory handling |
 | [`doc/CONFIGURATION.md`](doc/CONFIGURATION.md) | Deployment, ICE and TURN, privacy modes, file policy |
-| [`doc/CALLS.md`](doc/CALLS.md) | Voice and video: codecs, adaptation, and why each value was chosen |
+| [`doc/CALLS.md`](doc/CALLS.md) | Start a private or group call, check browser support and diagnose interruptions |
 | [`doc/API.md`](doc/API.md) | Internal interfaces |
 | [`doc/CONTRIBUTING.md`](doc/CONTRIBUTING.md) | Development workflow |
 | [`doc/USE-POLICY.md`](doc/USE-POLICY.md) | Terms of use and the limits of what the software protects |

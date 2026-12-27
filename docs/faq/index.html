@@ -43,7 +43,7 @@
       "name": "Do I need an account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>No. There is nothing to register, no email address, no phone number and no password. You open the page, your browser generates a key pair, and you send the resulting invitation to the person you want to talk to. Nothing about you is stored anywhere, because there is nowhere to store it.</p>"
+        "text": "<p>No. You do not need an email address, phone number or password. Generate an invitation in your browser and share it with your contact. The hosted TURN service uses temporary credentials to relay encrypted packets when needed.</p>"
       }
     },
     {
@@ -51,7 +51,7 @@
       "name": "Where are my messages stored?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Messages travel between the browsers over WebRTC and are held only in the memory of the two devices taking part. There is no message server, no database and no backup — which also means a conversation you close is gone, and nobody can hand it over later because nobody has it.</p>"
+        "text": "<p>The web conversation lives on the participating devices. SecureBit does not keep a server archive or restore history after a chat closes. A participant can still copy messages, save files or record a call.</p>"
       }
     },
     {
@@ -59,7 +59,7 @@
       "name": "Is there a server in the middle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.</p> <p>You still exchange the invitation and answer yourself by QR code, text or link. Compare the safety code over a trusted channel before confirming. See <a href=\"/docs/architecture/\">ARCHITECTURE.md</a>.</p>"
+        "text": "<p>Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.</p> <p>You exchange the invitation and answer yourself by QR code or copied text. Compare the safety code over a trusted channel before confirming. See <a href=\"/docs/architecture/\">ARCHITECTURE.md</a>.</p>"
       }
     },
     {
@@ -75,7 +75,15 @@
       "name": "What is the safety code, and why do I have to compare it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>It is a short code derived from both sides of the completed key exchange. If the two of you see the same code, nobody sat in the middle of the exchange; if someone did, the codes differ and the session is not what it claims to be.</p> <p>The comparison has to happen over a channel an attacker cannot impersonate — in person, or a voice you recognise. Comparing it inside the chat itself proves nothing. It is enforced rather than merely displayed: until both sides confirm, reconnection signalling, call setup, delivery receipts and incoming file transfers are all refused, and three incorrect entries end the session.</p>"
+        "text": "<p>The seven digits represent the current key exchange. Compare them in person or over a trusted independent channel. Both people enter and confirm the matching code. If the numbers differ, reject the attempt. Never accept a replacement code sent by someone whose identity you have not checked.</p>"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an old invitation fail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "<p>The web client requires SB3 and a fresh invitation. An attempt expires within ten minutes. Update both browsers, reopen the web app and exchange a new invitation and answer. A new chat cannot fall back to SB2.</p>"
       }
     },
     {
@@ -115,7 +123,15 @@
       "name": "Does TURN change call encryption?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>No. TURN forwards encrypted traffic and can observe connection metadata. One-to-one voice requires SFrame over DTLS-SRTP. A video call uses DTLS-SRTP for sound and picture. See <a href=\"/docs/calls/\">Calls</a>.</p>"
+        "text": "<p>No. A relay forwards encrypted packets and can see connection metadata. Private and group calls require SFrame over DTLS-SRTP. Audio and video use separate keys. See <a href=\"/docs/calls/\">Calls</a>.</p>"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I chat if my browser cannot make a call?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "<p>Yes, if the SB3 conversation is verified. Calls additionally require encoded transforms, microphone access and, for video, a camera and VP8. If those requirements are missing the call cannot start in that mode. Try a compatible browser on both devices.</p>"
       }
     },
     {
@@ -123,7 +139,7 @@
       "name": "Can I send files, and how large?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Yes, over the same encrypted channel, with a per-file AES-GCM key and a SHA-256 integrity check. The receiver sees name, size and type and has to accept before any buffer is allocated or a single chunk is sent.</p> <p>The ceiling is 100 MB per file, with lower limits by category: images 25 MB, PDFs 50 MB, text 10 MB, archives 100 MB, audio 20 MB. Executable and scriptable formats are blocked outright — <code>.exe</code>, <code>.js</code>, <code>.html</code>, <code>.svg</code> and others — and the file extension, not the browser-supplied MIME type, is the boundary that decides.</p>"
+        "text": "<p>Yes, over the same encrypted channel, with a per-file AES-GCM key and a SHA-256 integrity check. The receiver sees name, size and type and has to accept before the transfer begins. Short voice notes that pass the size and format checks may arrive automatically.</p> <p>The ceiling is 100 MB per file, with lower limits by category: images 25 MB, PDFs 50 MB, text 10 MB, archives 100 MB, audio 20 MB. Executable and scriptable formats are blocked outright — <code>.exe</code>, <code>.js</code>, <code>.html</code>, <code>.svg</code> and others — and the file extension, not the browser-supplied MIME type, is the boundary that decides.</p>"
       }
     },
     {
@@ -131,7 +147,7 @@
       "name": "Are group chats and calls supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Group text is available. Select <strong>Add participant</strong> in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Calls are one-to-one only.</p>"
+        "text": "<p>Group text is available. Select <strong>Add participant</strong> in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Use the handset or camera in the verified group to invite members to a voice or video call. Everyone chooses whether to join.</p>"
       }
     },
     {
@@ -139,7 +155,7 @@
       "name": "Is there a mobile app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>SecureBit has native Android and iOS clients. This site offers an Android APK. You can also use SecureBit in a mobile browser and add it to your home screen. This installs the web app, which is separate from the native client.</p>"
+        "text": "<p>SecureBit has native Android and iOS clients. This site offers an Android APK. You can also use SecureBit in a mobile browser and add it to your home screen. This installs the web app, which is separate from the native client. For the SB3 and SFrame workflows described here, use the current web app on each device.</p>"
       }
     },
     {
@@ -153,10 +169,10 @@
   ]
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798339697639">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798339697639">
-    <script defer src="/src/scripts/public-header.js?v=1798339697639"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798401784266"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798401784266">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798401784266">
+    <script defer src="/src/scripts/public-header.js?v=1798401784266"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -296,8 +312,8 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     .chapter { padding:16px }
 }
     </style>
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798339697639">
-    <script defer src="/src/scripts/faq-anchor.js?v=1798339697639"></script>
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798401784266">
+    <script defer src="/src/scripts/faq-anchor.js?v=1798401784266"></script>
 </head>
 <body>
     <header class="sb-public">
@@ -325,7 +341,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <h2>Concepts</h2>
     <a href="/docs/architecture/">Architecture</a>
     <a href="/docs/cryptography/">Encryption</a>
-    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 (legacy)</a>
     <h2>Operate</h2>
     <a href="/docs/configuration/">Configuration</a>
     <a href="/docs/calls/">Voice and video calls</a>
@@ -342,33 +358,20 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <article class="doc">
         <a class="eyebrow" href="/docs/">Documentation</a>
         <h1>Frequently asked questions</h1>
-        <p>Short answers to what people ask before they trust the software with anything.
-        Every one of them is drawn from the documents linked alongside it, so if an answer
-        here and a document disagree, the document is right and this page is stale.</p>
+        <p>Start with <a href="/docs/architecture/">the invitation walkthrough</a> or <a href="/docs/calls/">voice and video calls</a>.</p>
         <div class="faq"><details id="do-i-need-an-account"><summary><h2>Do I need an account?</h2></summary>
-        <p>No. There is nothing to register, no email address, no phone number and no
-        password. You open the page, your browser generates a key pair, and you send the
-        resulting invitation to the person you want to talk to. Nothing about you is
-        stored anywhere, because there is nowhere to store it.</p>
+        <p>No. You do not need an email address, phone number or password. Generate an invitation in your browser and share it with your contact. The hosted TURN service uses temporary credentials to relay encrypted packets when needed.</p>
         </details><details id="where-are-my-messages-stored"><summary><h2>Where are my messages stored?</h2></summary>
-        <p>Messages travel between the browsers over WebRTC and are
-        held only in the memory of the two devices taking part. There is no message
-        server, no database and no backup — which also means a conversation you close is
-        gone, and nobody can hand it over later because nobody has it.</p>
+        <p>The web conversation lives on the participating devices. SecureBit does not keep a server archive or restore history after a chat closes. A participant can still copy messages, save files or record a call.</p>
         </details><details id="is-there-a-server-in-the-middle"><summary><h2>Is there a server in the middle?</h2></summary>
         <p>Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.</p>
-        <p>You still exchange the invitation and answer yourself by QR code, text or link. Compare the safety code over a trusted channel before confirming. See <a href="/docs/architecture/">ARCHITECTURE.md</a>.</p>
+        <p>You exchange the invitation and answer yourself by QR code or copied text. Compare the safety code over a trusted channel before confirming. See <a href="/docs/architecture/">ARCHITECTURE.md</a>.</p>
         </details><details id="what-encryption-does-securebitchat-use"><summary><h2>What encryption does SecureBit.chat use?</h2></summary>
         <p>Web 6.10.0 requires SB3. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See <a href="/docs/cryptography/">Cryptography</a>.</p>
         </details><details id="what-is-the-safety-code-and-why-do-i-have-to-compare-it"><summary><h2>What is the safety code, and why do I have to compare it?</h2></summary>
-        <p>It is a short code derived from both sides of the completed key exchange. If the
-        two of you see the same code, nobody sat in the middle of the exchange; if someone
-        did, the codes differ and the session is not what it claims to be.</p>
-        <p>The comparison has to happen over a channel an attacker cannot impersonate — in
-        person, or a voice you recognise. Comparing it inside the chat itself proves
-        nothing. It is enforced rather than merely displayed: until both sides confirm,
-        reconnection signalling, call setup, delivery receipts and incoming file
-        transfers are all refused, and three incorrect entries end the session.</p>
+        <p>The seven digits represent the current key exchange. Compare them in person or over a trusted independent channel. Both people enter and confirm the matching code. If the numbers differ, reject the attempt. Never accept a replacement code sent by someone whose identity you have not checked.</p>
+        </details><details id="why-does-an-old-invitation-fail"><summary><h2>Why does an old invitation fail?</h2></summary>
+        <p>The web client requires SB3 and a fresh invitation. An attempt expires within ten minutes. Update both browsers, reopen the web app and exchange a new invitation and answer. A new chat cannot fall back to SB2.</p>
         </details><details id="is-it-free-and-can-i-read-the-source"><summary><h2>Is it free, and can I read the source?</h2></summary>
         <p>Yes to both. The software is free, has no paid tier and no upsell, and is
         published under the MIT licence at
@@ -391,21 +394,23 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         </details><details id="do-i-need-my-own-turn-server"><summary><h2>Do I need my own TURN server?</h2></summary>
         <p>No. On securebit.chat, leave Advanced network settings at their defaults. The browser checks direct paths and can use Cloudflare TURN when NAT blocks them. A custom list replaces those defaults. Relay access is rate limited. If you require relay-only and no relay is available, the connection stops.</p>
         </details><details id="does-turn-change-call-encryption"><summary><h2>Does TURN change call encryption?</h2></summary>
-        <p>No. TURN forwards encrypted traffic and can observe connection metadata. One-to-one voice requires SFrame over DTLS-SRTP. A video call uses DTLS-SRTP for sound and picture. See <a href="/docs/calls/">Calls</a>.</p>
+        <p>No. A relay forwards encrypted packets and can see connection metadata. Private and group calls require SFrame over DTLS-SRTP. Audio and video use separate keys. See <a href="/docs/calls/">Calls</a>.</p>
+        </details><details id="can-i-chat-if-my-browser-cannot-make-a-call"><summary><h2>Can I chat if my browser cannot make a call?</h2></summary>
+        <p>Yes, if the SB3 conversation is verified. Calls additionally require encoded transforms, microphone access and, for video, a camera and VP8. If those requirements are missing the call cannot start in that mode. Try a compatible browser on both devices.</p>
         </details><details id="can-i-send-files-and-how-large"><summary><h2>Can I send files, and how large?</h2></summary>
         <p>Yes, over the same encrypted channel, with a per-file AES-GCM key and a SHA-256
         integrity check. The receiver sees name, size and type and has to accept before
-        any buffer is allocated or a single chunk is sent.</p>
+        the transfer begins. Short voice notes that pass the size and format checks may arrive automatically.</p>
         <p>The ceiling is 100 MB per file, with lower limits by category: images 25 MB, PDFs
         50 MB, text 10 MB, archives 100 MB, audio 20 MB. Executable and scriptable formats
         are blocked outright — <code>.exe</code>, <code>.js</code>, <code>.html</code>, <code>.svg</code> and others — and the file
         extension, not the browser-supplied MIME type, is the boundary that decides.</p>
         </details><details id="are-group-chats-and-calls-supported"><summary><h2>Are group chats and calls supported?</h2></summary>
-        <p>Group text is available. Select <strong>Add participant</strong> in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Calls are one-to-one only.</p>
+        <p>Group text is available. Select <strong>Add participant</strong> in a verified conversation and compare the group code with everyone. Each delivery confirmation means another client accepted the message. Use the handset or camera in the verified group to invite members to a voice or video call. Everyone chooses whether to join.</p>
         </details><details id="is-there-a-mobile-app"><summary><h2>Is there a mobile app?</h2></summary>
         <p>SecureBit has native Android and iOS clients. This site offers an Android APK.
         You can also use SecureBit in a mobile browser and add it to your home screen.
-        This installs the web app, which is separate from the native client.</p>
+        This installs the web app, which is separate from the native client. For the SB3 and SFrame workflows described here, use the current web app on each device.</p>
         </details><details id="what-does-it-not-protect-against"><summary><h2>What does it not protect against?</h2></summary>
         <p>Read <a href="/docs/use-policy/">USE-POLICY.md</a> before relying on this for anything that
         matters. In short: a compromised device sees your messages exactly as you do, and

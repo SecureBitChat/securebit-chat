@@ -9,27 +9,27 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <title>SecureBit web changelog - SecureBit.chat</title>
-    <meta name="description" content="See what changed in the web messenger, which connection problems we fixed and which features are still available only in the test version.">
+    <meta name="description" content="Changes to chat setup, group conversations and calls in the web app.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://securebit.chat/docs/changelog/">
     <link rel="icon" type="image/x-icon" href="/logo/favicon.ico">
     <meta property="og:site_name" content="SecureBit.chat">
     <meta property="og:title" content="SecureBit web changelog - SecureBit.chat">
-    <meta property="og:description" content="See what changed in the web messenger, which connection problems we fixed and which features are still available only in the test version.">
+    <meta property="og:description" content="Changes to chat setup, group conversations and calls in the web app.">
     <meta property="og:url" content="https://securebit.chat/docs/changelog/">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://securebit.chat/assets/social-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SecureBit web changelog - SecureBit.chat">
-    <meta name="twitter:description" content="See what changed in the web messenger, which connection problems we fixed and which features are still available only in the test version.">
+    <meta name="twitter:description" content="Changes to chat setup, group conversations and calls in the web app.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "SecureBit web changelog",
-  "description": "See what changed in the web messenger, which connection problems we fixed and which features are still available only in the test version.",
+  "description": "Changes to chat setup, group conversations and calls in the web app.",
   "url": "https://securebit.chat/docs/changelog/",
   "inLanguage": "en",
   "isPartOf": {
@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798339697639">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798339697639">
-    <script defer src="/src/scripts/public-header.js?v=1798339697639"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798401784266"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798401784266">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798401784266">
+    <script defer src="/src/scripts/public-header.js?v=1798401784266"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -212,7 +212,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <h2>Concepts</h2>
     <a href="/docs/architecture/">Architecture</a>
     <a href="/docs/cryptography/">Encryption</a>
-    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 (legacy)</a>
     <h2>Operate</h2>
     <a href="/docs/configuration/">Configuration</a>
     <a href="/docs/calls/">Voice and video calls</a>
@@ -229,12 +229,12 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <article class="doc">
         <a class="eyebrow" href="/docs/">Documentation</a>
         <h1>SecureBit web changelog</h1>
-        <p>See what changed in the web messenger, which connection problems we fixed and which features are still available only in the test version.</p>
+        <p>Changes to chat setup, group conversations and calls in the web app.</p>
 
 <section class="chapter"><h2 id="6100-sb3-comes-to-web-chats-and-groups">6.10.0 — SB3 comes to web chats and groups</h2>
         <p>Both browsers now need a fresh SB3 invitation. Compare the seven digits together before you confirm. If one person still has an older version open, reload both pages and start again.</p>
         <p>To make a group, open your first verified chat and choose <strong>Add participant</strong>. A count of <strong>2/2</strong> means both other clients accepted the message. It does not tell you who read it.</p>
-        <p>Files and one-to-one calls are available in the verified chat. Voice calls require SFrame support at both ends. Video calls use DTLS-SRTP. Group calls are unavailable in SB3.</p></section>
+        <p>Start a voice or video call in a verified chat or group. Each pair uses SFrame over DTLS-SRTP, with separate keys for sound and picture. A client that cannot use SFrame cannot join the call. The web app keeps the invitation, QR code and seven-digit check in the original chat setup screen.</p></section>
 <section class="chapter"><h2 id="691-connecting-after-an-update">6.9.1 — Connecting after an update</h2>
         <p>An installed copy of SecureBit could try an old relay service if it could not load the current network settings. We fixed that case. The app also refreshes its settings without reloading an open conversation.</p>
         <p>We now check the website and the relay credential service separately, so a working home page can no longer hide a failed relay check.</p></section>

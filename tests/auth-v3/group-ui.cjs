@@ -23,14 +23,17 @@ async function pair(a,b){
     for(const n of [a,b])await n.wait('add-participant');
 }
 (async()=>{
-    const browser=await puppeteer.launch({headless:true,executablePath:process.env.CHROME||
+    const media=process.argv.includes('--media');
+    const browsers=[];
+    const launch=()=>puppeteer.launch({headless:true,executablePath:process.env.CHROME||
         '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-        args:['--disable-background-networking','--disable-features=WebRtcHideLocalIpsWithMdns',
+        args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--disable-background-networking','--disable-features=WebRtcHideLocalIpsWithMdns',
             '--disable-background-timer-throttling','--disable-renderer-backgrounding']});
     const nodes=[];
     try{
         for(let i=0;i<3;i++){
-            const node=await endpoint(browser);
+            if(!i||media)browsers.push(await launch());
+            const node=await endpoint(browsers.at(-1));
             node.page.setDefaultTimeout(35000);
             nodes.push(node);
         }
@@ -75,9 +78,42 @@ async function pair(a,b){
             await n.page.waitForSelector('[data-group-confirmed="2"]');
         }
         console.log('PASS three UI clients, matching group SAS, automatic SB3 mesh, all directions');
+        if(media)for(const video of [false,true]){
+            stage=video?'video':'voice';
+            await click(a.page,'#group-call-'+stage);
+            for(const n of [b,c])await click(n.page,'#group-join-call');
+            stage+=' media';
+            await Promise.all(nodes.map(({page})=>page.waitForFunction(async withVideo=>{
+                const legs=window.testConnections.filter(pc=>pc.connectionState==='connected'&&pc.getSenders().length);
+                if(legs.length!==2)return false;
+                for(const pc of legs){
+                    const trans=pc.getTransceivers();
+                    if(trans.length!==(withVideo?2:1)||!trans.every(t=>t.sender.transform && t.receiver.transform &&
+                        t.sender.track?.enabled && t.receiver.track.enabled))return false;
+                    const reports=[...(await pc.getStats()).values()].filter(s=>s.type==='inbound-rtp');
+                    if(!reports.some(s=>s.kind==='audio' && s.totalSamplesReceived>0))return false;
+                    if(withVideo&&!reports.some(s=>s.kind==='video'&&s.framesDecoded>2))return false;
+                }
+                return true;
+            },{polling:350,timeout:35000},video)));
+            for (const kind of video ? ['audio','video'] : ['audio']){
+                const selector=kind==='audio'?'#group-toggle-mic':'#group-toggle-camera';
+                for(const enabled of [false,true]){
+                    await click(a.page,selector);
+                    await a.page.waitForFunction((kind,enabled)=>{
+                        const senders=window.testConnections.filter(pc=>pc.connectionState==='connected')
+                            .flatMap(pc=>pc.getSenders()).filter(s=>s.track?.kind===kind);
+                        return senders.length===2 && senders.every(s=>s.transform && s.track.enabled===enabled);
+                    },{timeout:4000},kind,enabled);
+                }
+            }
+            console.log('PASS',stage,'all six directions');
+            for(const n of [c,b,a])if(await n.page.$('#group-leave-call'))await click(n.page,'#group-leave-call');
+            for(const n of nodes)await n.page.waitForFunction(()=>window.testConnections.every(pc=>!pc.getSenders().length||pc.connectionState==='closed'),{polling:100,timeout:6000});
+        }
     }catch(e){
-        for(const node of nodes)console.error(await node.page.evaluate(()=>window.testRoutes.map(x=>[x.label,x.readyState])));
+        for(const node of nodes)console.error(await node.page.evaluate(()=>[!!document.querySelector('#group-join-call'),!!document.querySelector('#group-leave-call'),window.testConnections.map(pc=>[pc.connectionState,pc.getSenders().length,pc.getSenders().every(s=>s.transform&&s.track?.enabled)])]));
         console.error(stage,e.name,e.stack?.match(/group-ui.cjs:\d+/g));
         process.exitCode=1;
-    }finally{await browser.close()}
+    }finally{await Promise.all(browsers.map(browser=>browser.close()))}
 })();

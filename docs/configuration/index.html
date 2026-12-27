@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798339697639">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798339697639">
-    <script defer src="/src/scripts/public-header.js?v=1798339697639"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798401784266"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798401784266">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798401784266">
+    <script defer src="/src/scripts/public-header.js?v=1798401784266"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -212,7 +212,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <h2>Concepts</h2>
     <a href="/docs/architecture/">Architecture</a>
     <a href="/docs/cryptography/">Encryption</a>
-    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 (legacy)</a>
     <h2>Operate</h2>
     <a class="on" aria-current="page" href="/docs/configuration/">Configuration</a>
     <a href="/docs/calls/">Voice and video calls</a>
@@ -320,17 +320,10 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         A relay candidate should appear in the gathered set; if none does, the credentials
         or the ports are wrong.</p>
         <h3 id="when-connections-fail">When connections fail</h3>
-        <p>Candidate gathering finishes only when every configured server has replied or
-        timed out. Behind a VPN or a restrictive firewall that may never happen, and the
-        console will show <code>701</code> errors for each unreachable server.</p>
-        <p>The application handles this: it proceeds as soon as there are usable candidates
-        and only keeps waiting while there are none, up to 25 seconds. Host candidates
-        alone are often enough on a local network. If nothing at all is gathered, the
-        message names the likely causes, which in practice are a VPN binding the browser
-        to an interface that cannot reach the servers, or a firewall dropping UDP.</p></section>
+        <p>The SB3 invitation gathers candidates before displaying the code. The web client waits for gathering to finish or for about ten seconds, then requires a usable candidate. Relay-only mode requires relay candidates. Try a new invitation after changing networks or server settings.</p>
+        <p>A call gathers its own media candidates. A chat may work even when a firewall blocks the new media path. Check <a href="/docs/calls/">call requirements</a>, microphone permissions and TURN availability. The service health endpoint checks issuer configuration. A successful health check alone does not test a relay allocation.</p></section>
 <section class="chapter"><h2 id="file-transfer-policy">File transfer policy</h2>
-        <p>Incoming transfers are validated before the consent prompt and require explicit
-        approval.</p>
+        <p>Incoming files are validated before the consent prompt. Short voice notes may be accepted automatically within the format and size limits.</p>
         <div class="tablewrap"><table>
         <thead>
         <tr>

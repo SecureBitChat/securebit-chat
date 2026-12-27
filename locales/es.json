@@ -16,16 +16,16 @@
   },
   "schema": {
     "siteDescription": "Chat entre pares cifrado de extremo a extremo que funciona por completo en el navegador.",
-    "appDescription": "Un mensajero entre pares, gratuito y cifrado de extremo a extremo. Sin cuentas y sin servidores que guarden mensajes: ECDH P-384, AES-256-GCM y verificación SAS en persona.",
+    "appDescription": "Chatea sin cuenta. SB3 protege mensajes y archivos. SFrame protege las llamadas de voz y vídeo, también en grupo.",
     "operatingSystem": "Cualquiera (navegador web moderno)",
     "browserRequirements": "Requiere WebRTC y la API Web Crypto",
     "featureList": [
-      "Cifrado de extremo a extremo (ECDH P-384, AES-256-GCM)",
-      "Conexión entre pares por WebRTC, sin servidores de mensajes",
-      "Verificación SAS en persona frente a ataques de intermediario",
+      "SB3 · ECDH P-384 + ML-KEM-1024 · ECDSA P-384 + ML-DSA-87",
+      "WebRTC intenta una conexión directa. Si la red la bloquea, TURN puede reenviar paquetes cifrados.",
+      "Comparad los siete dígitos por un canal de confianza. Confirmad solo si coinciden.",
       "Servidores STUN/TURN propios y modo de privacidad solo con relay",
       "Transferencia de archivos cifrada",
-      "Aplicación web progresiva instalable, con soporte sin conexión"
+      "SFrame cifra por separado el audio y el vídeo en llamadas individuales y grupales. Si falla la protección, la llamada se detiene."
     ]
   },
   "manifest": {
@@ -84,44 +84,44 @@
     "unique.s1.titleTop": "Núcleo de cifrado",
     "unique.s1.titleBottom": "por capas",
     "unique.s1.collapsed": "Núcleo de cifrado",
-    "unique.s1.desc": "Intercambio de claves ECDH P-384, carga útil AES-256-GCM, firmas ECDSA y validación ASN.1 completa, reunidos en una sola cadena reforzada.",
+    "unique.s1.desc": "SB3 combina ECDH y ML-KEM. Ambos participantes firman el intercambio de claves con ECDSA y ML-DSA.",
     "unique.s1.tags": [
       "ECDH P-384",
-      "AES-256-GCM",
-      "ECDSA",
-      "ASN.1"
+      "ML-KEM-1024",
+      "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "P2P puro",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "sobre WebRTC",
-    "unique.s2.collapsed": "P2P puro sobre WebRTC",
-    "unique.s2.desc": "Los mensajes viajan directamente entre dispositivos por WebRTC. Ningún relay retiene tus datos: el servidor solo ayuda a que dos pares se encuentren.",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC intenta una conexión directa. Si la red la bloquea, TURN puede reenviar paquetes cifrados.",
     "unique.s2.tags": [
-      "DTLS 1.3",
-      "Sin relay"
+      "ICE · STUN",
+      "TURN"
     ],
     "unique.s3.titleTop": "Secreto perfecto",
     "unique.s3.titleBottom": "hacia adelante",
     "unique.s3.collapsed": "Secreto hacia adelante",
-    "unique.s3.desc": "Las claves de sesión rotan continuamente y se descartan tras usarse, de modo que una clave comprometida nunca abre las conversaciones anteriores.",
+    "unique.s3.desc": "Double Ratchet genera una clave por mensaje. AES-256-GCM cifra el texto y comprueba su integridad.",
     "unique.s3.tags": [
-      "Claves efímeras",
-      "Rotación automática"
+      "Double Ratchet",
+      "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "Ofuscación",
-    "unique.s4.titleBottom": "del tráfico",
-    "unique.s4.collapsed": "Ofuscación del tráfico",
-    "unique.s4.desc": "Los tamaños de paquete y los tiempos se rellenan y se aleatorizan, ocultando los patrones de metadatos a quien observe la línea.",
+    "unique.s4.titleTop": "Voz y vídeo",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "Voz y vídeo",
+    "unique.s4.desc": "SFrame cifra por separado el audio y el vídeo en llamadas individuales y grupales. Si falla la protección, la llamada se detiene.",
     "unique.s4.tags": [
-      "Relleno de paquetes",
-      "Variación de tiempos"
+      "DTLS-SRTP",
+      "SFrame",
+      "VP8"
     ],
-    "unique.s5.titleTop": "Cero recogida",
-    "unique.s5.titleBottom": "de datos",
-    "unique.s5.collapsed": "Cero recogida de datos",
-    "unique.s5.desc": "Sin cuentas, sin registros, sin mensajes almacenados. No hay nada en un servidor que filtrar, requisar o vender.",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "Verifica a tu contacto",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "Comparad los siete dígitos por un canal de confianza. Confirmad solo si coinciden.",
     "unique.s5.tags": [
-      "Sin cuentas",
-      "Sin registros"
+      "SAS",
+      "SB3"
     ],
     "partners.eyebrow": "Socios y ecosistema",
     "partners.heading": "Nuestros socios confían en nosotros",
@@ -134,17 +134,17 @@
     "partners.inviteCta": "Iniciar una conversación",
     "roadmap.eyebrow": "Hoja de ruta",
     "roadmap.heading": "La evolución de SecureBit",
-    "roadmap.subheading": "Del primer prototipo a una red descentralizada y resistente a la computación cuántica, con validación ASN.1 completa en cada capa.",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "{shipped} de {total} hitos completados",
     "roadmap.upcoming": "{upcoming} en camino",
     "roadmap.status.dev": "En desarrollo",
     "roadmap.keyFeatures": "Funciones clave",
     "hero.headlineTop": "Chat privado",
     "hero.headlineBottom": "sin registro",
-    "hero.subheading": "Las claves se generan en tu dispositivo y se intercambian directamente entre pares. Sin cuentas y sin servidores que guarden tus mensajes.",
+    "hero.subheading": "Chatea sin cuenta. SB3 protege mensajes y archivos. SFrame protege las llamadas de voz y vídeo, también en grupo.",
     "hero.diagramAlt": "Una línea cifrada directa hacia un par, a la que se suman otros dos pares",
     "intro.createTitle": "Crear un canal nuevo",
-    "intro.createDesc": "Tu dispositivo genera las claves y una invitación de un solo uso. Nada de esto pasa por un servidor.",
+    "intro.createDesc": "Las claves se generan en tu dispositivo y se intercambian directamente entre pares. Sin cuentas y sin servidores que guarden tus mensajes.",
     "intro.createCta": "Generar claves e invitación",
     "intro.joinTitle": "Unirse a un canal",
     "intro.joinDesc": "Escanea el QR de tu contacto con la cámara o pega su código de invitación.",
@@ -275,14 +275,14 @@
       "Autenticación biométrica"
     ],
     "roadmap.r11.title": "SB3 · Chats y grupos en la web",
-    "roadmap.r11.sub": "Confirmaciones de entrega en grupos",
+    "roadmap.r11.sub": "Voz y vídeo · SFrame",
     "roadmap.r11.date": "Ahora",
     "roadmap.r11.features": [
       "ECDH P-384 + ML-KEM-1024",
       "ECDSA P-384 + ML-DSA-87",
       "Double Ratchet · AES-256-GCM",
       "Confirmaciones de entrega en grupos",
-      "SFrame · 1:1"
+      "Voz y vídeo · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "Red descentralizada",
     "roadmap.r12.sub": "Red completamente descentralizada",
@@ -310,12 +310,12 @@
       "Seguridad predictiva",
       "Protección autónoma frente a ataques"
     ],
-    "handshake.step1": "Generando el par de claves ECDH P-384",
-    "handshake.step2": "Derivando el código de verificación",
-    "handshake.step3": "Fijando el secreto hacia adelante",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "Asegurando tu canal",
     "handshake.answerTitle": "Preparando tu respuesta",
-    "handshake.securingDesc": "Creando claves lo bastante fuertes para resistir manipulaciones.",
+    "handshake.securingDesc": "El navegador genera claves nuevas y una invitación de un solo uso.",
     "handshake.shareTitle": "Comparte tu invitación",
     "handshake.sendAnswerTitle": "Devuelve tu respuesta",
     "handshake.shareDesc": "Muestra el QR o envía el código a la otra persona. Es de un solo uso y caduca pronto.",

@@ -38,8 +38,8 @@ for (const shell of shells) {
     assert.match(handlers, /handleCreateAnswer = .*openPersonalChat\(offerInput/);
     const chat = read('src/sb3/chat.mjs');
     assert.match(chat, /await window.loadQrBundle\(\)/);
-    assert.match(chat, /loadQr\(\).then\(.*window.generateQRCode\(descriptor/);
-    assert.match(chat, /await loadQr\(\);[\s\S]*new window.Html5Qrcode/);
+    assert.match(chat, /await window.generateQRCode\(descriptor/);
+    assert.doesNotMatch(chat, /showModal|createElement/);
     assert.match(handlers, /showQRScannerModal && !window.Html5Qrcode\) \{\s*window.loadQrBundle\(/);
     assert.ok(boot.includes('securebit:qr-ready'),
         'app-boot.js must announce the bundle, or a scanner opened early never starts');

@@ -1,6 +1,6 @@
 # SecureBit web changelog
 
-See what changed in the web messenger, which connection problems we fixed and which features are still available only in the test version.
+Changes to chat setup, group conversations and calls in the web app.
 
 ## 6.10.0 — SB3 comes to web chats and groups
 
@@ -8,7 +8,7 @@ Both browsers now need a fresh SB3 invitation. Compare the seven digits together
 
 To make a group, open your first verified chat and choose **Add participant**. A count of **2/2** means both other clients accepted the message. It does not tell you who read it.
 
-Files and one-to-one calls are available in the verified chat. Voice calls require SFrame support at both ends. Video calls use DTLS-SRTP. Group calls are unavailable in SB3.
+Start a voice or video call in a verified chat or group. Each pair uses SFrame over DTLS-SRTP, with separate keys for sound and picture. A client that cannot use SFrame cannot join the call. The web app keeps the invitation, QR code and seven-digit check in the original chat setup screen.
 
 ## 6.9.1 — Connecting after an update
 

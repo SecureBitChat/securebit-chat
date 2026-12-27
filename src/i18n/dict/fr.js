@@ -52,44 +52,44 @@ export const DICTIONARY = {
     "unique.s1.titleTop": "Cœur de chiffrement",
     "unique.s1.titleBottom": "en couches",
     "unique.s1.collapsed": "Cœur de chiffrement",
-    "unique.s1.desc": "Échange de clés ECDH P-384, charges utiles en AES-256-GCM, signatures ECDSA et validation ASN.1 complète, réunis en une seule chaîne durcie.",
+    "unique.s1.desc": "SB3 combine ECDH et ML-KEM. Les deux parties signent l’échange de clés avec ECDSA et ML-DSA.",
     "unique.s1.tags": [
         "ECDH P-384",
-        "AES-256-GCM",
-        "ECDSA",
-        "ASN.1"
+        "ML-KEM-1024",
+        "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "Pur P2P",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "sur WebRTC",
-    "unique.s2.collapsed": "Pur P2P sur WebRTC",
-    "unique.s2.desc": "Les messages passent directement d'un appareil à l'autre par WebRTC. Aucun relais ne retient vos données : le serveur aide seulement deux pairs à se trouver.",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC tente une connexion directe. Si le réseau la bloque, TURN peut relayer les paquets chiffrés.",
     "unique.s2.tags": [
-        "DTLS 1.3",
-        "Sans relais"
+        "ICE · STUN",
+        "TURN"
     ],
     "unique.s3.titleTop": "Confidentialité",
     "unique.s3.titleBottom": "persistante parfaite",
     "unique.s3.collapsed": "Confidentialité persistante",
-    "unique.s3.desc": "Les clés de session tournent en continu et sont jetées après usage : une clé compromise n'ouvre jamais les conversations passées.",
+    "unique.s3.desc": "Double Ratchet génère une clé par message. AES-256-GCM chiffre le texte et vérifie son intégrité.",
     "unique.s3.tags": [
-        "Clés éphémères",
-        "Rotation automatique"
+        "Double Ratchet",
+        "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "Brouillage",
-    "unique.s4.titleBottom": "du trafic",
-    "unique.s4.collapsed": "Brouillage du trafic",
-    "unique.s4.desc": "La taille des paquets et leur cadence sont complétées et rendues aléatoires, ce qui masque les motifs de métadonnées à quiconque observe la ligne.",
+    "unique.s4.titleTop": "Audio et vidéo",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "Audio et vidéo",
+    "unique.s4.desc": "SFrame chiffre séparément le son et la vidéo des appels privés et de groupe. Si la protection échoue, l’appel s’arrête.",
     "unique.s4.tags": [
-        "Remplissage de paquets",
-        "Décalage temporel"
+        "DTLS-SRTP",
+        "SFrame",
+        "VP8"
     ],
-    "unique.s5.titleTop": "Aucune collecte",
-    "unique.s5.titleBottom": "de données",
-    "unique.s5.collapsed": "Aucune collecte de données",
-    "unique.s5.desc": "Aucun compte, aucun journal, aucun message conservé. Il n'y a rien sur un serveur à faire fuiter, à saisir ou à vendre.",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "Vérifiez votre correspondant",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "Comparez les sept chiffres par un canal de confiance. Confirmez uniquement si les codes sont identiques.",
     "unique.s5.tags": [
-        "Sans compte",
-        "Sans journaux"
+        "SAS",
+        "SB3"
     ],
     "partners.eyebrow": "Partenaires et écosystème",
     "partners.heading": "Nos partenaires nous font confiance",
@@ -102,17 +102,17 @@ export const DICTIONARY = {
     "partners.inviteCta": "Entamer la conversation",
     "roadmap.eyebrow": "Feuille de route",
     "roadmap.heading": "L'évolution de SecureBit",
-    "roadmap.subheading": "Du premier prototype à un réseau décentralisé résistant au quantique, avec une validation ASN.1 complète à chaque couche.",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "{shipped} jalons sur {total} atteints",
     "roadmap.upcoming": "{upcoming} à venir",
     "roadmap.status.dev": "En développement",
     "roadmap.keyFeatures": "Fonctions clés",
     "hero.headlineTop": "Discutez en privé",
     "hero.headlineBottom": "sans inscription",
-    "hero.subheading": "Les clés sont créées sur votre appareil et échangées directement entre pairs. Aucun compte, aucun serveur ne conserve vos messages.",
+    "hero.subheading": "Discutez sans compte. SB3 protège les messages et les fichiers. SFrame protège les appels audio et vidéo, même en groupe.",
     "hero.diagramAlt": "Une ligne chiffrée directe vers un pair, rejointe par deux autres pairs",
     "intro.createTitle": "Créer un canal",
-    "intro.createDesc": "Votre appareil génère les clés et une invitation à usage unique. Rien de tout cela ne passe par un serveur.",
+    "intro.createDesc": "Les clés sont créées sur votre appareil et échangées directement entre pairs. Aucun compte, aucun serveur ne conserve vos messages.",
     "intro.createCta": "Générer les clés et l'invitation",
     "intro.joinTitle": "Rejoindre un canal",
     "intro.joinDesc": "Scannez le QR de votre correspondant avec l'appareil photo, ou collez son code d'invitation.",
@@ -243,14 +243,14 @@ export const DICTIONARY = {
         "Authentification biométrique"
     ],
     "roadmap.r11.title": "SB3 · Discussions et groupes sur le Web",
-    "roadmap.r11.sub": "Accusés de réception dans les groupes",
+    "roadmap.r11.sub": "Audio et vidéo · SFrame",
     "roadmap.r11.date": "Maintenant",
     "roadmap.r11.features": [
         "ECDH P-384 + ML-KEM-1024",
         "ECDSA P-384 + ML-DSA-87",
         "Double Ratchet · AES-256-GCM",
         "Accusés de réception dans les groupes",
-        "SFrame · 1:1"
+        "Audio et vidéo · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "Réseau décentralisé",
     "roadmap.r12.sub": "Un réseau entièrement décentralisé",
@@ -278,12 +278,12 @@ export const DICTIONARY = {
         "Sécurité prédictive",
         "Protection autonome contre les attaques"
     ],
-    "handshake.step1": "Génération de la paire de clés ECDH P-384",
-    "handshake.step2": "Dérivation du code de vérification",
-    "handshake.step3": "Fixation de la confidentialité persistante",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "Sécurisation de votre canal",
     "handshake.answerTitle": "Préparation de votre réponse",
-    "handshake.securingDesc": "Nous forgeons des clés assez solides pour résister à toute altération.",
+    "handshake.securingDesc": "Le navigateur crée de nouvelles clés et une invitation à usage unique.",
     "handshake.shareTitle": "Partagez votre invitation",
     "handshake.sendAnswerTitle": "Renvoyez votre réponse",
     "handshake.shareDesc": "Montrez le QR ou envoyez le code à votre correspondant. Il est à usage unique et expire vite.",

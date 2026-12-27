@@ -52,44 +52,44 @@ export const DICTIONARY = {
     "unique.s1.titleTop": "Mehrschichtiger",
     "unique.s1.titleBottom": "Verschlüsselungskern",
     "unique.s1.collapsed": "Verschlüsselungskern",
-    "unique.s1.desc": "ECDH-P-384-Schlüsselaustausch, AES-256-GCM-Nutzdaten, ECDSA-Signaturen und vollständige ASN.1-Validierung - zu einer gehärteten Pipeline verbunden.",
+    "unique.s1.desc": "SB3 kombiniert ECDH und ML-KEM. Beide Seiten signieren den Schlüsselaustausch mit ECDSA und ML-DSA.",
     "unique.s1.tags": [
         "ECDH P-384",
-        "AES-256-GCM",
-        "ECDSA",
-        "ASN.1"
+        "ML-KEM-1024",
+        "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "Reines P2P",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "über WebRTC",
-    "unique.s2.collapsed": "Reines P2P über WebRTC",
-    "unique.s2.desc": "Nachrichten laufen über WebRTC direkt von Gerät zu Gerät. Kein Relay hält Ihre Daten - der Server hilft zwei Teilnehmern nur, sich zu finden.",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC versucht eine direkte Verbindung. Blockiert das Netz sie, kann TURN verschlüsselte Pakete weiterleiten.",
     "unique.s2.tags": [
-        "DTLS 1.3",
-        "Kein Relay"
+        "ICE · STUN",
+        "TURN"
     ],
     "unique.s3.titleTop": "Perfekte",
     "unique.s3.titleBottom": "Forward Secrecy",
     "unique.s3.collapsed": "Forward Secrecy",
-    "unique.s3.desc": "Sitzungsschlüssel wechseln fortlaufend und werden nach Gebrauch verworfen. Ein einzelner kompromittierter Schlüssel öffnet damit niemals frühere Gespräche.",
+    "unique.s3.desc": "Double Ratchet erzeugt pro Nachricht einen neuen Schlüssel. AES-256-GCM verschlüsselt den Text und prüft seine Integrität.",
     "unique.s3.tags": [
-        "Ephemere Schlüssel",
-        "Automatischer Wechsel"
+        "Double Ratchet",
+        "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "Verschleierung",
-    "unique.s4.titleBottom": "des Datenverkehrs",
-    "unique.s4.collapsed": "Verkehrsverschleierung",
-    "unique.s4.desc": "Paketgrößen und Zeitabstände werden aufgefüllt und zufällig verändert. Metadatenmuster bleiben damit verborgen, auch für jemanden, der die Leitung beobachtet.",
+    "unique.s4.titleTop": "Ton und Video",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "Ton und Video",
+    "unique.s4.desc": "SFrame verschlüsselt Ton und Bild in Einzel- und Gruppenanrufen getrennt. Fällt der Schutz aus, endet der Anruf.",
     "unique.s4.tags": [
-        "Paket-Padding",
-        "Zeit-Jitter"
+        "DTLS-SRTP",
+        "SFrame",
+        "VP8"
     ],
-    "unique.s5.titleTop": "Keinerlei",
-    "unique.s5.titleBottom": "Datenerfassung",
-    "unique.s5.collapsed": "Keine Datenerfassung",
-    "unique.s5.desc": "Keine Konten, keine Protokolle, keine gespeicherten Nachrichten. Auf einem Server liegt nichts, was durchsickern, beschlagnahmt oder verkauft werden könnte.",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "Gegenüber überprüfen",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "Vergleicht alle sieben Ziffern über einen vertrauenswürdigen Kanal. Bestätigt nur bei Übereinstimmung.",
     "unique.s5.tags": [
-        "Keine Konten",
-        "Keine Protokolle"
+        "SAS",
+        "SB3"
     ],
     "partners.eyebrow": "Partner & Ökosystem",
     "partners.heading": "Unsere Partner vertrauen uns",
@@ -102,17 +102,17 @@ export const DICTIONARY = {
     "partners.inviteCta": "Gespräch beginnen",
     "roadmap.eyebrow": "Entwicklungs-Roadmap",
     "roadmap.heading": "Die Entwicklung von SecureBit",
-    "roadmap.subheading": "Vom ersten Prototyp zu einem quantensicheren, dezentralen Netzwerk mit vollständiger ASN.1-Validierung auf jeder Ebene.",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "{shipped} von {total} Meilensteinen erreicht",
     "roadmap.upcoming": "{upcoming} in Arbeit",
     "roadmap.status.dev": "In Entwicklung",
     "roadmap.keyFeatures": "Kernfunktionen",
     "hero.headlineTop": "Privat chatten",
     "hero.headlineBottom": "ohne Anmeldung",
-    "hero.subheading": "Die Schlüssel entstehen auf Ihrem Gerät und werden direkt zwischen den Geräten ausgetauscht. Keine Konten, keine Server, die Ihre Nachrichten speichern.",
+    "hero.subheading": "Chatten ohne Konto. SB3 schützt Nachrichten und Dateien, SFrame schützt Sprach- und Videoanrufe auch in Gruppen.",
     "hero.diagramAlt": "Eine direkte verschlüsselte Leitung zu einem Teilnehmer, zu der zwei weitere Teilnehmer hinzustoßen",
     "intro.createTitle": "Neuen Kanal erstellen",
-    "intro.createDesc": "Ihr Gerät erzeugt die Schlüssel und eine einmalige Einladung. Nichts davon berührt einen Server.",
+    "intro.createDesc": "Die Schlüssel entstehen auf Ihrem Gerät und werden direkt zwischen den Geräten ausgetauscht. Keine Konten, keine Server, die Ihre Nachrichten speichern.",
     "intro.createCta": "Schlüssel & Einladung erzeugen",
     "intro.joinTitle": "Kanal beitreten",
     "intro.joinDesc": "Scannen Sie den QR-Code Ihres Gegenübers mit der Kamera oder fügen Sie seinen Einladungscode ein.",
@@ -243,14 +243,14 @@ export const DICTIONARY = {
         "Biometrische Anmeldung"
     ],
     "roadmap.r11.title": "SB3 · Chats und Gruppen im Browser",
-    "roadmap.r11.sub": "Zustellbestätigungen in Gruppen",
+    "roadmap.r11.sub": "Ton und Video · SFrame",
     "roadmap.r11.date": "Jetzt",
     "roadmap.r11.features": [
         "ECDH P-384 + ML-KEM-1024",
         "ECDSA P-384 + ML-DSA-87",
         "Double Ratchet · AES-256-GCM",
         "Zustellbestätigungen in Gruppen",
-        "SFrame · 1:1"
+        "Ton und Video · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "Dezentrales Netzwerk",
     "roadmap.r12.sub": "Vollständig dezentrales Netzwerk",
@@ -278,12 +278,12 @@ export const DICTIONARY = {
         "Vorausschauende Sicherheit",
         "Autonomer Angriffsschutz"
     ],
-    "handshake.step1": "ECDH-P-384-Schlüsselpaar wird erzeugt",
-    "handshake.step2": "Verifizierungscode wird abgeleitet",
-    "handshake.step3": "Perfect Forward Secrecy wird festgelegt",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "Ihr Kanal wird abgesichert",
     "handshake.answerTitle": "Ihre Antwort wird erstellt",
-    "handshake.securingDesc": "Es entstehen Schlüssel, die Manipulation standhalten.",
+    "handshake.securingDesc": "Der Browser erzeugt neue Schlüssel und eine einmalige Einladung.",
     "handshake.shareTitle": "Teilen Sie Ihre Einladung",
     "handshake.sendAnswerTitle": "Senden Sie Ihre Antwort zurück",
     "handshake.shareDesc": "Zeigen Sie den QR-Code oder senden Sie den Code an Ihr Gegenüber. Er gilt einmalig und läuft bald ab.",

@@ -245,12 +245,17 @@ export class GroupCallMedia {
         this._changed();
 
         try {
-            this.localStream = await this._getUserMedia({
+            const capture = await this._getUserMedia({
                 audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
                 video: this.withVideo
                     ? { facingMode: this.facingMode, width: { ideal: 1280 }, height: { ideal: 720 } }
                     : false,
             });
+            if(this.callId!==callId){
+                for(const t of capture.getTracks())t.stop();
+                throw Error('Call closed');
+            }
+            this.localStream=capture;
         } catch (error) {
             this.callId = null;
             this.error = mediaErrorCode(error);
@@ -404,6 +409,7 @@ export class GroupCallMedia {
         // does this — the side that was not going to dial — so it cannot produce
         // two offers crossing, and it is skipped outright if anything has reached
         // this session in the meantime.
+        if (manager.protectedGroup) return;
         leg.fallback = setTimeout(() => this._dialFallback(fp), FALLBACK_DIAL_MS);
     }
 
@@ -601,6 +607,7 @@ export class GroupCallMedia {
         const existing = this.localStream?.getVideoTracks?.() || [];
         if (existing.length) {
             for (const track of existing) track.enabled = true;
+            for (const {manager} of this._legs.values()) if(manager.protectedGroup)manager.setCameraEnabled(true);
             this.cameraEnabled = true;
             this.withVideo = true;
             this._changed();
@@ -644,6 +651,7 @@ export class GroupCallMedia {
             const camera = await this._getUserMedia({ video: { facingMode: this.facingMode } });
             const track = camera.getVideoTracks()[0];
             if (!track) { this.facingMode = previous; return; }
+            if (!this.active || !this.localStream) { track.stop();return; }
             track.enabled = this.cameraEnabled;
             this.localStream.removeTrack(old);
             try { old.stop(); } catch (_) {}

@@ -6,5 +6,5 @@ export async function webPeer(role,pc){
     return {...peer,bind:dc=>bindChannel(peer,pc,dc,role)};
 }
 export function openWebSb3(invitation,prepareIce,groups){
-    openSb3(webPeer,invitation,prepareIce,groups);
+    return openSb3(webPeer,invitation,prepareIce,groups);
 }

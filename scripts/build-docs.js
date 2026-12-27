@@ -33,10 +33,10 @@ const summaries = {
     'README.md': 'Explore how SecureBit.chat connects browsers, protects messages and files, and handles voice and video calls. Find setup guides and technical references.',
     'FAQ.md': 'Learn how to start a private chat, verify a contact and use SecureBit.chat on mobile. Find out what is stored and what encryption cannot protect.',
     'ARCHITECTURE.md': 'Follow a SecureBit.chat session from invitation to WebRTC connection, identity verification, encrypted messaging and disconnection.',
-    'CRYPTOGRAPHY.md': 'See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.',
-    'DESCRIPTOR-SBQ2.md': 'Learn how SecureBit.chat encodes WebRTC invitations in QR codes, links and text with the SBQ2 format, including key exchange and decoding rules.',
+    'CRYPTOGRAPHY.md': 'How SecureBit.chat uses SB3, ML-KEM-1024, ML-DSA-87, Double Ratchet and AES-256-GCM for chats, plus SFrame for voice and video.',
+    'DESCRIPTOR-SBQ2.md': 'Historical reference for the SBQ2 invitation format used through web 6.9.1. Current SecureBit.chat sessions require SB3.',
     'CONFIGURATION.md': 'Build and deploy SecureBit.chat, configure STUN and TURN servers, and choose connection and file transfer settings for your installation.',
-    'CALLS.md': 'Learn how SecureBit.chat adds voice and video to a WebRTC session, selects codecs and adapts calls to changing network conditions.',
+    'CALLS.md': 'Make private and group voice or video calls in SecureBit.chat. Learn how SFrame protects each track and what to check if a call cannot connect.',
     'API.md': 'Reference for developers working with the SecureBit.chat WebRTC manager, contact verification methods and encrypted file transfer interfaces.',
     'CONTRIBUTING.md': 'Set up a local SecureBit.chat build, run the test suite and prepare changes for review, including changes to cryptography and networking.',
     'USE-POLICY.md': 'Read the terms for using SecureBit.chat and understand the limits of encrypted communication, device security and identity verification.'

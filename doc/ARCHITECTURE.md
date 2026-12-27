@@ -2,20 +2,27 @@
 
 SecureBit.chat connects two browsers over WebRTC. The hosted web app requests temporary Cloudflare TURN credentials as it prepares the invitation or answer. ICE can select a direct route or a relay, depending on network reachability and the chosen privacy mode. The relay sees connection metadata and encrypted packets. It has no access to session keys.
 
-## Session lifecycle
+## Create or join a chat
 
-1. Open a chat in two current web clients. The creator shares an SB3 invitation and the recipient returns an answer. Both descriptors carry connection details. Keep them private and use them promptly.
-2. The peers open an ordered WebRTC data channel. They bind the [SB3 handshake](CRYPTOGRAPHY.md) to the connection and display seven digits.
-3. Compare all digits in person or over a trusted channel. Close the dialog on a mismatch. The main conversation opens only after mutual confirmation and synchronization.
-4. The conversation uses a single authenticated reader. It routes private messages, files, delivery confirmations, group records and call signalling to their respective handlers. Media has [separate protection](CALLS.md).
+1. Open [the web app](https://securebit.chat/) on both devices. The person starting the chat chooses **Generate keys & invitation**. Stay on this page.
+2. Show the QR code or copy the invitation and send it privately. The other person chooses **Join**, scans the QR code or pastes the invitation, then generates an answer.
+3. Return the answer to the creator. The creator scans or pastes it in the original card and chooses **Establish connection**. The browser opens an ordered WebRTC data channel and checks the [SB3 exchange](CRYPTOGRAPHY.md).
+4. Compare the seven digits in person or through another channel where you recognise each other. Enter the matching digits and confirm on both devices. If they differ, reject the attempt. A check mark on your side alone does not open the chat.
+5. Once both confirmations arrive, send a message, choose a file or start a [call](CALLS.md). A file recipient must accept the transfer. Keep both devices connected until it finishes.
+
+## If an invitation fails
+
+The invitation begins with `SB3:01:` and expires within ten minutes of starting the exchange. A QR code holds one complete descriptor. If scanning fails, copy the entire code. For an expired invitation or a response from a different attempt, go back and generate a fresh pair. Older SB2 codes cannot be converted. Ask both people to reload the current web app.
+
+Keep the invitation and answer private. They include connection metadata. The private keys remain on the devices.
 
 ## Groups
 
-First verify a chat with each person you want to invite. Return to the first conversation and choose **Add participant**. The current peer is already selected. Invite the others and compare the group code together. Each pair uses an SB3 link. The group verifies signed messages and tracks delivery per recipient.
+First verify a chat with each person you want to invite. Return to the first conversation and choose **Add participant**. The current peer is already selected. Invite the others and compare the group code together. Each person accepts the invitation and confirms the same group code. A group can have up to eight members including the creator. Each pair uses an SB3 link. The group verifies signed messages and tracks delivery per recipient. In a three-person chat, **2/2** means both other clients accepted the message. Start a group call with the handset or camera button after verification. Each participant chooses whether to join.
 
 ## Disconnect and recovery
 
-A failed handshake or lost chat transport closes the session. Start again with a new invitation and compare the new code. The browser never retries as SB2. A temporary interruption of the separate voice transport can recover while the verified chat survives. Keep the tab open. There is no server-side history to restore.
+A failed handshake or lost chat transport closes the session. Start again with a new invitation and compare the new code. The browser never retries as SB2. A temporary interruption of the separate media transport can recover while the verified chat survives. Keep the tab open. There is no server-side history to restore.
 
 ## Code layout
 

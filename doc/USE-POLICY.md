@@ -7,9 +7,9 @@ you use it.
 
 ## What it protects
 
-Message content between two verified peers, against anyone observing or
-manipulating the network between them. That is a real guarantee and it is what
-the design is built around.
+The verified SB3 channel protects chat messages, transfer records and call signalling in transit. Live calls add SFrame to DTLS-SRTP for each pair of participants. Group members are recipients of group content. Compare the safety code with every participant before sharing sensitive information.
+
+The hybrid handshake does not make every part of the system post-quantum. Ongoing ratchet updates and group signatures still use classical cryptography. See [Encryption](CRYPTOGRAPHY.md).
 
 ## What it does not protect
 

@@ -98,20 +98,13 @@ or the ports are wrong.
 
 ### When connections fail
 
-Candidate gathering finishes only when every configured server has replied or
-timed out. Behind a VPN or a restrictive firewall that may never happen, and the
-console will show `701` errors for each unreachable server.
+The SB3 invitation gathers candidates before displaying the code. The web client waits for gathering to finish or for about ten seconds, then requires a usable candidate. Relay-only mode requires relay candidates. Try a new invitation after changing networks or server settings.
 
-The application handles this: it proceeds as soon as there are usable candidates
-and only keeps waiting while there are none, up to 25 seconds. Host candidates
-alone are often enough on a local network. If nothing at all is gathered, the
-message names the likely causes, which in practice are a VPN binding the browser
-to an interface that cannot reach the servers, or a firewall dropping UDP.
+A call gathers its own media candidates. A chat may work even when a firewall blocks the new media path. Check [call requirements](CALLS.md), microphone permissions and TURN availability. The service health endpoint checks issuer configuration. A successful health check alone does not test a relay allocation.
 
 ## File transfer policy
 
-Incoming transfers are validated before the consent prompt and require explicit
-approval.
+Incoming files are validated before the consent prompt. Short voice notes may be accepted automatically within the format and size limits.
 
 | Category | Extensions | Size limit |
 | --- | --- | --- |

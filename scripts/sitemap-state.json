@@ -1,86 +1,86 @@
 {
   "https://securebit.chat/": {
-    "digest": "f3db3e1063db8fedf77adbc31e581d43288a2426e9fd14444cad662a56d644b2",
+    "digest": "48ec33b5c5d529327b150d6cf3a1af79a613dda42c95cdafa63a7f4630306789",
     "date": "2026-12-27"
   },
   "https://securebit.chat/de/": {
-    "digest": "7a99ccb4e0881c95a624c2da18ee361ec8c51b79a47d53bdd4988fdcc9be052a",
+    "digest": "21de4a284f9d574d358c1b7ad15d9d3ad3dc5d62e61d55351efc149318ab8405",
     "date": "2026-12-27"
   },
   "https://securebit.chat/fr/": {
-    "digest": "76a4a4e3997c5252f32a05d3bee418e27a46d2d9d47ac6cee91423fbed317dfc",
+    "digest": "44f18afaf84d0ce4b7ce93536eaa1d60f4c5ea6abdd8c36c78345dc2fd3e1768",
     "date": "2026-12-27"
   },
   "https://securebit.chat/es/": {
-    "digest": "fcd1f8bb0b04dcf31916aa37c438d133b7ba9a0e7096158f3963d5ea42c96b54",
+    "digest": "8a0b26b4015b84a93496e98246102abafc06ed3995a819b1bea629aab520c58d",
     "date": "2026-12-27"
   },
   "https://securebit.chat/uk/": {
-    "digest": "78f3d98ebb9bac0971a45a55f6d8f5741e3bacc5be37fa7df8f55f354993fc7f",
+    "digest": "4bb367296757308a0b27e70e7d36f252e0d487e863d8eb86c27773cfa86083c6",
     "date": "2026-12-27"
   },
   "https://securebit.chat/ru/": {
-    "digest": "14ae6cd19b2c476c800ec80b45f51f99e3944e143e1359a6aa3536644066a9f5",
+    "digest": "3d0105bfdae3ee1a86974aaec4f1a8371bdbf7f15d68c879be97817add531391",
     "date": "2026-12-27"
   },
   "https://securebit.chat/zh/": {
-    "digest": "d92fabe3c5dd6cd50a08755e704346e1fb4f42f82d9af49d5808cdacc353ecaa",
+    "digest": "197a9a1b0f1aa3c7905b388ae3464e6b0ac43d6445bdf49d7335d488cce24cd4",
     "date": "2026-12-27"
   },
   "https://securebit.chat/ko/": {
-    "digest": "fa11ac37d741c3ed41f59603535105033eb70d4dd3fb40d15517f617d2a50ccb",
+    "digest": "ef5f0afc63b89d8b37fdda62a821daccae608aec156fe60558cf50d37c6ea678",
     "date": "2026-12-27"
   },
   "https://securebit.chat/hi/": {
-    "digest": "2c0285f0b6b5fc44a4687b651f49caa7bba0228f7b6461202df48180626c3904",
+    "digest": "2e763d0199c42be59c9f80a25400033f95c2beab9abd29704ee9c1b4b999074d",
     "date": "2026-12-27"
   },
   "https://securebit.chat/ar/": {
-    "digest": "f559323c68e599392eee6c266530720d78f0500ac18dc33d30bf4da664469e5d",
+    "digest": "e683c15e5214b9266035952ced3551dcd24da64516ba07af551a455f06e4e8a0",
     "date": "2026-12-27"
   },
   "https://securebit.chat/he/": {
-    "digest": "93f6b365f8f3bda8c305f2529e799143524c8a65bc70bd03cd19adfb88b1c16e",
+    "digest": "cbbdc3bb0f054382a68f4841daca1dfd43e82dc81e02b39944a439ddd31bbd1e",
     "date": "2026-12-27"
   },
   "https://securebit.chat/fa/": {
-    "digest": "9c4fc92cddb2dd8ece2146eaf0cefd4215aac64e8d251de7e270dc0f965b19fa",
+    "digest": "aa1ba081252982ea507862e3ce9fab5e944e13cd9b00287c2461764a48dbfa15",
     "date": "2026-12-27"
   },
   "https://securebit.chat/ur/": {
-    "digest": "a8f38da24e45ae537bd9035e5c1aa41ba851ff9ec93150f79a7581ca55b4f10a",
+    "digest": "035dae742376f8b6b6c006b11885ee67356f864e56126ddce650e49a98871344",
     "date": "2026-12-27"
   },
   "/docs/": {
-    "digest": "ef9e569b46bbe45c16c1b77ae1a5cd61b51ff1df8b84d586372b9fd25bd8de00",
+    "digest": "eebee1d2cfdfa877d30f6cfa84cf1279b0595888322e97fc95f5c17ae0b46001",
     "date": "2026-12-27"
   },
   "/docs/faq/": {
-    "digest": "c874b45309ad266af318b9c84056a0a4c4ff898b0bc27933a1c59a05a72385f2",
+    "digest": "2c3b61262ebdc25a63d7b1c8d8d9cba588847dd9671b7da797da36a40a017ebd",
     "date": "2026-12-27"
   },
   "/docs/architecture/": {
-    "digest": "b2e6ae457e8333563163056a6e81ce605074973d05c0d9c1ab64451e45184fa4",
+    "digest": "460aa4fa2a3317b2c8b64afffcd3c97cc37348c561f1d9d307914b8c2cd6482e",
     "date": "2026-12-27"
   },
   "/docs/cryptography/": {
-    "digest": "e20d526220a7f087a48fb7f80afbaca17a5b2e5f331adb2406f7446f8d700512",
+    "digest": "29e1be98f9d3b3a80ef81378080365136d1dd50a05708d918d8cca89f2398752",
     "date": "2026-12-27"
   },
   "/docs/descriptor-sbq2/": {
-    "digest": "95c4ddc5eaa9d17b49f0d39a1b20e3d1fdf3cbe0fdd236effd23fc19e29c6f2c",
+    "digest": "bcbf7990e22fba40078eb67dc2fe25f1eb3e67735fcece54680cd1e01b6c5017",
     "date": "2026-12-27"
   },
   "/docs/configuration/": {
-    "digest": "329163d94ee8544fb8cd57c684e3f059c534182107f95b9af0e9e643281dba8f",
+    "digest": "9257b60b1b8f434c589b2d22cde9dedfd7cc18a1e9ec31259302ef6f7a63475e",
     "date": "2026-12-27"
   },
   "/docs/calls/": {
-    "digest": "744b2893a41d81e8fa166a7517171f1533c7b06e2747f6ef60c0151cbe8eac12",
+    "digest": "192a51ee8d2fa6f02fcd27ce98d9ce38a82aff6bdcddc1f9755732fe41d4538e",
     "date": "2026-12-27"
   },
   "/docs/api/": {
-    "digest": "6f579a60c3843e3eea89551577174e2acef9bd328d147c38f073afb799b5d028",
+    "digest": "4bbc5563fd0316b7ffe3f7e96b08c5fc6e0dac4557d53c4be51961ad9783d72b",
     "date": "2026-12-27"
   },
   "/docs/contributing/": {
@@ -88,11 +88,11 @@
     "date": "2026-12-15"
   },
   "/docs/use-policy/": {
-    "digest": "9176b018fcb9f6373367b00a5fdc07b8fd78209759e5d7f77f3d67ab1540f0d8",
-    "date": "2026-12-15"
+    "digest": "da40e3086b2bf4c53d6a4f5f2e7470d93fb16e839485c8a0d11b59cf1df3864c",
+    "date": "2026-12-27"
   },
   "/docs/changelog/": {
-    "digest": "9a934a9ee8689f7d3a5fd101325dbe0b2f4964edeea3d106df8d1ebae3552e42",
+    "digest": "77449af692f5f4b8f00cfbe7afbcda64cf6943c1f536754262e3639092191f22",
     "date": "2026-12-27"
   },
   "https://securebit.chat/encrypted-file-transfer/": {

@@ -52,44 +52,44 @@ export const DICTIONARY = {
     "unique.s1.titleTop": "ליבת הצפנה",
     "unique.s1.titleBottom": "רב־שכבתית",
     "unique.s1.collapsed": "ליבת ההצפנה",
-    "unique.s1.desc": "חילופי מפתחות ECDH P-384, מטענים ב-AES-256-GCM, חתימות ECDSA ואימות ASN.1 מלא - מורכבים לצינור מוקשח אחד.",
+    "unique.s1.desc": "SB3 משלב ECDH ו־ML-KEM להחלפת מפתחות. שני הצדדים חותמים על ההחלפה באמצעות ECDSA ו־ML-DSA.",
     "unique.s1.tags": [
         "ECDH P-384",
-        "AES-256-GCM",
-        "ECDSA",
-        "ASN.1"
+        "ML-KEM-1024",
+        "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "עמית־לעמית",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "טהור ב-WebRTC",
-    "unique.s2.collapsed": "WebRTC עמית־לעמית טהור",
-    "unique.s2.desc": "ההודעות עוברות ישירות בין המכשירים דרך WebRTC. אף ממסר לא מחזיק את הנתונים שלכם - השרת רק עוזר לשני עמיתים למצוא זה את זה.",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC מנסה להתחבר ישירות. אם הרשת חוסמת את החיבור, TURN יכול להעביר חבילות מוצפנות.",
     "unique.s2.tags": [
-        "DTLS 1.3",
-        "בלי ממסר"
+        "ICE · STUN",
+        "TURN"
     ],
     "unique.s3.titleTop": "סודיות קדימה",
     "unique.s3.titleBottom": "מושלמת",
     "unique.s3.collapsed": "סודיות קדימה",
-    "unique.s3.desc": "מפתחות הפעלה מתחלפים ברציפות ונמחקים לאחר השימוש, כך שמפתח אחד שנחשף לעולם לא יפתח שיחות מהעבר.",
+    "unique.s3.desc": "Double Ratchet יוצר מפתח חדש לכל הודעה. AES-256-GCM מצפין את הטקסט ומוודא את שלמותו.",
     "unique.s3.tags": [
-        "מפתחות זמניים",
-        "החלפה אוטומטית"
+        "Double Ratchet",
+        "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "ערפול",
-    "unique.s4.titleBottom": "תעבורה",
-    "unique.s4.collapsed": "ערפול תעבורה",
-    "unique.s4.desc": "גדלי המנות והתזמונים מרופדים ומעורבלים, ומסתירים דפוסי מטא־נתונים מכל מי שמאזין לקו.",
+    "unique.s4.titleTop": "קול ווידאו",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "קול ווידאו",
+    "unique.s4.desc": "SFrame מצפין קול ווידאו בנפרד בשיחות אישיות וקבוצתיות. אם ההגנה נכשלת השיחה נעצרת.",
     "unique.s4.tags": [
-        "ריפוד מנות",
-        "רעש בתזמון"
+        "DTLS-SRTP",
+        "SFrame",
+        "VP8"
     ],
-    "unique.s5.titleTop": "אפס",
-    "unique.s5.titleBottom": "איסוף נתונים",
-    "unique.s5.collapsed": "אפס איסוף נתונים",
-    "unique.s5.desc": "בלי חשבונות, בלי יומנים, בלי אחסון הודעות. אין שום דבר בשרת שאפשר להדליף, לזמן בצו או למכור.",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "אמתו את הצד השני",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "השוו את כל שבע הספרות בערוץ מהימן. אשרו רק אם כולן זהות.",
     "unique.s5.tags": [
-        "בלי חשבונות",
-        "בלי יומנים"
+        "SAS",
+        "SB3"
     ],
     "partners.eyebrow": "שותפים ואקוסיסטם",
     "partners.heading": "השותפים שלנו סומכים עלינו",
@@ -102,17 +102,17 @@ export const DICTIONARY = {
     "partners.inviteCta": "פתחו שיחה",
     "roadmap.eyebrow": "מפת דרכים לפיתוח",
     "roadmap.heading": "ההתפתחות של SecureBit",
-    "roadmap.subheading": "מהאב־טיפוס הראשון ועד רשת מבוזרת עמידה לקוונטים עם אימות ASN.1 מלא בכל שכבה.",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "{shipped} מתוך {total} אבני דרך הושלמו",
     "roadmap.upcoming": "{upcoming} בדרך",
     "roadmap.status.dev": "בפיתוח",
     "roadmap.keyFeatures": "יכולות מרכזיות",
     "hero.headlineTop": "צ׳אט פרטי",
     "hero.headlineBottom": "ללא הרשמה",
-    "hero.subheading": "המפתחות נוצרים במכשיר שלכם ומוחלפים עמית־לעמית. בלי חשבונות, בלי שרתים ששומרים את ההודעות.",
+    "hero.subheading": "שיחות ללא חשבון. SB3 מגן על הודעות וקבצים ו־SFrame מגן על שיחות קול ווידאו אישיות וקבוצתיות.",
     "hero.diagramAlt": "קו מוצפן ישיר לעמית אחד, כששני עמיתים נוספים מצטרפים לרשת",
     "intro.createTitle": "פתחו ערוץ חדש",
-    "intro.createDesc": "המכשיר שלכם יוצר את המפתחות והזמנה חד־פעמית. שום דבר לא נוגע בשרת.",
+    "intro.createDesc": "המפתחות נוצרים במכשיר שלכם ומוחלפים עמית־לעמית. בלי חשבונות, בלי שרתים ששומרים את ההודעות.",
     "intro.createCta": "יצירת מפתחות והזמנה",
     "intro.joinTitle": "הצטרפו לערוץ",
     "intro.joinDesc": "סרקו את קוד ה-QR של הצד השני במצלמה, או הדביקו את קוד ההזמנה.",
@@ -243,14 +243,14 @@ export const DICTIONARY = {
         "אימות ביומטרי"
     ],
     "roadmap.r11.title": "SB3 · שיחות וקבוצות בדפדפן",
-    "roadmap.r11.sub": "אישורי מסירה בקבוצות",
+    "roadmap.r11.sub": "קול ווידאו · SFrame",
     "roadmap.r11.date": "עכשיו",
     "roadmap.r11.features": [
         "ECDH P-384 + ML-KEM-1024",
         "ECDSA P-384 + ML-DSA-87",
         "Double Ratchet · AES-256-GCM",
         "אישורי מסירה בקבוצות",
-        "SFrame · 1:1"
+        "קול ווידאו · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "רשת מבוזרת",
     "roadmap.r12.sub": "רשת מבוזרת לחלוטין",
@@ -278,12 +278,12 @@ export const DICTIONARY = {
         "אבטחה חזאית",
         "הגנה אוטונומית מפני התקפות"
     ],
-    "handshake.step1": "יוצר זוג מפתחות ECDH P-384",
-    "handshake.step2": "גוזר קוד אימות",
-    "handshake.step3": "מקבע סודיות קדימה מושלמת",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "מאבטח את הערוץ שלכם",
     "handshake.answerTitle": "בונה את התשובה שלכם",
-    "handshake.securingDesc": "מחשל מפתחות חזקים דיים כדי לעמוד בחבלה.",
+    "handshake.securingDesc": "הדפדפן יוצר מפתחות חדשים והזמנה חד־פעמית.",
     "handshake.shareTitle": "שתפו את ההזמנה",
     "handshake.sendAnswerTitle": "שלחו בחזרה את התשובה",
     "handshake.shareDesc": "הציגו את ה-QR או שלחו את הקוד לעמית. הוא חד־פעמי ופג בקרוב.",

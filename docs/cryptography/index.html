@@ -9,27 +9,27 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <title>Cryptography - SecureBit.chat</title>
-    <meta name="description" content="See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.">
+    <meta name="description" content="How SecureBit.chat uses SB3, ML-KEM-1024, ML-DSA-87, Double Ratchet and AES-256-GCM for chats, plus SFrame for voice and video.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://securebit.chat/docs/cryptography/">
     <link rel="icon" type="image/x-icon" href="/logo/favicon.ico">
     <meta property="og:site_name" content="SecureBit.chat">
     <meta property="og:title" content="Cryptography - SecureBit.chat">
-    <meta property="og:description" content="See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.">
+    <meta property="og:description" content="How SecureBit.chat uses SB3, ML-KEM-1024, ML-DSA-87, Double Ratchet and AES-256-GCM for chats, plus SFrame for voice and video.">
     <meta property="og:url" content="https://securebit.chat/docs/cryptography/">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="https://securebit.chat/assets/social-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cryptography - SecureBit.chat">
-    <meta name="twitter:description" content="See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.">
+    <meta name="twitter:description" content="How SecureBit.chat uses SB3, ML-KEM-1024, ML-DSA-87, Double Ratchet and AES-256-GCM for chats, plus SFrame for voice and video.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Cryptography",
-  "description": "See how SecureBit.chat derives session keys, verifies contacts with a short authentication string and rotates message keys with the Double Ratchet.",
+  "description": "How SecureBit.chat uses SB3, ML-KEM-1024, ML-DSA-87, Double Ratchet and AES-256-GCM for chats, plus SFrame for voice and video.",
   "url": "https://securebit.chat/docs/cryptography/",
   "inLanguage": "en",
   "isPartOf": {
@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798339697639">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798339697639">
-    <script defer src="/src/scripts/public-header.js?v=1798339697639"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798401784266"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798401784266">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798401784266">
+    <script defer src="/src/scripts/public-header.js?v=1798401784266"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -212,7 +212,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <h2>Concepts</h2>
     <a href="/docs/architecture/">Architecture</a>
     <a class="on" aria-current="page" href="/docs/cryptography/">Encryption</a>
-    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 (legacy)</a>
     <h2>Operate</h2>
     <a href="/docs/configuration/">Configuration</a>
     <a href="/docs/calls/">Voice and video calls</a>
@@ -238,8 +238,14 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         <p>Fresh signatures alone cannot identify the person at the other end. Compare all seven digits over a trusted channel before approving. Both people must confirm. Each client checks a keyed confirmation from the other side. Failure closes the attempt. A new connection needs new keys and a new comparison.</p></section>
 <section class="chapter"><h2 id="messages-and-files">Messages and files</h2>
         <p>The hybrid session seeds the Double Ratchet. The initiator sends the first encrypted synchronization record. The messenger then routes authenticated text, file records and call control through the same ordered channel. The ratchet uses AES-256-GCM and classical DH updates. File transfer also uses per-file encryption and integrity checks. There is no static-key fallback in the SB3 chat.</p></section>
+<section class="chapter"><h2 id="files-and-voice-notes">Files and voice notes</h2>
+        <p>The sender splits a file into chunks and encrypts them with AES-256-GCM under a per-file key. These records travel inside the ratcheted SB3 channel. The receiver checks the assembled file with SHA-256. A voice note follows this transfer path. A live microphone uses the call path below.</p></section>
+<section class="chapter"><h2 id="voice-and-video">Voice and video</h2>
+        <p>The chat connection carries encrypted signalling. Each call uses a separate WebRTC media connection with DTLS-SRTP and SFrame. Each sender generates fresh random material for the call. HKDF-SHA-256 binds it to the session salt, call identifier and directional track identifier. Audio and video use separate SFrame contexts, keys and counters. Message keys are never reused as frame keys.</p>
+        <p>The implementation uses <a href="https://www.rfc-editor.org/rfc/rfc9605.html">RFC 9605</a> suite 0x0005 with AES-256-GCM and HKDF-SHA-512. A worker encrypts encoded frames before transmission and authenticates received frames before decoding. Invalid or replayed frames are discarded. Both sides must authenticate every requested track before enabling live capture for transmission. A video authentication failure does not switch the call to audio. A new call creates fresh keys.</p></section>
 <section class="chapter"><h2 id="groups">Groups</h2>
-        <p>Group text travels over pairwise SB3 channels. Membership and message signatures use ECDSA P-384. Compare the group safety code with all participants. A new member does not receive a server archive.</p>
+        <p>Group text travels over pairwise SB3 channels. Membership, message and call roster signatures use ECDSA P-384. Compare the group safety code with all participants. A new member does not receive a server archive.</p>
+        <p>A signed join records a decision to participate. Each media connection is scoped to the group, membership epoch, call, media mode and pair of participant fingerprints. Each pair exchanges its own key material through its verified channel. A changed roster invalidates the previous media scope. See <a href="/docs/calls/">Calls</a>.</p>
         <h3 id="sb3-group-delivery-receipts">SB3 group delivery receipts</h3>
         <p>Once the group code is confirmed and a client accepts a signed text, it sends
         a <code>g_ack</code> to the author through an SB3 channel. A member may forward the

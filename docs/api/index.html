@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798339697639">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798339697639">
-    <script defer src="/src/scripts/public-header.js?v=1798339697639"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798401784266"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798401784266">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798401784266">
+    <script defer src="/src/scripts/public-header.js?v=1798401784266"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -212,7 +212,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <h2>Concepts</h2>
     <a href="/docs/architecture/">Architecture</a>
     <a href="/docs/cryptography/">Encryption</a>
-    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 (legacy)</a>
     <h2>Operate</h2>
     <a href="/docs/configuration/">Configuration</a>
     <a href="/docs/calls/">Voice and video calls</a>
@@ -235,35 +235,12 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
 
 <section class="chapter"><h2 id="hosted-relay-access">Hosted relay access</h2>
         <p>The hosted browser calls POST /audio-lab/api/enroll with its public key and signs the returned challenge for POST /audio-lab/api/turn-credentials. Responses are private and uncached. Treat 403 as a rejected proof, 429 as a rate limit and 503 as disabled access. Keep the selected ICE policy on every error. These endpoints handle connectivity only. The peer verification gate remains independent.</p></section>
-<section class="chapter"><h2 id="enhancedsecurewebrtcmanager">EnhancedSecureWebRTCManager</h2>
+<section class="chapter"><h2 id="sb3-web-entry">SB3 web entry</h2>
+        <p>The setup card calls <code>openWebSb3</code> in src/sb3/web.mjs. The controller returns apply, confirm and stop operations for that attempt. The component renders the descriptor, QR and SAS in place. Closing the attempt clears its transport and pending state.</p>
         <h3 id="verification">Verification</h3>
-        <ul>
-        <li><code>confirmVerification(userCode)</code> validates a manually entered SAS code.</li>
-        <li>Verification succeeds only after both local and remote confirmations are present.</li>
-        <li><code>isVerified</code> is assigned in one place (<code>_setVerifiedStatus</code>), which refuses any
-        SAS-based transition without a recorded local confirmation.</li>
-        <li>Control frames listed in <code>POST_VERIFICATION_CONTROL_TYPES</code> (reconnection
-        signalling, call setup, message deletion, delivery receipts) are only acted on
-        after verification. The set is an allowlist; unrecognised frame types are
-        rejected by the chat channel&#39;s default-deny branch.</li>
-        <li>Protocol version <code>4.1</code> is enforced during offer/answer processing.</li>
-        </ul>
-        <h3 id="forward-secrecy">Forward secrecy</h3>
-        <ul>
-        <li><code>isRatchetActive()</code> reports whether the Double Ratchet is running on this
-        connection. It is negotiated: both peers advertise <code>RATCHET_VERSION</code> in the
-        offer and answer, and a peer that does not falls back to per-session keys.</li>
-        <li><code>_ratchet.canEncrypt</code> is false on the joining peer until the inviting peer&#39;s
-        first message arrives, because the sending chain does not exist until then. Callers
-        must check it rather than assume; the send path falls back to session keys for
-        those first frames.</li>
-        <li><code>_ratchet.getState()</code> returns counters and the number of retained keys for
-        diagnostics. It exposes no key material.</li>
-        <li>Ratcheted chat arrives as <code>MESSAGE_TYPES.RATCHET_MESSAGE</code> with <code>h</code> (the header
-        string, used verbatim as AES-GCM additional data) and <code>c</code> (base64 body). The
-        header must be passed back to <code>decrypt()</code> exactly as received; re-serialising
-        it can change a byte and fail authentication.</li>
-        </ul>
+        <p>The sender and recipient must confirm the same seven digits. The initiator sends the first encrypted synchronization record. Only after synchronization does <code>attachMessenger</code> bind the verified session to the conversation manager. Private records use W3 and group messages use G3. The Double Ratchet is mandatory. There is no initial static message path.</p>
+        <h3 id="calls">Calls</h3>
+        <p>The SB3 manager routes voice and video through <code>createAudioCall</code> in src/network/sframe/audioCall.js. The video flag requests a second protected track. GroupSession handles signed call events. GroupCallMedia manages capture and playback. The C3 records handled by src/sb3/groupMedia.mjs carry pairwise signalling inside the existing SB3 channel. Loss of the verified binding ends the affected media connection.</p>
         <h3 id="privacy-mode">Privacy mode</h3>
         <ul>
         <li>relay-only configuration sets WebRTC <code>iceTransportPolicy</code> to <code>&quot;relay&quot;</code>.</li>

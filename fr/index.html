@@ -30,21 +30,21 @@
 
     <!-- PWA Manifest -->
 <link rel="manifest" href="/fr/manifest.json">
-<link rel="icon" type="image/x-icon" href="/logo/favicon.ico?v=1798339697639">
+<link rel="icon" type="image/x-icon" href="/logo/favicon.ico?v=1798401784266">
 
-<link rel="preload" href="/assets/app.css?v=1798339697639" as="style">
+<link rel="preload" href="/assets/app.css?v=1798401784266" as="style">
 <!-- Fetch both early scripts together, preserving their execution order. -->
-<link rel="preload" href="/src/scripts/pwa-install-capture.js?v=1798339697639" as="script">
+<link rel="preload" href="/src/scripts/pwa-install-capture.js?v=1798401784266" as="script">
 <!-- Blocking, and above the stylesheet on purpose: this stamps data-theme on <html>
      from localStorage while the parser is still in <head>, so the page paints in the
      chosen theme on the first frame instead of flashing dark and correcting itself.
      Cannot be inline (CSP is script-src 'self') and cannot be a module (deferred). -->
-<script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
+<script src="/src/scripts/theme-boot.js?v=1798401784266"></script>
 
 <!-- Blocking, and in <head> on purpose: beforeinstallprompt fires once and is
      not replayed, so the listener has to exist before Chrome decides the page
      is installable. Deferred/module scripts are already too late. -->
-<script src="/src/scripts/pwa-install-capture.js?v=1798339697639"></script>
+<script src="/src/scripts/pwa-install-capture.js?v=1798401784266"></script>
 
 <!-- PWA Meta Tags -->
 <meta name="mobile-web-app-capable" content="yes">
@@ -119,7 +119,7 @@
     <link rel="apple-touch-startup-image" media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/logo/splash/splash_screens/8.3__iPad_Mini_portrait.png">
     
 <!-- Apple Touch Icons -->
-<link rel="apple-touch-icon" href="/logo/icon-180x180.png?v=1798339697639">
+<link rel="apple-touch-icon" href="/logo/icon-180x180.png?v=1798401784266">
 <link rel="apple-touch-icon" sizes="57x57" href="/logo/icon-57x57.png">
 <link rel="apple-touch-icon" sizes="60x60" href="/logo/icon-60x60.png">
 <link rel="apple-touch-icon" sizes="72x72" href="/logo/icon-72x72.png">
@@ -128,7 +128,7 @@
 <link rel="apple-touch-icon" sizes="120x120" href="/logo/icon-120x120.png">
 <link rel="apple-touch-icon" sizes="144x144" href="/logo/icon-144x144.png">
 <link rel="apple-touch-icon" sizes="152x152" href="/logo/icon-152x152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/logo/icon-180x180.png?v=1798339697639">
+<link rel="apple-touch-icon" sizes="180x180" href="/logo/icon-180x180.png?v=1798401784266">
 
 <!-- Microsoft Tiles -->
 <meta name="msapplication-TileColor" content="#ff6b35">
@@ -239,7 +239,7 @@
           "applicationCategory": "CommunicationApplication",
           "operatingSystem": "Toute plateforme (navigateur web moderne)",
           "browserRequirements": "Nécessite WebRTC et l'API Web Crypto",
-          "description": "Une messagerie pair-à-pair gratuite et chiffrée de bout en bout. Aucun compte, aucun serveur ne conserve les messages : ECDH P-384, AES-256-GCM et vérification SAS en personne.",
+          "description": "Discutez sans compte. SB3 protège les messages et les fichiers. SFrame protège les appels audio et vidéo, même en groupe.",
           "inLanguage": "fr",
           "image": "https://securebit.chat/assets/social-card.png",
           "license": "https://opensource.org/licenses/MIT",
@@ -250,12 +250,12 @@
             "priceCurrency": "USD"
           },
           "featureList": [
-            "Chiffrement de bout en bout (ECDH P-384, AES-256-GCM)",
-            "Connexion pair-à-pair par WebRTC, sans serveur de messages",
-            "Vérification SAS en personne contre les attaques de l'intercepteur",
+            "SB3 · ECDH P-384 + ML-KEM-1024 · ECDSA P-384 + ML-DSA-87",
+            "WebRTC tente une connexion directe. Si le réseau la bloque, TURN peut relayer les paquets chiffrés.",
+            "Comparez les sept chiffres par un canal de confiance. Confirmez uniquement si les codes sont identiques.",
             "Serveurs STUN/TURN personnels et mode de confidentialité relais uniquement",
             "Transfert de fichiers chiffré",
-            "Application web progressive installable, utilisable hors ligne"
+            "SFrame chiffre séparément le son et la vidéo des appels privés et de groupe. Si la protection échoue, l’appel s’arrête."
           ],
           "sameAs": [
             "https://github.com/SecureBitChat/securebit-chat"
@@ -267,7 +267,7 @@
     <!-- Render-blocking JS is deferred: classic deferred scripts and module scripts
          both execute in document order after parsing, so React still runs before the
          app modules below, but the parser / first paint is no longer blocked. -->
-    <script defer src="/config/ice-servers.js?v=1798339697639"></script>
+    <script defer src="/config/ice-servers.js?v=1798401784266"></script>
     <script defer fetchpriority="high" src="/libs/react/react.production.min.js"></script>
     <script defer fetchpriority="high" src="/libs/react-dom/react-dom.production.min.js"></script>
     <!-- One render-blocking stylesheet, built by scripts/build-css.js from the Tailwind
@@ -277,8 +277,8 @@
          the end of <body>: 21 KB of CSS in total, but eight round trips before the
          browser could paint, which GTmetrix measured at 441 ms on a throttled mobile
          connection. Bytes were never the problem; requests were. -->
-    <link rel="stylesheet" href="/assets/app.css?v=1798339697639">
-    <link rel="icon" type="image/x-icon" href="/logo/favicon.ico?v=1798339697639">
+    <link rel="stylesheet" href="/assets/app.css?v=1798401784266">
+    <link rel="icon" type="image/x-icon" href="/logo/favicon.ico?v=1798401784266">
     <!-- Preload only the fonts needed for first paint. Inter is one variable file that
          answers for every weight, so there is one to preload rather than the two of five
          copies this used to name. fa-solid covers the bulk of UI icons; fa-regular and
@@ -288,14 +288,14 @@
     <noscript>
         <link rel="stylesheet" href="/libs/prism/prism.css">
     </noscript>
-    <script defer fetchpriority="high" src="/src/scripts/fa-check.js?v=1798339697639"></script>
+    <script defer fetchpriority="high" src="/src/scripts/fa-check.js?v=1798401784266"></script>
     <!-- This locale's dictionary, registered before anything can ask for a string.
          Only the default locale's is bundled (src/i18n/index.js imports it, because t()
          falls back to it); every other page loads its own here instead of all thirteen
          riding along inside dist/app.js. Absent on the default locale's own page. -->
-    <script type="module" src="/src/i18n/dict/fr.js?v=1798339697639"></script>
+    <script type="module" src="/src/i18n/dict/fr.js?v=1798401784266"></script>
     <!-- Update Manager - система принудительного обновления -->
-    <script defer fetchpriority="high" src="/src/utils/updateManager.js?v=1798339697639"></script>
+    <script defer fetchpriority="high" src="/src/utils/updateManager.js?v=1798401784266"></script>
 </head>
 <body>
     <div id="root">
@@ -372,9 +372,9 @@
     <div class="sb-pre-hero">
     <p class="sb-pre-brand">SecureBit.chat</p>
     <h1>Discutez en privé<br>sans inscription</h1>
-    <p class="sb-pre-lead">Les clés sont créées sur votre appareil et échangées directement entre pairs. Aucun compte, aucun serveur ne conserve vos messages.</p>
+    <p class="sb-pre-lead">Discutez sans compte. SB3 protège les messages et les fichiers. SFrame protège les appels audio et vidéo, même en groupe.</p>
     </div>
-    <div class="sb-pre-badges"><span>ECDH P-384</span><span>AES-256-GCM</span><span>Confidentialité persistante parfaite</span></div>
+    <div class="sb-pre-badges"><span>SB3 · ML-KEM-1024</span><span>AES-256-GCM</span><span>SFrame</span><span>Confidentialité persistante parfaite</span></div>
   </header>
   <section>
     <p class="sb-pre-eyebrow">Ce qui nous distingue</p>
@@ -382,35 +382,35 @@
     <ul class="sb-pre-grid">
       <li class="sb-pre-card">
         <h3>Cœur de chiffrement en couches</h3>
-        <p>Échange de clés ECDH P-384, charges utiles en AES-256-GCM, signatures ECDSA et validation ASN.1 complète, réunis en une seule chaîne durcie.</p>
-        <ul class="sb-pre-tags"><li>ECDH P-384</li><li>AES-256-GCM</li><li>ECDSA</li><li>ASN.1</li></ul>
+        <p>SB3 combine ECDH et ML-KEM. Les deux parties signent l’échange de clés avec ECDSA et ML-DSA.</p>
+        <ul class="sb-pre-tags"><li>ECDH P-384</li><li>ML-KEM-1024</li><li>ML-DSA-87</li></ul>
       </li>
       <li class="sb-pre-card">
-        <h3>Pur P2P sur WebRTC</h3>
-        <p>Les messages passent directement d'un appareil à l'autre par WebRTC. Aucun relais ne retient vos données : le serveur aide seulement deux pairs à se trouver.</p>
-        <ul class="sb-pre-tags"><li>DTLS 1.3</li><li>Sans relais</li></ul>
+        <h3>P2P sur WebRTC</h3>
+        <p>WebRTC tente une connexion directe. Si le réseau la bloque, TURN peut relayer les paquets chiffrés.</p>
+        <ul class="sb-pre-tags"><li>ICE · STUN</li><li>TURN</li></ul>
       </li>
       <li class="sb-pre-card">
         <h3>Confidentialité persistante parfaite</h3>
-        <p>Les clés de session tournent en continu et sont jetées après usage : une clé compromise n'ouvre jamais les conversations passées.</p>
-        <ul class="sb-pre-tags"><li>Clés éphémères</li><li>Rotation automatique</li></ul>
+        <p>Double Ratchet génère une clé par message. AES-256-GCM chiffre le texte et vérifie son intégrité.</p>
+        <ul class="sb-pre-tags"><li>Double Ratchet</li><li>AES-256-GCM</li></ul>
       </li>
       <li class="sb-pre-card">
-        <h3>Brouillage du trafic</h3>
-        <p>La taille des paquets et leur cadence sont complétées et rendues aléatoires, ce qui masque les motifs de métadonnées à quiconque observe la ligne.</p>
-        <ul class="sb-pre-tags"><li>Remplissage de paquets</li><li>Décalage temporel</li></ul>
+        <h3>Audio et vidéo SFrame</h3>
+        <p>SFrame chiffre séparément le son et la vidéo des appels privés et de groupe. Si la protection échoue, l’appel s’arrête.</p>
+        <ul class="sb-pre-tags"><li>DTLS-SRTP</li><li>SFrame</li><li>VP8</li></ul>
       </li>
       <li class="sb-pre-card">
-        <h3>Aucune collecte de données</h3>
-        <p>Aucun compte, aucun journal, aucun message conservé. Il n'y a rien sur un serveur à faire fuiter, à saisir ou à vendre.</p>
-        <ul class="sb-pre-tags"><li>Sans compte</li><li>Sans journaux</li></ul>
+        <h3>SAS Vérifiez votre correspondant</h3>
+        <p>Comparez les sept chiffres par un canal de confiance. Confirmez uniquement si les codes sont identiques.</p>
+        <ul class="sb-pre-tags"><li>SAS</li><li>SB3</li></ul>
       </li>
     </ul>
   </section>
   <section>
     <p class="sb-pre-eyebrow">Feuille de route</p>
     <h2>L'évolution de SecureBit</h2>
-    <p>Du premier prototype à un réseau décentralisé résistant au quantique, avec une validation ASN.1 complète à chaque couche.</p>
+    <p>SB3 · Double Ratchet · SFrame</p>
     <ol class="sb-pre-steps">
       <li>
         <h3>Début du développement</h3>
@@ -460,7 +460,7 @@
       <li>
         <h3>SB3 · Discussions et groupes sur le Web</h3>
         <span class="sb-pre-when">Maintenant</span>
-        <p>Accusés de réception dans les groupes</p>
+        <p>Audio et vidéo · SFrame</p>
       </li>
       <li>
         <h3>Mobile Edition</h3>
@@ -524,17 +524,17 @@
   </div>
 </div>
     </div>
-    <script type="module" src="/dist/app-boot.js?v=1798339697639"></script>
-    <script type="module" src="/dist/app.js?v=1798339697639"></script>
+    <script type="module" src="/dist/app-boot.js?v=1798401784266"></script>
+    <script type="module" src="/dist/app.js?v=1798401784266"></script>
 
     <!-- Prism syntax highlighting (vendored, offline). Tokenizes code as TEXT only —
          it never executes the snippet. Loaded in manual mode (no auto-highlight).
          Its CSS is loaded async via load-async-css.js (not paint-critical). -->
-    <script defer src="/src/scripts/load-async-css.js?v=1798339697639"></script>
+    <script defer src="/src/scripts/load-async-css.js?v=1798401784266"></script>
     <script defer src="/libs/prism/prism.js"></script>
-<script defer src="/src/scripts/pwa-register.js?v=1798339697639"></script>
-<script src="/src/pwa/install-prompt.js?v=1798339697639" type="module"></script>
-<script src="/src/pwa/pwa-manager.js?v=1798339697639" type="module"></script>
-<script defer src="/src/scripts/pwa-offline-test.js?v=1798339697639"></script>
+<script defer src="/src/scripts/pwa-register.js?v=1798401784266"></script>
+<script src="/src/pwa/install-prompt.js?v=1798401784266" type="module"></script>
+<script src="/src/pwa/pwa-manager.js?v=1798401784266" type="module"></script>
+<script defer src="/src/scripts/pwa-offline-test.js?v=1798401784266"></script>
 </body>
 </html>

@@ -1,73 +1,33 @@
-import {t} from '../i18n/index.js';
-import {isSb3Qr} from './qr.mjs';
-// SB3 invitation and mutual verification. Only the main messenger owns verified chats.
+// The React setup card owns every visible step. This controller owns only
+// one attempt, bound to one session even while another chat is selected.
 export function openSb3(factory, invitation, prepareIce, groups) {
-    if (document.getElementById('sb3-chat')) return;
-    const dialog=document.createElement('dialog');
-    dialog.id='sb3-chat';
-    dialog.style.cssText='box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;padding:24px;color:var(--sb-text-1,#eee);background:var(--sb-bg-deep,#121212);border:1px solid #8886;border-radius:18px;font:inherit';
-    document.body.append(dialog);
-    let chat,scanner;
-    async function stopScan(){
-        const active=scanner;
-        scanner=null;
-        if(active)try{await active.stop()}catch{}
-    }
-    let pc, peer, channel, dead=false, timeout, status, compareCode;
-    function element(tag,text,id,action) {
-        const e=document.createElement(tag);
-        if(id)e.id='sb3-'+id;
-        e.textContent=text;
-        e.style.cssText='display:block;box-sizing:border-box;width:100%;overflow-wrap:anywhere;margin:10px 0;font:inherit;color:inherit';
-        if(tag==='textarea') {
-            e.rows=3;
-            e.style.cssText+=';background:transparent;border:1px solid #8887;border-radius:10px;padding:12px';
-        }
-        if(action) {
-            e.style.cssText+=';font-weight:600;cursor:pointer;border-radius:12px;padding:12px;background:#fa9024;color:#171717;border:none';
-            e.onclick=()=>Promise.resolve().then(action).catch(fail);
-        }
-        dialog.append(e);
-        return e;
-    }
-    const button=(id,label,fn)=>element('button',label,id,fn);
-    function reset(title) {
-        stopScan();
-        dialog.replaceChildren();
-        const exit=button('close','×',()=>{stop();dialog.close()});
-        exit.style.cssText='float:right;background:transparent;border:0;color:inherit;font-size:24px;cursor:pointer';
-        element('strong','SB3 · 1:1').style.width='auto';
-        status=element('p',title,'status');
-    }
+    const role=invitation===null?0:1;
+    let chat, pc, peer, channel, dead=false, timeout, compareCode, applied=false, confirmed=false;
     function stop(){
         if(dead)return;
         dead=true;
-        stopScan();
         chat?.remove();
         clearTimeout(timeout);
-        window.removeEventListener('pagehide',stop);
+        window.removeEventListener('pagehide',fail);
         peer?.signal?.removeEventListener('abort',fail);
-        // Close the ordered channel before ICE so SCTP can deliver its reset.
         const graceful=pc?.connectionState==='connected' && channel;
         channel?.close();
         peer?.close();
         if(graceful)setTimeout(()=>pc.close(),1200);
         else pc?.close();
         compareCode=null;
-
     }
     function fail(){
         if(dead)return;
         stop();
-        reset('SB3 · '+t('err.setupError'));
-        status.dataset.closed='true';
+        groups.failed();
     }
-    dialog.oncancel=stop;
-    dialog.onclose=()=>{stop();dialog.remove()};
-    window.addEventListener('pagehide',stop,{once:true});
-    function check(){if(dead||!dialog.open)throw Error('SB3 closed')}
-    async function confirm(role){
-        dialog.querySelector('#sb3-confirm').disabled=true;
+    window.addEventListener('pagehide',fail,{once:true});
+    function check(){if(dead)throw Error('SB3 closed')}
+    async function confirm(code){
+        check();
+        if(confirmed || !compareCode || code!==compareCode)throw Error('SAS mismatch');
+        confirmed=true;
         const session=await channel.confirm(compareCode);
         compareCode=null;
         if(role===0)await channel.send('SB3 ready');
@@ -76,9 +36,6 @@ export function openSb3(factory, invitation, prepareIce, groups) {
         clearTimeout(timeout);
         chat=groups.chats.add(channel,groups.show,groups.change,groups.peer);
         groups.adopt({channel,pc,role,session,chat,route:groups.route,addParticipant:groups.addParticipant,stop});
-        dialog.onclose=null;
-        dialog.close();
-        dialog.remove();
     }
     async function begin(role,dc){
         try{
@@ -93,14 +50,11 @@ export function openSb3(factory, invitation, prepareIce, groups) {
             const {code}=await channel.begin();
             check();
             compareCode=code;
-            reset(t('sasv.desc'));
-            element('strong',code,'sas').style.cssText+=';font-size:32px;letter-spacing:4px';
-            button('confirm',t('sasv.match'),()=>confirm(role));
+            groups.verify(code);
         }catch{fail()}
     }
     async function start(role,offer){
         if(pc)return;
-        reset(t('status.connecting'));
         timeout=setTimeout(fail,600000);
         if(role && !/^SB3:01:/.test(offer.trim())) throw Error('SB3 required');
         const config=await prepareIce();
@@ -134,50 +88,23 @@ export function openSb3(factory, invitation, prepareIce, groups) {
         }
         const descriptor=await peer.write(sdp);
         check();
-        reset(role?t('handshake.sendAnswerTitle'):t('handshake.shareTitle'));
-        const output=element('textarea','','descriptor');
-        output.readOnly=true;output.value=descriptor;
-        const qr=element('img','','qr');
-        qr.hidden=true;
-        qr.style.cssText='display:none;width:min(100%,260px);margin:auto';
-        qr.alt=status.textContent;
-        const loadQr=async()=>{if(!window.generateQRCode)await window.loadQrBundle()};
-        loadQr().then(()=>window.generateQRCode(descriptor,{size:640,margin:4,errorCorrectionLevel:'M'}))
-            .then(url=>{if(!dead && qr.isConnected && url){qr.src=url;qr.hidden=false;qr.style.display='block'}})
-            .catch(()=>qr.remove());
-        button('copy',t('action.copy'),async()=>{output.select();try{await navigator.clipboard.writeText(descriptor)}catch{document.execCommand('copy')}});
-        if(!role){
-            const reply=element('textarea','','answer');
-            reply.placeholder=t('handshake.pasteAnswerPlaceholder');
-            const reader=element('div','','reader');
-            const scan=button('scan',t('qr.title'),async()=>{
-                if(scanner){await stopScan();scan.textContent=t('qr.title');return}
-                scan.disabled=true;
-                try {
-                    await loadQr();
-                    if(dead||!reader.isConnected)return;
-                    const active=new window.Html5Qrcode(reader.id);
-                    scanner=active;
-                    await active.start({facingMode:'environment'},{fps:10},text=>{
-                        if(scanner!==active || !isSb3Qr(text))return;
-                        reply.value=text;
-                        stopScan();
-                        scan.textContent=t('qr.title');
-                    });
-                    if(scanner!==active)await active.stop();
-                    else scan.textContent=t('qr.scanning')+' ×';
-                }catch{await stopScan();reply.focus()}
-                finally{scan.disabled=false}
-            });
-            scan.style.background='transparent';
-            scan.style.color='inherit';
-            button('apply',t('intro.connect'),async()=>{
-                const data=reply.value;
-                reset(t('sasv.waitingPeer'));
-                await pc.setRemoteDescription(await peer.read(data));
-            });
-        }
+        groups.descriptor(descriptor);
+        // QR is optional: copy/paste remains available if loading fails.
+        try {
+            if(!window.generateQRCode)await window.loadQrBundle();
+            const url=await window.generateQRCode(descriptor,{size:640,margin:4,errorCorrectionLevel:'M'});
+            if(!dead && !compareCode && url)groups.qr(url);
+        }catch{}
     }
-    dialog.showModal();
-    start(invitation===null?0:1,invitation).catch(fail);
+    Promise.resolve().then(()=>{check();return start(role,invitation)}).catch(fail);
+    return {
+        stop,
+        async apply(answer){
+            if(dead || role || applied || !peer)return;
+            applied=true;
+            try {await pc.setRemoteDescription(await peer.read(answer.trim()))}
+            catch {fail()}
+        },
+        confirm:code=>confirm(code).catch(error=>{fail();throw error})
+    };
 }

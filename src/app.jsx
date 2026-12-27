@@ -1,4 +1,6 @@
+import {openWebSb3} from './sb3/web.mjs';
 import {isSb3Qr} from './sb3/qr.mjs';
+import {supportsGroupMedia} from './sb3/groupMedia.mjs';
 import {attachMessenger} from './sb3/messenger.mjs';
 import {VerifiedChats,createMeshLink} from './sb3/groups.mjs';
 import { installDebugWindowHooks } from './utils/debugWindowHooks.js';
@@ -1126,7 +1128,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     setOfferInput,
                     answerInput,
                     setAnswerInput,
-                    showOfferStep,
+                    setupError, showOfferStep,
                     showAnswerStep,
                     verificationCode,
                     showVerification,
@@ -1179,11 +1181,8 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     const [platformsOpen, setPlatformsOpen] = React.useState(false);
                     const [codeRevealed, setCodeRevealed] = React.useState(false);
                     const [genProgress, setGenProgress] = React.useState(0);
-                    // Countdown on the invitation: the joining side refuses an offer older
-                    // than 30 minutes (MAX_OFFER_AGE in EnhancedSecureWebRTCManager), measured
-                    // from the offer's own timestamp.
-                    const OFFER_TTL_MS = 30 * 60 * 1000;
-                    const offerTs = (offerData && typeof offerData === 'object' && Number(offerData.ts || offerData.timestamp)) || null;
+                    const OFFER_TTL_MS = 10 * 60 * 1000;
+                    const offerTs = offerData?.ts || null;
                     const [nowTick, setNowTick] = React.useState(() => Date.now());
                     React.useEffect(() => {
                         if (!showOfferStep || !offerTs) return undefined;
@@ -1367,18 +1366,8 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     const C_GREEN_SOLID = 'var(--sb-green-solid)';
                     const MONO = SB_MONO;
 
-                    const encode = (data) => {
-                        try {
-                            const min = typeof data === 'object' ? JSON.stringify(data) : (data || '');
-                            if (!min) return '';
-                            if (typeof window.encodeBinaryToPrefixed === 'function') return window.encodeBinaryToPrefixed(min);
-                            if (typeof window.compressToPrefixedGzip === 'function') return window.compressToPrefixedGzip(min);
-                            return min;
-                        } catch { return typeof data === 'object' ? JSON.stringify(data) : (data || ''); }
-                    };
-
                     // Derived flow step from the parent's real connection state
-                    const isCreate = mode === 'create';
+                    const isCreate = showOfferStep || (!showAnswerStep && mode === 'create');
                     const isGenerating = isGeneratingKeys && !showOfferStep && !showAnswerStep && !showVerification;
                     const isOfferCred = isCreate && showOfferStep && !showVerification;
                     const isAnswerCred = !isCreate && showAnswerStep && !showVerification;
@@ -1387,7 +1376,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         ? t('step.verification')
                         : ((isOfferCred || isAnswerCred) ? t('step.exchange') : t('step.open'));
 
-                    const credCode = isCreate ? encode(offerData) : encode(answerData);
+                    const credCode = (isCreate ? offerData?.descriptor : answerData) || '';
                     const hasInvite = (offerInput || '').trim().length > 0;
                     const hasAnswer = (answerInput || '').trim().length > 0;
 
@@ -1546,7 +1535,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             ])
                         ])),
                         h('div', { key: 'badges', style: { position: 'relative', zIndex: 2, display: 'flex', flexWrap: 'wrap', gap: '8px' } },
-                            ['ECDH P-384', 'AES-256-GCM', t('sec.pfsShort')].map((label) =>
+                            ['SB3 · ML-KEM-1024', 'AES-256-GCM', 'SFrame', t('sec.pfsShort')].map((label) =>
                                 h('span', { key: label, style: { display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '6px 11px', borderRadius: '8px', border: '1px solid rgba(var(--sb-ink), 0.07)', background: 'rgba(var(--sb-ink), 0.025)', fontFamily: MONO, fontSize: '11px', fontWeight: 500, color: 'var(--sb-text-6)' } }, [
                                     h('span', { key: 'dot', style: { width: '5px', height: '5px', borderRadius: '50%', background: C_GREEN_SOLID } }),
                                     label
@@ -1571,7 +1560,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     const credCard = h('div', { key: 'card', style: { borderRadius: '16px', border: '1px solid rgba(var(--sb-ink), 0.07)', background: 'var(--sb-surface)', overflow: 'hidden', marginBottom: isCreate ? '26px' : '16px' } }, [
                         qrCodeUrl && h('button', { key: 'showqr', className: 'sb-qr-row', onClick: () => setQrModalOpen(true), style: { width: '100%', display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', border: 'none', background: 'transparent', color: 'inherit', fontFamily: 'inherit', cursor: 'pointer', textAlign: 'start', transition: 'background .15s' } }, [
                             h('span', { key: 'ic', style: { flex: 'none', width: '48px', height: '48px', padding: '5px', borderRadius: '9px', background: '#fff' } },
-                                h('img', { src: qrCodeUrl, alt: '', style: { width: '100%', height: '100%', objectFit: 'contain', display: 'block', imageRendering: 'pixelated' } })),
+                                h('img', { id:'sb3-qr', src: qrCodeUrl, alt: '', style: { width: '100%', height: '100%', objectFit: 'contain', display: 'block', imageRendering: 'pixelated' } })),
                             h('span', { key: 'tx', style: { flex: 1, minWidth: 0 } }, [
                                 h('span', { key: 't', style: { display: 'block', fontSize: '15px', fontWeight: 700, color: 'var(--sb-text-1)' } }, t('qr.showTitle')),
                                 h('span', { key: 's', style: { display: 'block', fontSize: '12.5px', color: 'var(--sb-text-7)', marginTop: '2px' } }, (qrFramesTotal || 0) > 1 ? t('qr.showSubtitleFrames', { frames: qrFramesTotal }) : t('qr.showSubtitle'))
@@ -1594,7 +1583,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             // user deliberately reveals it, underscoring that it must be
                             // shared only over a channel they trust.
                             h('div', { key: 'codewrap', onClick: () => setCodeRevealed((v) => !v), style: { position: 'relative', borderRadius: '11px', border: '1px solid rgba(var(--sb-ink), 0.05)', background: 'var(--sb-bg)', overflow: 'hidden', cursor: 'pointer' } }, [
-                                h('div', { key: 'code', dir: 'ltr', className: 'sb-sc', style: { fontFamily: MONO, fontSize: '11.5px', lineHeight: 1.6, color: 'var(--sb-text-code)', wordBreak: 'break-all', padding: '11px 13px', maxHeight: '78px', overflowY: codeRevealed ? 'auto' : 'hidden', filter: codeRevealed ? 'none' : 'blur(5px)', userSelect: codeRevealed ? 'text' : 'none', transition: 'filter .25s' } }, credCode),
+                                h('div', { key: 'code', id:'sb3-descriptor', dir: 'ltr', className: 'sb-sc', style: { fontFamily: MONO, fontSize: '11.5px', lineHeight: 1.6, color: 'var(--sb-text-code)', wordBreak: 'break-all', padding: '11px 13px', maxHeight: '78px', overflowY: codeRevealed ? 'auto' : 'hidden', filter: codeRevealed ? 'none' : 'blur(5px)', userSelect: codeRevealed ? 'text' : 'none', transition: 'filter .25s' } }, credCode),
                                 !codeRevealed && h('span', { key: 'reveal', style: { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '0 12px', textAlign: 'center', color: 'var(--sb-text-3)', fontSize: '12.5px', fontWeight: 600 } }, [
                                     fa('fa-eye', { key: 'i' }),
                                     t('cred.reveal')
@@ -1657,7 +1646,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             h('h2', { key: 't', style: { margin: '0 0 8px', fontSize: '22px', fontWeight: 800, letterSpacing: '-0.5px', color: 'var(--sb-text-1)' } }, verified ? t('sasv.titleDone') : t('sasv.title')),
                             h('p', { key: 'sub', style: { margin: '0 0 24px', fontSize: '13.5px', lineHeight: 1.55, color: 'var(--sb-text-7)', textWrap: 'pretty' } }, verified ? t('sasv.descDone') : t('sasv.desc')),
                             h('div', { key: 'code', style: { padding: '20px 0 22px', borderTop: '1px solid rgba(var(--sb-ink), 0.06)', borderBottom: '1px solid rgba(var(--sb-ink), 0.06)', marginBottom: '22px', textAlign: 'center' } },
-                                h('div', { dir: 'ltr', style: { display: 'inline-flex', alignItems: 'center', gap: '18px', fontFamily: MONO, fontSize: '34px', fontWeight: 600, letterSpacing: '8px', lineHeight: 1, color: verified ? C_GREEN : 'var(--sb-text-1)', transition: 'color .4s' } },
+                                h('div', { id:'sb3-sas', dir: 'ltr', style: { display: 'inline-flex', alignItems: 'center', gap: '18px', fontFamily: MONO, fontSize: '34px', fontWeight: 600, letterSpacing: '8px', lineHeight: 1, color: verified ? C_GREEN : 'var(--sb-text-1)', transition: 'color .4s' } },
                                     n ? [h('span', { key: 'a' }, code.slice(0, split)), h('span', { key: 'b' }, code.slice(split))]
                                       : h('span', { style: { fontSize: '14px', letterSpacing: 0, color: 'var(--sb-text-8)' } }, t('verify.waiting')))),
                             !verified && h('div', { key: 'form' }, [
@@ -1668,7 +1657,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                 ]),
                                 h('label', { key: 'cells', dir: 'ltr', style: { position: 'relative', display: 'flex', gap: '6px', marginBottom: sasError ? '8px' : '18px', cursor: 'text', animation: wrong ? `otpShake .4s ease ${sasShake % 2 ? '0s' : '0.001s'}` : 'none' } }, [
                                     ...cells,
-                                    h('input', { key: 'in', dir: 'ltr', value: sasInput, disabled: youOk || !n, autoFocus: true, autoComplete: 'one-time-code', spellCheck: false, type: 'text', inputMode: 'numeric', pattern: '[0-9]*', maxLength: n || SAS_CODE_LENGTH, 'aria-label': t('sasv.enter'),
+                                    h('input', { key: 'in', id:'sb3-sas-input', dir: 'ltr', value: sasInput, disabled: youOk || !n, autoFocus: true, autoComplete: 'one-time-code', spellCheck: false, type: 'text', inputMode: 'numeric', pattern: '[0-9]*', maxLength: n || SAS_CODE_LENGTH, 'aria-label': t('sasv.enter'),
                                         onChange: (e) => {
                                             const v = e.target.value.replace(/\D/g, '').slice(0, n || SAS_CODE_LENGTH);
                                             if (n && v.length === n && v !== code) setSasShake((k) => k + 1);
@@ -1696,7 +1685,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             ]),
                             !verified
                                 ? h('div', { key: 'btns' }, [
-                                    h('button', { key: 'ok', onClick: handleSasConfirm, disabled: !confirmable, style: { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px', borderRadius: '13px', border: 'none', fontFamily: 'inherit', fontSize: '14.5px', fontWeight: 700, transition: 'background .25s, color .25s',
+                                    h('button', { key: 'ok', id:'sb3-confirm', onClick: handleSasConfirm, disabled: !confirmable, style: { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px', borderRadius: '13px', border: 'none', fontFamily: 'inherit', fontSize: '14.5px', fontWeight: 700, transition: 'background .25s, color .25s',
                                         background: youOk ? 'rgba(var(--sb-green-rgb), 0.12)' : (confirmable ? C_GREEN_SOLID : 'rgba(var(--sb-ink), 0.05)'),
                                         color: youOk ? C_GREEN : (confirmable ? 'var(--sb-on-green-2)' : 'var(--sb-text-faint)'),
                                         cursor: confirmable ? 'pointer' : 'default' } }, youOk ? t('sasv.waitingPeer') : t('verify.confirm')),
@@ -1742,14 +1731,14 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             credCard,
                             isOfferCred && h('div', { key: 'offerextra' }, [
                                 h('div', { key: 'lbl', style: { fontSize: '13.5px', fontWeight: 600, color: 'var(--sb-text-3)', marginBottom: '10px' } }, t('handshake.thenReceive')),
-                                h('textarea', { key: 'ta', dir: 'ltr', value: answerInput, onChange: (e) => { setAnswerInput(e.target.value); if (e.target.value.trim().length > 0 && typeof markAnswerCreated === 'function') markAnswerCreated(); }, rows: 3, placeholder: t('handshake.pasteAnswerPlaceholder'), style: { display: 'block', width: '100%', resize: 'none', borderRadius: '14px', border: `1px solid ${hasAnswer ? 'rgba(var(--sb-orange-rgb), 0.45)' : 'rgba(var(--sb-ink), 0.08)'}`, background: 'var(--sb-surface)', outline: 'none', color: 'var(--sb-text-2)', fontFamily: MONO, fontSize: '12.5px', lineHeight: 1.5, padding: '13px 15px', marginBottom: '12px', transition: 'border-color .15s' } }),
+                                h('textarea', { key: 'ta', id:'sb3-answer', dir: 'ltr', value: answerInput, onChange: (e) => { setAnswerInput(e.target.value); if (e.target.value.trim().length > 0 && typeof markAnswerCreated === 'function') markAnswerCreated(); }, rows: 3, placeholder: t('handshake.pasteAnswerPlaceholder'), style: { display: 'block', width: '100%', resize: 'none', borderRadius: '14px', border: `1px solid ${hasAnswer ? 'rgba(var(--sb-orange-rgb), 0.45)' : 'rgba(var(--sb-ink), 0.08)'}`, background: 'var(--sb-surface)', outline: 'none', color: 'var(--sb-text-2)', fontFamily: MONO, fontSize: '12.5px', lineHeight: 1.5, padding: '13px 15px', marginBottom: '12px', transition: 'border-color .15s' } }),
                                 h('div', { key: 'btns', style: { display: 'flex', gap: '10px' } }, [
                                     h('button', { key: 'scan', className: 'sb-scan-btn', onClick: () => setShowQRScannerModal(true), style: { flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '0 18px', height: '50px', borderRadius: '13px', border: '1px solid rgba(var(--sb-ink), 0.1)', background: 'transparent', color: 'var(--sb-text-2)', fontFamily: 'inherit', fontSize: '14px', fontWeight: 700, cursor: 'pointer' } }, [
                                         h('svg', { key: 'i', width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
                                             h('path', { d: 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10' })),
                                         t('action.scan')
                                     ]),
-                                    h('button', { key: 'est', onClick: onConnect, disabled: !hasAnswer, style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px', height: '50px', borderRadius: '13px', border: 'none', background: hasAnswer ? C_ORANGE_SOLID : 'rgba(var(--sb-ink), 0.05)', color: hasAnswer ? 'var(--sb-on-accent)' : 'var(--sb-text-faint)', fontFamily: 'inherit', fontSize: '14.5px', fontWeight: 700, cursor: hasAnswer ? 'pointer' : 'not-allowed', transition: 'background .2s, color .2s' } }, t('handshake.establish'))
+                                    h('button', { key: 'est', id:'sb3-apply', onClick: onConnect, disabled: !hasAnswer, style: { flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '9px', height: '50px', borderRadius: '13px', border: 'none', background: hasAnswer ? C_ORANGE_SOLID : 'rgba(var(--sb-ink), 0.05)', color: hasAnswer ? 'var(--sb-on-accent)' : 'var(--sb-text-faint)', fontFamily: 'inherit', fontSize: '14.5px', fontWeight: 700, cursor: hasAnswer ? 'pointer' : 'not-allowed', transition: 'background .2s, color .2s' } }, t('handshake.establish'))
                                 ])
                             ]),
                             isAnswerCred && h('div', { key: 'answerextra', style: { display: 'flex', alignItems: 'center', gap: '12px', padding: '4px 2px' } }, [
@@ -1911,6 +1900,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             h('div', { style: { maxWidth: '430px', width: '100%', margin: 'auto' } }, [
                                 h('div', { key: 'kicker', style: { fontFamily: MONO, fontSize: '11px', fontWeight: 600, color: 'var(--sb-text-9)', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '10px' } }, kicker),
                                 segToggle,
+                                setupError && h('p',{key:'error',id:'sb3-status',role:'alert',style:{color:'var(--sb-red)'}},setupError),
                                 inner,
                                 footer
                             ])),
@@ -3471,6 +3461,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         switch (event) {
                             case 'phase':
                                 groupsDispatch({ type: GA.SET_PHASE, id: gid, phase: payload.phase });
+                                if(payload.phase!==GROUP_PHASE.READY)syncGroupCallMediaRef.current(gid,null);
                                 break;
                             case 'members':
                                 groupsDispatch({ type: GA.SET_MEMBERS, id: gid, members: payload.members, epoch: payload.epoch });
@@ -4797,7 +4788,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         destroyingRef.current.add(id);
                         try {
                             const mgr = managersRef.current.get(id);
-                            if (mgr) { try { mgr.disconnect(); } catch (_) {} managersRef.current.delete(id); }
+                            if (mgr) { try { mgr.pendingSb3?.stop(); mgr.disconnect(); } catch (_) {} managersRef.current.delete(id); }
                             const integ = integrationsRef.current.get(id);
                             if (integ) { try { integ.cleanup?.(); } catch (_) {} integrationsRef.current.delete(id); }
                             queuesRef.current.delete(id);
@@ -5137,7 +5128,13 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         // This is the ONLY place the microphone is let go on a state change,
                         // so a call that ends while the tab is in the background still stops
                         // recording.
-                        if (!call || !call.joined || call.callId !== media.callId) {
+                        // A peer can join while our local permission prompt is open.
+                        // Keep that capture pending only for this exact verified call.
+                        const same = runtime?.sasConfirmed && runtime.phase===GROUP_PHASE.READY &&
+                            call && call.callId===media.callId && call.withVideo===media.withVideo &&
+                            media.rosterEpoch===runtime.epoch;
+                        if (same && media.preparing) return;
+                        if (!same || !call.joined) {
                             groupCallMediaRef.current.delete(gid);
                             media.leave().catch(() => {});
                             setGroupCallMediaState((current) => {
@@ -5171,14 +5168,22 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             groupCallMediaRef.current.delete(gid);
                             await existing.leave().catch(() => {});
                         }
+                        const runtime=groupRuntimesRef.current.get(gid);
+                        if (!runtime?.sasConfirmed || runtime.phase!==GROUP_PHASE.READY ||
+                            !supportsGroupMedia(call.withVideo)) throw Error('SFrame required');
                         const media = new GroupCallMedia({
-                            getManager: (sessionId) => verifiedChats.links.get(sessionId)
-                                || meshLinksRef.current.get(sessionId)?.manager
-                                || null,
+                            getManager: (sid) => {
+                                const link=verifiedChats.links.get(sid) || meshLinksRef.current.get(sid)?.manager;
+                                const current=runtime.getCallSnapshot();
+                                if (!current?.joined || current.callId!==call.callId) return null;
+                                return link?.media?.open(runtime,current,sid,media.localStream,webrtcManagerRef.current);
+                            },
                             onChange: (snapshot) => {
                                 setGroupCallMediaState((current) => ({ ...current, [gid]: snapshot }));
                             },
                         });
+                        media.preparing=true;
+                        media.rosterEpoch=runtime.epoch;
                         groupCallMediaRef.current.set(gid, media);
                         await media.join({
                             callId: call.callId,
@@ -5186,6 +5191,12 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             withVideo: call.withVideo,
                             peers: [],   // legs are connected after the announcement
                         });
+                        media.preparing=false;
+                        if (groupCallMediaRef.current.get(gid)!==media || runtime.call?.callId!==call.callId ||
+                            runtime.epoch!==media.rosterEpoch || !runtime.sasConfirmed || runtime.call.withVideo!==call.withVideo) {
+                            await media.leave();
+                            throw Error('Group call changed');
+                        }
                         return media;
                     }, [groupsState]);
 
@@ -5234,6 +5245,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             // first means a device with no microphone never tells the group
                             // it joined; announcing before connecting means our offer cannot
                             // reach a peer who has not yet heard that we are in the call.
+                            if(groupCallMediaRef.current.get(gid)?.preparing)return;
                             const media = await openGroupCallMedia(gid, { ...call, joined: true });
                             await runtime.joinCall();
                             media.setPeers(runtime.getCallSnapshot()?.participants || []);
@@ -5351,7 +5363,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                     try {
                                         if (mgr.isConnected && mgr.isConnected()) {
                                             try { mgr.sendSystemMessage({ type: 'peer_disconnect', reason: 'user_disconnect', timestamp: Date.now() }); } catch (_) {}
-                                            setTimeout(() => { try { mgr.disconnect(); } catch (_) {} }, 100);
+                                            setTimeout(() => { try { mgr.pendingSb3?.stop(); mgr.disconnect(); } catch (_) {} }, 100);
                                         } else {
                                             mgr.disconnect();
                                         }
@@ -5383,7 +5395,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             window.removeEventListener('beforeunload', handleBeforeUnload);
                             document.removeEventListener('visibilitychange', handleVisibilityChange);
                             if (tabSwitchTimeout) { clearTimeout(tabSwitchTimeout); tabSwitchTimeout = null; }
-                            for (const mgr of managersRef.current.values()) { try { mgr.disconnect(); } catch (_) {} }
+                            for (const mgr of managersRef.current.values()) { try { mgr.pendingSb3?.stop(); mgr.disconnect(); } catch (_) {} }
                             managersRef.current.clear();
                             for (const integ of integrationsRef.current.values()) { try { integ.cleanup?.(); } catch (_) {} }
                             integrationsRef.current.clear();
@@ -5769,13 +5781,34 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
 
                     // Personal invitations have one route. A failed SB3 step never
                     // dispatches to a legacy handshake.
-                    const openPersonalChat = async invitation => {
+                    const openPersonalChat = invitation => {
                         const manager = webrtcManagerRef.current;
-                        const { openWebSb3 } = await import('./sb3/web.mjs');
-                        openWebSb3(invitation, () => manager.prepareSb3Ice(relayOnlyMode), {
+                        const id=activeSessionId;
+                        if (!manager || manager.pendingSb3 || manager.isVerified) return;
+                        const patch=fields=>dispatch({type:SA.PATCH_SETUP,id,patch:fields});
+                        const verify=code=>dispatch({type:SA.SET_VERIFICATION,id,code});
+                        const reset={showOfferStep:false,showAnswerStep:false,showVerification:false,
+                            isGeneratingKeys:false,offerData:'',answerData:'',answerInput:'',offerInput:'',qrCodeUrl:'',setupError:''};
+                        patch({...reset,isGeneratingKeys:true});
+                        const pending=openWebSb3(invitation, () => manager.prepareSb3Ice(relayOnlyMode), {
+                            descriptor:descriptor=>patch(invitation===null
+                                ? {isGeneratingKeys:false,showOfferStep:true,offerData:{descriptor,ts:Date.now()}}
+                                : {isGeneratingKeys:false,showAnswerStep:true,answerData:descriptor}),
+                            qr:qrCodeUrl=>patch({qrCodeUrl}),
+                            verify:code=>{verify(code);patch({...reset,showVerification:true})},
+                            failed:()=>{
+                                if(manager.pendingSb3!==pending)return;
+                                manager.pendingSb3=null;
+                                patch({...reset,setupError:'SB3 · '+t('err.setupError')});
+                                verify('');
+                                dispatch({type:SA.SET_SAS,id,sas:{localConfirmed:false,remoteConfirmed:false,bothConfirmed:false}});
+                            },
                             adopt: binding => {
                                 if (managersRef.current.get(activeSessionId) !== manager) throw Error('Session changed');
+                                if(manager.pendingSb3!==pending)throw Error('Session changed');
                                 attachMessenger(manager,binding);
+                                manager.pendingSb3=null;
+                                patch(reset);
                             },
                             show: () => handleSelectSession(activeSessionId),
                             chats: verifiedChats, back: t('desktop.backToChats'), peer: t('sasv.peer'),
@@ -5788,15 +5821,20 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             minimized:()=>setSidebarDrawerOpen(true),
                             route:(id,frame)=>handleGroupFrameRef.current(id,frame)
                         });
+                        manager.pendingSb3=pending;
                     };
                     const handleCreateOffer = () => openPersonalChat(null);
                     const handleCreateAnswer = () => openPersonalChat(offerInput.trim());
 
                     const handleVerifyConnection = async (userCode, isValid = true) => {
                         if (isValid) {
-                            webrtcManagerRef.current.confirmVerification(userCode);
+                            const attempt=webrtcManagerRef.current?.pendingSb3;
+                            if (!attempt || localVerificationConfirmed || userCode!==verificationCode)throw Error('SAS mismatch');
+                            const done=attempt.confirm(userCode);
                             // Mark local verification as confirmed
                             setLocalVerificationConfirmed(true);
+                            await done;
+                            if (webrtcManagerRef.current?._handshakeMode !== "sb3") return;
                             
                             // Initialize notification integration if permission was granted
                             try {
@@ -6050,6 +6088,10 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
 
                     // Panic wipe: clear the conversation, tear down the session and wipe keys.
                     const handleClearData = () => {
+                        const manager=webrtcManagerRef.current;
+                        manager?.pendingSb3?.stop();
+                        if(manager)manager.pendingSb3=null;
+                        dispatchActive(id=>({type:SA.PATCH_SETUP,id,patch:{setupError:'',showAnswerStep:false,qrCodeUrl:''}}));
                         setOfferData('');
                         setAnswerData('');
                         setOfferInput('');
@@ -6532,7 +6574,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                             onAddMembers: () => setShowAddMembers(true),
                             isAdmin: activeGroup.isAdmin,
                             scrollRef: groupScrollRef,
-                            onStartCall: null, // SB3 group links carry authenticated text only.
+                            onStartCall: handleStartGroupCall,
                             callActive: !!groupCallState[activeGroup.id],
                             // The overlay renders nothing when there is no call, and a
                             // dismissed ring is treated as no call for this device only —
@@ -6602,7 +6644,8 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                                 : React.createElement(EnhancedConnectionSetup, {
                                     onCreateOffer: handleCreateOffer,
                                     onCreateAnswer: handleCreateAnswer,
-                                    onConnect: () => {},
+                                    setupError: setupField('setupError',''),
+                                    onConnect: () => webrtcManagerRef.current?.pendingSb3?.apply(answerInput),
                                     onClearData: handleClearData,
                                     onVerifyConnection: handleVerifyConnection,
                                     connectionStatus: connectionStatus,

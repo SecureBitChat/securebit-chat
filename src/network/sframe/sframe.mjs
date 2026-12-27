@@ -1,5 +1,5 @@
-// RFC 9605, suite 0x0005. One fresh base key per sender per call.
-// This profile sends complete Opus frames, no external metadata.
+// RFC 9605, suite 0x0005. One fresh base key per sender, track and call leg.
+// This profile sends complete Opus or VP8 frames, no external metadata.
 const enc = new TextEncoder();
 const join = (...parts) => {
     const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
@@ -56,7 +56,7 @@ export async function context(base, kid, usage) {
     // Worker TransformStream serializes operations for each direction.
     if (usage === 'encrypt')
         return async (data, metadata = new Uint8Array()) => {
-            // Bound a single audio stream well below 2^32 invocations.
+            // Bound a single stream well below 2^32 invocations.
             if (counter >= 2 ** 24) throw Error('end call');
             const ctr = counter++,
                 h = header(kid, ctr);

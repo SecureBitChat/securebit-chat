@@ -7,7 +7,7 @@ const joinChat=async (page,text)=>{
     await page.$eval('#sb-seg-join',e=>e.click());
     await page.waitForSelector('#offer-input');
     await page.$eval('#offer-input',(e,t)=>{
-        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,t);
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e),'value').set.call(e,t);
         e.dispatchEvent(new Event('input',{bubbles:true}));
     },text);
     await page.waitForSelector('#process-offer-btn:enabled');
@@ -18,10 +18,10 @@ async function endpoint(browser,relay=false,bundle=app) {
     page.setDefaultTimeout(60000);
     await page.evaluateOnNewDocument(r=>localStorage.setItem('securebit_relay_only_mode',String(r)),relay);
     await page.evaluateOnNewDocument(()=>{
-        window.testRoutes=[];
+        window.testRoutes=[];window.testConnections=[];
         const watch=dc=>window.testRoutes.push(dc);
         window.RTCPeerConnection=class extends RTCPeerConnection {
-            constructor(config){super(config.iceTransportPolicy==="relay"?config:{...config,iceServers:[]});this.addEventListener('datachannel',e=>watch(e.channel))}
+            constructor(config){super(config.iceTransportPolicy==="relay"?config:{...config,iceServers:[]});window.testConnections.push(this);this.addEventListener('datachannel',e=>watch(e.channel))}
             createDataChannel(...args){const dc=super.createDataChannel(...args);watch(dc);return dc}
         };
     });
@@ -39,13 +39,19 @@ async function endpoint(browser,relay=false,bundle=app) {
     });
     await page.goto('http://127.0.0.1/',{waitUntil:'domcontentloaded'});
     const wait=id=>page.waitForSelector('#sb3-'+id);
-    const click=async id=>{await wait(id);await page.$eval('#sb3-'+id,e=>e.click())};
+    const click=async id=>{
+        if(id==='confirm'){
+            await fill('sas-input',await value('sas'));
+            await page.waitForSelector('#sb3-confirm:enabled');
+        }
+        await wait(id);await page.$eval('#sb3-'+id,e=>e.click());
+    };
     const fill=async(id,text)=>{await wait(id);await page.$eval('#sb3-'+id,(e,t)=>{
-        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,t);
+        Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e),'value').set.call(e,t);
         e.dispatchEvent(new Event('input',{bubbles:true}));
     },text)};
     const value=async id=>{await wait(id);return page.$eval('#sb3-'+id,e=>e.value||e.textContent)};
-    const closed=()=>page.waitForFunction(()=>document.querySelector('#sb3-status')?.dataset.closed==='true');
+    const closed=()=>page.waitForFunction(()=>document.querySelector('#sb3-status')?.textContent.includes('SB3'));
     await page.waitForSelector('#create-offer-btn');
     assert.ok(!await page.$('#sb3-entry'));
     const create=()=>page.$eval('#create-offer-btn',e=>e.click());
@@ -67,16 +73,17 @@ if(require.main===module)(async()=>{
         await a.fill('answer','SB2:unsupported');await a.click('apply');
         await a.closed();
         assert.ok(!await a.page.$('#sb3-send'));
-        await a.click('close');
+        assert.equal(await a.page.$('#sb3-chat'),null);
         await a.page.bringToFront();
         await a.page.waitForFunction(()=>!document.querySelector('#sb3-chat'));
         await a.create();
         const offer=await a.value('descriptor');
+        assert.equal(await a.page.$('dialog[open]'),null);
         assert.ok(offer.startsWith('SB3:01:'));
         await b.page.bringToFront();
         await b.join(offer.replace('SB3:01:','SB2:'));
         await b.closed();
-        await b.click('close');await b.page.waitForFunction(()=>!document.querySelector('#sb3-chat'));
+        assert.equal(await b.page.$('#sb3-chat'),null);await b.page.waitForFunction(()=>!document.querySelector('#sb3-chat'));
         await b.join(offer);
         const answer=await b.value('descriptor');
         assert.ok(answer.startsWith('SB3:01:'));

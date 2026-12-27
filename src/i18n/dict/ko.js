@@ -52,44 +52,44 @@ export const DICTIONARY = {
     "unique.s1.titleTop": "계층으로 쌓은",
     "unique.s1.titleBottom": "암호화 코어",
     "unique.s1.collapsed": "암호화 코어",
-    "unique.s1.desc": "ECDH P-384 키 교환, AES-256-GCM 페이로드, ECDSA 서명, 그리고 완전한 ASN.1 검증을 하나의 견고한 파이프라인으로 묶었습니다.",
+    "unique.s1.desc": "SB3는 ECDH와 ML-KEM을 결합합니다. 양측은 ECDSA와 ML-DSA로 키 교환에 서명합니다.",
     "unique.s1.tags": [
         "ECDH P-384",
-        "AES-256-GCM",
-        "ECDSA",
-        "ASN.1"
+        "ML-KEM-1024",
+        "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "순수 P2P",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "WebRTC 기반",
-    "unique.s2.collapsed": "WebRTC 기반 순수 P2P",
-    "unique.s2.desc": "메시지는 WebRTC를 통해 기기에서 기기로 곧장 오갑니다. 데이터를 붙들고 있는 릴레이는 없고, 서버는 두 사람이 서로를 찾도록 돕기만 합니다.",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC가 직접 연결을 시도합니다. 네트워크가 차단하면 TURN이 암호화된 패킷을 전달할 수 있습니다.",
     "unique.s2.tags": [
-        "DTLS 1.3",
-        "릴레이 없음"
+        "ICE · STUN",
+        "TURN"
     ],
     "unique.s3.titleTop": "완전한",
     "unique.s3.titleBottom": "순방향 비밀성",
     "unique.s3.collapsed": "순방향 비밀성",
-    "unique.s3.desc": "세션 키는 끊임없이 교체되고 사용 후 폐기됩니다. 그래서 키 하나가 유출되어도 지난 대화는 열리지 않습니다.",
+    "unique.s3.desc": "Double Ratchet은 메시지마다 새 키를 만듭니다. AES-256-GCM은 텍스트를 암호화하고 무결성을 확인합니다.",
     "unique.s3.tags": [
-        "일회용 키",
-        "자동 교체"
+        "Double Ratchet",
+        "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "트래픽",
-    "unique.s4.titleBottom": "난독화",
-    "unique.s4.collapsed": "트래픽 난독화",
-    "unique.s4.desc": "패킷 크기와 전송 간격을 채우고 무작위로 흐트러뜨려, 회선을 들여다보는 쪽에서도 메타데이터의 규칙이 드러나지 않습니다.",
+    "unique.s4.titleTop": "음성과 영상",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "음성과 영상",
+    "unique.s4.desc": "SFrame이 개인 및 그룹 통화의 음성과 영상을 따로 암호화합니다. 보호 기능이 실패하면 통화가 종료됩니다.",
     "unique.s4.tags": [
-        "패킷 패딩",
-        "시간 지터"
+        "DTLS-SRTP",
+        "SFrame",
+        "VP8"
     ],
-    "unique.s5.titleTop": "데이터 수집",
-    "unique.s5.titleBottom": "전혀 없음",
-    "unique.s5.collapsed": "데이터 수집 없음",
-    "unique.s5.desc": "계정도, 로그도, 저장된 메시지도 없습니다. 서버에는 유출되거나 압수되거나 팔릴 것이 아무것도 없습니다.",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "상대방 확인",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "신뢰할 수 있는 경로로 상대방과 일곱 자리 숫자를 비교하세요. 모두 같을 때만 확인하세요.",
     "unique.s5.tags": [
-        "계정 없음",
-        "로그 없음"
+        "SAS",
+        "SB3"
     ],
     "partners.eyebrow": "파트너와 생태계",
     "partners.heading": "파트너들이 신뢰합니다",
@@ -102,17 +102,17 @@ export const DICTIONARY = {
     "partners.inviteCta": "이야기 시작하기",
     "roadmap.eyebrow": "개발 로드맵",
     "roadmap.heading": "SecureBit의 발자취",
-    "roadmap.subheading": "첫 프로토타입에서 양자 내성 분산 네트워크까지, 모든 계층에서 완전한 ASN.1 검증과 함께.",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "{total}개 중 {shipped}개 완료",
     "roadmap.upcoming": "{upcoming}개 남음",
     "roadmap.status.dev": "개발 중",
     "roadmap.keyFeatures": "주요 기능",
     "hero.headlineTop": "가입 없이",
     "hero.headlineBottom": "비공개 채팅",
-    "hero.subheading": "키는 여러분의 기기에서 만들어지고 두 기기 사이에서 곧바로 교환됩니다. 계정도 없고 메시지를 보관하는 서버도 없습니다.",
+    "hero.subheading": "가입 없이 대화하세요. SB3가 메시지와 파일을, SFrame이 개인 및 그룹 음성·영상 통화를 보호합니다.",
     "hero.diagramAlt": "한 상대와 이어진 직통 암호화 회선, 그리고 뒤이어 합류하는 두 사람",
     "intro.createTitle": "새 채널 만들기",
-    "intro.createDesc": "여러분의 기기가 키와 일회용 초대장을 만듭니다. 그 어느 것도 서버를 거치지 않습니다.",
+    "intro.createDesc": "키는 여러분의 기기에서 만들어지고 두 기기 사이에서 곧바로 교환됩니다. 계정도 없고 메시지를 보관하는 서버도 없습니다.",
     "intro.createCta": "키와 초대장 만들기",
     "intro.joinTitle": "채널 참여하기",
     "intro.joinDesc": "카메라로 상대방의 QR을 스캔하거나 초대 코드를 붙여넣으세요.",
@@ -243,14 +243,14 @@ export const DICTIONARY = {
         "생체 인증"
     ],
     "roadmap.r11.title": "SB3 · 웹 채팅 및 그룹",
-    "roadmap.r11.sub": "그룹 메시지 전달 확인",
+    "roadmap.r11.sub": "음성과 영상 · SFrame",
     "roadmap.r11.date": "지금",
     "roadmap.r11.features": [
         "ECDH P-384 + ML-KEM-1024",
         "ECDSA P-384 + ML-DSA-87",
         "Double Ratchet · AES-256-GCM",
         "그룹 메시지 전달 확인",
-        "SFrame · 1:1"
+        "음성과 영상 · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "분산 네트워크",
     "roadmap.r12.sub": "완전히 분산된 네트워크",
@@ -278,12 +278,12 @@ export const DICTIONARY = {
         "예측 기반 보안",
         "자율적인 공격 방어"
     ],
-    "handshake.step1": "ECDH P-384 키 쌍 생성 중",
-    "handshake.step2": "확인 코드 유도 중",
-    "handshake.step3": "순방향 비밀성 고정 중",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "채널을 보호하는 중",
     "handshake.answerTitle": "응답을 만드는 중",
-    "handshake.securingDesc": "변조를 견딜 만큼 단단한 키를 벼리는 중입니다.",
+    "handshake.securingDesc": "브라우저가 새 키와 일회용 초대를 만듭니다.",
     "handshake.shareTitle": "초대장 공유하기",
     "handshake.sendAnswerTitle": "응답 돌려보내기",
     "handshake.shareDesc": "QR을 보여주거나 코드를 상대에게 보내세요. 한 번만 쓸 수 있고 곧 만료됩니다.",

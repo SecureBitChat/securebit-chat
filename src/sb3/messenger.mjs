@@ -1,8 +1,9 @@
 // Only the mutually confirmed SB3 channel can write to SCTP. No legacy
 // handshake, negotiation, or plaintext data channel is exposed to the UI.
+import {mediaPort} from './groupMedia.mjs';
 import {readRecord} from './groups.mjs';
 const prefix='\x1eW3:';
-const calls=new Set(['call_offer','call_answer','call_ice','call_decline','call_end']);
+
 export function attachMessenger(m,{channel,pc,role,session,chat,route,addParticipant,stop}) {
     if (!session?.canEncrypt || !chat.isConnected() || m.isVerified || m.dataChannel) throw Error('SB3 not ready');
     const live=()=>m._sb3===session && chat.isConnected() && pc.connectionState==='connected';
@@ -39,14 +40,16 @@ export function attachMessenger(m,{channel,pc,role,session,chat,route,addPartici
         groupLinkId:chat.sessionId,
         addParticipant:()=>{check();addParticipant(chat.sessionId)},
         sendSb3Text:msg=>write('text',{data:msg.data,meta:msg.meta}),
-        sendSb3Audio:packet=>write('audio',packet),
+        sendSb3Audio:packet=>write(packet.data.video?'video':'audio',packet),
     });
     m._config.webrtc.sframeAudio=true;
     m.securityFeatures.hasPostQuantumKeyExchange=true;
     m.keyFingerprint=session.fingerprint;
     m.onKeyExchange(session.fingerprint);
-    pc.ontrack=()=>m._refreshRemoteStream();
+    // Only the separate SFrame connection may carry media.
+    pc.ontrack=event=>{event.track.stop();stop()};
     m._setVerifiedStatus(true,'MUTUAL_SAS_CONFIRMED');
+    chat.media=mediaPort(pc,channel,session,()=>live() && m.isVerified);
     m.initializeFileTransfer();
     m.onVerificationStateChange({localConfirmed:true,remoteConfirmed:true,bothConfirmed:true});
     m.onStatusChange('verified');
@@ -54,6 +57,7 @@ export function attachMessenger(m,{channel,pc,role,session,chat,route,addPartici
         while(live()){
             const text=await channel.readMessage();
             check();
+            if (chat.media.receive(text)) continue;
             if (!text.startsWith(prefix)){
                 const body=readRecord(text,frame=>route(chat.sessionId,frame));
                 if(body!==null) m.deliverMessageToUI(body,'received');
@@ -63,14 +67,14 @@ export function attachMessenger(m,{channel,pc,role,session,chat,route,addPartici
             if(kind==='text' && typeof value?.data==='string'){
                 if(m._checkInboundRateLimit('ratchet_message'))
                     m.deliverMessageToUI(value.data,'received',value.meta);
-            }else if(kind==='audio'){
+            }else if(kind==='audio'||kind==='video'){
+                if ((kind==='video') !== (value.data?.video===true)) continue;
                 m._receiveAudioControl(JSON.stringify(value));
             }else if(kind==='control'){
                 const {type,data}=value;
                 if(m.fileTransferSystem?.isFileTransferMessage(value)){
                     await dc.onmessage({data:JSON.stringify(value)});
-                }else if(calls.has(type)){
-                    await m._handleCallSignal(type,data);
+
                 }else if(type==='message_delete'||type==='message_receipt'){
                     if(typeof data?.messageId==='string'){
                         const fn=type==='message_delete'?m.onMessageDelete:m.onMessageDelivered;

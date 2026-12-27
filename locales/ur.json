@@ -16,16 +16,16 @@
   },
   "schema": {
     "siteDescription": "سرے سے سرے تک خفیہ ہم‌سطح گفتگو جو مکمل طور پر آپ کے براؤزر میں چلتی ہے۔",
-    "appDescription": "ایک مفت، سرے سے سرے تک خفیہ ہم‌سطح پیغام رساں۔ نہ اکاؤنٹ، نہ پیغام محفوظ کرنے والے سرور - ECDH P-384، AES-256-GCM اور روبرو SAS تصدیق۔",
+    "appDescription": "اکاؤنٹ کے بغیر چیٹ کریں۔ SB3 پیغامات اور فائلوں کی حفاظت کرتا ہے اور SFrame نجی اور گروپ آڈیو اور ویڈیو کالز کو محفوظ رکھتا ہے۔",
     "operatingSystem": "کوئی بھی (جدید ویب براؤزر)",
     "browserRequirements": "WebRTC اور Web Crypto API درکار ہے",
     "featureList": [
-      "سرے سے سرے تک خفیہ کاری (ECDH P-384، AES-256-GCM)",
-      "پیغام سرور کے بغیر ہم‌سطح WebRTC اتصال",
-      "درمیانی حملوں کے خلاف روبرو SAS تصدیق",
+      "SB3 · ECDH P-384 + ML-KEM-1024 · ECDSA P-384 + ML-DSA-87",
+      "WebRTC براہ راست رابطے کی کوشش کرتا ہے۔ اگر نیٹ ورک روکے تو TURN خفیہ پیکٹ آگے بھیج سکتا ہے۔",
+      "قابلِ اعتماد ذریعے سے ساتوں ہندسے ملائیں۔ صرف مکمل مطابقت پر تصدیق کریں۔",
       "اپنے STUN/TURN سرور اور نجیت کے لیے صرف ریلے موڈ",
       "خفیہ کاری شدہ فائل منتقلی",
-      "قابلِ تنصیب پروگریسو ویب ایپ، آف لائن معاونت کے ساتھ"
+      "SFrame نجی اور گروپ کالز میں آواز اور ویڈیو الگ الگ خفیہ کرتا ہے۔ حفاظت ناکام ہو تو کال رک جاتی ہے۔"
     ]
   },
   "manifest": {
@@ -84,44 +84,44 @@
     "unique.s1.titleTop": "کثیر پرت",
     "unique.s1.titleBottom": "خفیہ کاری کا مرکز",
     "unique.s1.collapsed": "خفیہ کاری کا مرکز",
-    "unique.s1.desc": "‏ECDH P-384 کلید تبادلہ، AES-256-GCM ڈیٹا، ECDSA دستخط اور مکمل ASN.1 توثیق - سب ایک مضبوط سلسلے میں جڑے ہوئے۔",
+    "unique.s1.desc": "SB3 میں کلیدوں کے تبادلے کے لیے ECDH اور ML-KEM استعمال ہوتے ہیں۔ دونوں فریق ECDSA اور ML-DSA سے دستخط کرتے ہیں۔",
     "unique.s1.tags": [
       "ECDH P-384",
-      "AES-256-GCM",
-      "ECDSA",
-      "ASN.1"
+      "ML-KEM-1024",
+      "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "خالص ہم‌سطح",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "‏WebRTC",
-    "unique.s2.collapsed": "خالص ہم‌سطح WebRTC",
-    "unique.s2.desc": "پیغام WebRTC کے ذریعے براہِ راست آلات کے درمیان سفر کرتے ہیں۔ کوئی ریلے آپ کا ڈیٹا نہیں رکھتا - سرور صرف دو فریقوں کو ایک دوسرے تک پہنچنے میں مدد دیتا ہے۔",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC براہ راست رابطے کی کوشش کرتا ہے۔ اگر نیٹ ورک روکے تو TURN خفیہ پیکٹ آگے بھیج سکتا ہے۔",
     "unique.s2.tags": [
-      "DTLS 1.3",
-      "بغیر ریلے"
+      "ICE · STUN",
+      "TURN"
     ],
     "unique.s3.titleTop": "مکمل فارورڈ",
     "unique.s3.titleBottom": "سیکرسی",
     "unique.s3.collapsed": "فارورڈ سیکرسی",
-    "unique.s3.desc": "سیشن کی کلیدیں مسلسل بدلتی ہیں اور استعمال کے بعد ضائع کر دی جاتی ہیں، اس لیے ایک بھی افشا شدہ کلید ماضی کی گفتگو نہیں کھول سکتی۔",
+    "unique.s3.desc": "Double Ratchet ہر پیغام کے لیے نئی کلید بناتا ہے۔ AES-256-GCM متن کو خفیہ کرتا ہے اور اس کی سالمیت جانچتا ہے۔",
     "unique.s3.tags": [
-      "عارضی کلیدیں",
-      "خودکار تبدیلی"
+      "Double Ratchet",
+      "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "ٹریفک کی",
-    "unique.s4.titleBottom": "دھندلاہٹ",
-    "unique.s4.collapsed": "ٹریفک کی دھندلاہٹ",
-    "unique.s4.desc": "پیکٹ کے حجم اور اوقات میں بھرتی اور بے ترتیبی ڈالی جاتی ہے، جس سے تار پر نظر رکھنے والے سے میٹا ڈیٹا کے نمونے چھپ جاتے ہیں۔",
+    "unique.s4.titleTop": "آواز اور ویڈیو",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "آواز اور ویڈیو",
+    "unique.s4.desc": "SFrame نجی اور گروپ کالز میں آواز اور ویڈیو الگ الگ خفیہ کرتا ہے۔ حفاظت ناکام ہو تو کال رک جاتی ہے۔",
     "unique.s4.tags": [
-      "پیکٹ بھرتی",
-      "وقتی جھول"
+      "DTLS-SRTP",
+      "SFrame",
+      "VP8"
     ],
-    "unique.s5.titleTop": "صفر",
-    "unique.s5.titleBottom": "ڈیٹا جمع کرنا",
-    "unique.s5.collapsed": "صفر ڈیٹا جمع کرنا",
-    "unique.s5.desc": "نہ اکاؤنٹ، نہ نوشتہ، نہ پیغام کا ذخیرہ۔ سرور پر ایسا کچھ نہیں جو افشا ہو، طلب کیا جائے یا بیچا جائے۔",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "اپنے ساتھی کی تصدیق کریں",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "قابلِ اعتماد ذریعے سے ساتوں ہندسے ملائیں۔ صرف مکمل مطابقت پر تصدیق کریں۔",
     "unique.s5.tags": [
-      "بغیر اکاؤنٹ",
-      "بغیر نوشتہ"
+      "SAS",
+      "SB3"
     ],
     "partners.eyebrow": "شراکت دار اور ماحول",
     "partners.heading": "ہمارے شراکت داروں کا اعتماد",
@@ -134,17 +134,17 @@
     "partners.inviteCta": "گفتگو شروع کریں",
     "roadmap.eyebrow": "ترقی کا لائحہ عمل",
     "roadmap.heading": "‏SecureBit کا ارتقا",
-    "roadmap.subheading": "پہلے نمونے سے لے کر کوانٹم مزاحم، غیر مرکزی نیٹ ورک تک، ہر پرت پر مکمل ASN.1 توثیق کے ساتھ۔",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "{total} میں سے {shipped} سنگِ میل مکمل",
     "roadmap.upcoming": "{upcoming} راستے میں",
     "roadmap.status.dev": "ترقی کا کام جاری ہے",
     "roadmap.keyFeatures": "نمایاں خصوصیات",
     "hero.headlineTop": "نجی گفتگو",
     "hero.headlineBottom": "بغیر رجسٹریشن",
-    "hero.subheading": "کلیدیں آپ کے آلے پر بنتی ہیں اور ہم‌سطح تبادلہ ہوتا ہے۔ نہ اکاؤنٹ، نہ کوئی سرور جو آپ کے پیغام محفوظ کرے۔",
+    "hero.subheading": "اکاؤنٹ کے بغیر چیٹ کریں۔ SB3 پیغامات اور فائلوں کی حفاظت کرتا ہے اور SFrame نجی اور گروپ آڈیو اور ویڈیو کالز کو محفوظ رکھتا ہے۔",
     "hero.diagramAlt": "ایک فریق تک براہِ راست خفیہ لکیر، جبکہ دو مزید فریق جال میں شامل ہو رہے ہیں",
     "intro.createTitle": "نیا چینل بنائیں",
-    "intro.createDesc": "آپ کا آلہ کلیدیں اور ایک بار کی دعوت بناتا ہے۔ کچھ بھی سرور کو نہیں چھوتا۔",
+    "intro.createDesc": "کلیدیں آپ کے آلے پر بنتی ہیں اور ہم‌سطح تبادلہ ہوتا ہے۔ نہ اکاؤنٹ، نہ کوئی سرور جو آپ کے پیغام محفوظ کرے۔",
     "intro.createCta": "کلیدیں اور دعوت بنائیں",
     "intro.joinTitle": "چینل میں شامل ہوں",
     "intro.joinDesc": "کیمرے سے اپنے ساتھی کا QR اسکین کریں، یا ان کا دعوتی کوڈ چسپاں کریں۔",
@@ -275,14 +275,14 @@
       "حیاتیاتی توثیق"
     ],
     "roadmap.r11.title": "SB3 · ویب پر چیٹ اور گروپس",
-    "roadmap.r11.sub": "گروپ میں پیغام کی ترسیل کی تصدیق",
+    "roadmap.r11.sub": "آواز اور ویڈیو · SFrame",
     "roadmap.r11.date": "ابھی",
     "roadmap.r11.features": [
       "ECDH P-384 + ML-KEM-1024",
       "ECDSA P-384 + ML-DSA-87",
       "Double Ratchet · AES-256-GCM",
       "گروپ میں پیغام کی ترسیل کی تصدیق",
-      "SFrame · 1:1"
+      "آواز اور ویڈیو · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "غیر مرکزی نیٹ ورک",
     "roadmap.r12.sub": "مکمل غیر مرکزی نیٹ ورک",
@@ -310,12 +310,12 @@
       "پیش گوئی کرنے والی سلامتی",
       "حملوں سے خودمختار تحفظ"
     ],
-    "handshake.step1": "‏ECDH P-384 کلید جوڑا بنایا جا رہا ہے",
-    "handshake.step2": "تصدیقی کوڈ اخذ کیا جا رہا ہے",
-    "handshake.step3": "مکمل فارورڈ سیکرسی طے کی جا رہی ہے",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "آپ کا چینل محفوظ کیا جا رہا ہے",
     "handshake.answerTitle": "آپ کا جواب تیار کیا جا رہا ہے",
-    "handshake.securingDesc": "ایسی کلیدیں ڈھالی جا رہی ہیں جو چھیڑ چھاڑ برداشت کر سکیں۔",
+    "handshake.securingDesc": "براؤزر نئی کلیدیں اور ایک بار استعمال ہونے والا دعوت نامہ بناتا ہے۔",
     "handshake.shareTitle": "اپنی دعوت بانٹیں",
     "handshake.sendAnswerTitle": "اپنا جواب واپس بھیجیں",
     "handshake.shareDesc": "‏QR دکھائیں یا کوڈ اپنے ساتھی کو بھیجیں۔ یہ ایک بار کا ہے اور جلد ختم ہو جاتا ہے۔",

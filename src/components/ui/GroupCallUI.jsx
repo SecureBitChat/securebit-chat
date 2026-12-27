@@ -342,7 +342,7 @@ export function GroupCallUI({
                         ? t('groupCall.startedVideo', { name: call.startedByName })
                         : t('groupCall.startedVoice', { name: call.startedByName })),
                 h('div', { key: 'p', style: { fontSize: '12.5px', color: 'var(--sb-text-9)', marginTop: '6px' } },
-                    t('groupCall.inCall', { count: call.participants.length })),
+                    'SFrame · '+t('groupCall.inCall', { count: call.participants.length })),
             ]),
             h('div', { key: 'ctrls', style: { flex: 'none', display: 'flex', justifyContent: 'center', gap: '48px', padding: '24px 24px 40px' } }, [
                 h('div', { key: 'dec', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' } }, [
@@ -351,7 +351,7 @@ export function GroupCallUI({
                 ]),
                 h('div', { key: 'acc', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' } }, [
                     h('button', {
-                        key: 'b', onClick: onJoin, title: t('groupCall.join'),
+                        id:'group-join-call', key: 'b', onClick: onJoin, title: t('groupCall.join'),
                         style: {
                             width: '62px', height: '62px', borderRadius: '50%', display: 'grid', placeItems: 'center',
                             border: 'none', background: 'var(--sb-green-solid)', color: 'var(--sb-on-green)', cursor: 'pointer',
@@ -405,10 +405,10 @@ export function GroupCallUI({
                         },
                     }, talking
                         ? t('groupCall.speaking', { name: talking })
-                        : `${t('groupCall.inCall', { count: call.participants.length })} · ${fmt(seconds)}`),
+                        : `${'SFrame · '+t('groupCall.inCall', { count: call.participants.length })} · ${fmt(seconds)}`),
                 ]),
                 h('button', { key: 'exp', onClick: () => setMinimized(false), title: t('call.expand'), style: { flex: 'none', width: '32px', height: '32px', borderRadius: '8px', display: 'grid', placeItems: 'center', border: 'none', background: 'rgba(var(--sb-ink), 0.05)', color: 'var(--sb-text-4)', cursor: 'pointer' } }, svg(ICON.expand, 15, 2)),
-                h('button', { key: 'end', onClick: onLeave, title: t('groupCall.leave'), style: { flex: 'none', width: '32px', height: '32px', borderRadius: '8px', display: 'grid', placeItems: 'center', border: 'none', background: 'var(--sb-red-strong-solid)', color: '#fff', cursor: 'pointer' } }, svg(ICON.phoneHangup, 15, 2)),
+                h('button', { id:'group-leave-call', key: 'end', onClick: onLeave, title: t('groupCall.leave'), style: { flex: 'none', width: '32px', height: '32px', borderRadius: '8px', display: 'grid', placeItems: 'center', border: 'none', background: 'var(--sb-red-strong-solid)', color: '#fff', cursor: 'pointer' } }, svg(ICON.phoneHangup, 15, 2)),
             ]),
         ]);
     }
@@ -454,7 +454,7 @@ export function GroupCallUI({
                     h('span', { key: 'd', style: { fontFamily: MONO, fontSize: '12.5px', color: 'var(--sb-text-2)' } }, fmt(seconds)),
                     encBadge,
                     h('span', { key: 'c', style: { fontSize: '11.5px', color: 'var(--sb-text-7)' } },
-                        t('groupCall.inCall', { count: call.participants.length })),
+                        'SFrame · '+t('groupCall.inCall', { count: call.participants.length })),
                 ]),
             ]),
             h('div', { key: 'r', style: { flex: 'none', display: 'flex', alignItems: 'center', gap: '8px' } }, [
@@ -562,12 +562,12 @@ export function GroupCallUI({
                 background: 'linear-gradient(0deg, rgba(0,0,0,0.6), transparent)',
             },
         }, [
-            h('button', { key: 'mic', onClick: onToggleMic, title: t('call.mute'), style: media?.micEnabled ? ctrlBase : dangerCtrl },
+            h('button', { key: 'mic', id:'group-toggle-mic', onClick: onToggleMic, title: t('call.mute'), style: media?.micEnabled ? ctrlBase : dangerCtrl },
                 svg(media?.micEnabled ? ICON.micOn : ICON.micOff, 21, 1.9)),
-            h('button', { key: 'cam', onClick: onToggleCamera, title: t('call.camera'), style: media?.cameraEnabled ? ctrlBase : dangerCtrl },
+            call.withVideo && h('button', { key: 'cam', id:'group-toggle-camera', onClick: onToggleCamera, title: t('call.camera'), style: media?.cameraEnabled ? ctrlBase : dangerCtrl },
                 svg(media?.cameraEnabled ? ICON.camOn : ICON.camOff, 21, 1.8)),
             media?.cameraEnabled && h('button', { key: 'flip', onClick: onFlipCamera, title: t('call.flipCamera'), style: ctrlBase }, svg(ICON.flip, 21, 1.8)),
-            h('button', { key: 'end', onClick: onLeave, title: t('groupCall.leave'), style: endBtn }, svg(ICON.phoneHangup, 22, 1.9)),
+            h('button', { id:'group-leave-call', key: 'end', onClick: onLeave, title: t('groupCall.leave'), style: endBtn }, svg(ICON.phoneHangup, 22, 1.9)),
         ]),
     ]);
 }

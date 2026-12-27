@@ -6,35 +6,17 @@
 
 The hosted browser calls POST /audio-lab/api/enroll with its public key and signs the returned challenge for POST /audio-lab/api/turn-credentials. Responses are private and uncached. Treat 403 as a rejected proof, 429 as a rate limit and 503 as disabled access. Keep the selected ICE policy on every error. These endpoints handle connectivity only. The peer verification gate remains independent.
 
-## EnhancedSecureWebRTCManager
+## SB3 web entry
+
+The setup card calls `openWebSb3` in src/sb3/web.mjs. The controller returns apply, confirm and stop operations for that attempt. The component renders the descriptor, QR and SAS in place. Closing the attempt clears its transport and pending state.
 
 ### Verification
 
-- `confirmVerification(userCode)` validates a manually entered SAS code.
-- Verification succeeds only after both local and remote confirmations are present.
-- `isVerified` is assigned in one place (`_setVerifiedStatus`), which refuses any
-  SAS-based transition without a recorded local confirmation.
-- Control frames listed in `POST_VERIFICATION_CONTROL_TYPES` (reconnection
-  signalling, call setup, message deletion, delivery receipts) are only acted on
-  after verification. The set is an allowlist; unrecognised frame types are
-  rejected by the chat channel's default-deny branch.
-- Protocol version `4.1` is enforced during offer/answer processing.
+The sender and recipient must confirm the same seven digits. The initiator sends the first encrypted synchronization record. Only after synchronization does `attachMessenger` bind the verified session to the conversation manager. Private records use W3 and group messages use G3. The Double Ratchet is mandatory. There is no initial static message path.
 
-### Forward secrecy
+### Calls
 
-- `isRatchetActive()` reports whether the Double Ratchet is running on this
-  connection. It is negotiated: both peers advertise `RATCHET_VERSION` in the
-  offer and answer, and a peer that does not falls back to per-session keys.
-- `_ratchet.canEncrypt` is false on the joining peer until the inviting peer's
-  first message arrives, because the sending chain does not exist until then. Callers
-  must check it rather than assume; the send path falls back to session keys for
-  those first frames.
-- `_ratchet.getState()` returns counters and the number of retained keys for
-  diagnostics. It exposes no key material.
-- Ratcheted chat arrives as `MESSAGE_TYPES.RATCHET_MESSAGE` with `h` (the header
-  string, used verbatim as AES-GCM additional data) and `c` (base64 body). The
-  header must be passed back to `decrypt()` exactly as received; re-serialising
-  it can change a byte and fail authentication.
+The SB3 manager routes voice and video through `createAudioCall` in src/network/sframe/audioCall.js. The video flag requests a second protected track. GroupSession handles signed call events. GroupCallMedia manages capture and playback. The C3 records handled by src/sb3/groupMedia.mjs carry pairwise signalling inside the existing SB3 channel. Loss of the verified binding ends the affected media connection.
 
 ### Privacy mode
 

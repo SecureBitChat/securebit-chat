@@ -52,44 +52,44 @@ export const DICTIONARY = {
     "unique.s1.titleTop": "Layered",
     "unique.s1.titleBottom": "encryption core",
     "unique.s1.collapsed": "Encryption core",
-    "unique.s1.desc": "ECDH P-384 key exchange, AES-256-GCM payloads, ECDSA signatures and full ASN.1 validation - composed into one hardened pipeline.",
+    "unique.s1.desc": "SB3 combines ECDH and ML-KEM for key exchange. Both peers sign the exchange with ECDSA and ML-DSA.",
     "unique.s1.tags": [
         "ECDH P-384",
-        "AES-256-GCM",
-        "ECDSA",
-        "ASN.1"
+        "ML-KEM-1024",
+        "ML-DSA-87"
     ],
-    "unique.s2.titleTop": "Pure P2P",
+    "unique.s2.titleTop": "P2P",
     "unique.s2.titleBottom": "WebRTC",
-    "unique.s2.collapsed": "Pure P2P WebRTC",
-    "unique.s2.desc": "Messages travel directly between devices over WebRTC. No relay holds your data - the server only helps two peers find each other.",
+    "unique.s2.collapsed": "WebRTC",
+    "unique.s2.desc": "WebRTC tries a direct connection. If the network blocks it, TURN can relay encrypted packets.",
     "unique.s2.tags": [
-        "DTLS 1.3",
-        "No relay"
+        "ICE · STUN",
+        "TURN"
     ],
     "unique.s3.titleTop": "Perfect",
     "unique.s3.titleBottom": "forward secrecy",
     "unique.s3.collapsed": "Forward secrecy",
-    "unique.s3.desc": "Session keys rotate continuously and are discarded after use, so a single compromised key can never unlock past conversations.",
+    "unique.s3.desc": "Double Ratchet derives a fresh key for each message. AES-256-GCM encrypts the text and checks its integrity.",
     "unique.s3.tags": [
-        "Ephemeral keys",
-        "Auto-rotate"
+        "Double Ratchet",
+        "AES-256-GCM"
     ],
-    "unique.s4.titleTop": "Traffic",
-    "unique.s4.titleBottom": "obfuscation",
-    "unique.s4.collapsed": "Traffic obfuscation",
-    "unique.s4.desc": "Packet sizes and timing are padded and randomized, hiding metadata patterns from anyone watching the wire.",
+    "unique.s4.titleTop": "Voice and video",
+    "unique.s4.titleBottom": "SFrame",
+    "unique.s4.collapsed": "Voice and video",
+    "unique.s4.desc": "SFrame encrypts audio and video frames separately in private and group calls. Calls stop if protection fails.",
     "unique.s4.tags": [
-        "Packet padding",
-        "Timing jitter"
+        "DTLS-SRTP",
+        "SFrame",
+        "VP8"
     ],
-    "unique.s5.titleTop": "Zero data",
-    "unique.s5.titleBottom": "collection",
-    "unique.s5.collapsed": "Zero data collection",
-    "unique.s5.desc": "No accounts, no logs, no message storage. There is nothing on a server to leak, subpoena, or sell.",
+    "unique.s5.titleTop": "SAS",
+    "unique.s5.titleBottom": "Verify your peer",
+    "unique.s5.collapsed": "SAS",
+    "unique.s5.desc": "Compare all seven digits with your contact over a trusted channel. Open the chat only if they match.",
     "unique.s5.tags": [
-        "No accounts",
-        "No logs"
+        "SAS",
+        "SB3"
     ],
     "partners.eyebrow": "Partners & ecosystem",
     "partners.heading": "Trusted by our partners",
@@ -102,17 +102,17 @@ export const DICTIONARY = {
     "partners.inviteCta": "Start a conversation",
     "roadmap.eyebrow": "Development Roadmap",
     "roadmap.heading": "The evolution of SecureBit",
-    "roadmap.subheading": "From the first prototype to a quantum-resistant, decentralized network with complete ASN.1 validation at every layer.",
+    "roadmap.subheading": "SB3 · Double Ratchet · SFrame",
     "roadmap.progress": "{shipped} of {total} milestones shipped",
     "roadmap.upcoming": "{upcoming} on the way",
     "roadmap.status.dev": "In development",
     "roadmap.keyFeatures": "Key features",
     "hero.headlineTop": "Private chat,",
     "hero.headlineBottom": "no sign-up required.",
-    "hero.subheading": "Keys are generated on your device and exchanged peer-to-peer. No accounts, no servers storing your messages.",
+    "hero.subheading": "Chat without an account. SB3 protects messages and files. SFrame protects voice and video calls, including group calls.",
     "hero.diagramAlt": "A direct encrypted line to one peer, with two more peers joining the mesh",
     "intro.createTitle": "Create a new channel",
-    "intro.createDesc": "Your device generates the keys and a one-time invitation. Nothing touches a server.",
+    "intro.createDesc": "Keys are generated on your device and exchanged peer-to-peer. No accounts, no servers storing your messages.",
     "intro.createCta": "Generate keys & invitation",
     "intro.joinTitle": "Join a channel",
     "intro.joinDesc": "Scan your peer's QR with your camera, or paste their invitation code.",
@@ -243,14 +243,14 @@ export const DICTIONARY = {
         "Biometric authentication"
     ],
     "roadmap.r11.title": "SB3 · Web chats and groups",
-    "roadmap.r11.sub": "Group delivery confirmations",
+    "roadmap.r11.sub": "Voice and video · SFrame",
     "roadmap.r11.date": "Now",
     "roadmap.r11.features": [
         "ECDH P-384 + ML-KEM-1024",
         "ECDSA P-384 + ML-DSA-87",
         "Double Ratchet · AES-256-GCM",
         "Group delivery confirmations",
-        "SFrame · 1:1"
+        "Voice and video · SFrame + DTLS-SRTP · 1:1 / 2–8"
     ],
     "roadmap.r12.title": "Decentralized Network",
     "roadmap.r12.sub": "Fully decentralized network",
@@ -278,12 +278,12 @@ export const DICTIONARY = {
         "Predictive security",
         "Autonomous attack protection"
     ],
-    "handshake.step1": "Generating ECDH P-384 key pair",
-    "handshake.step2": "Deriving verification code",
-    "handshake.step3": "Pinning Perfect Forward Secrecy",
+    "handshake.step1": "ECDH P-384 + ML-KEM-1024",
+    "handshake.step2": "ECDSA P-384 + ML-DSA-87",
+    "handshake.step3": "SB3 · WebRTC",
     "handshake.securingTitle": "Securing your channel",
     "handshake.answerTitle": "Building your answer",
-    "handshake.securingDesc": "Forging keys strong enough to resist tampering.",
+    "handshake.securingDesc": "Your browser creates fresh keys and a one-time invitation.",
     "handshake.shareTitle": "Share your invitation",
     "handshake.sendAnswerTitle": "Send back your answer",
     "handshake.shareDesc": "Show the QR or send the code to your peer. It is one-time and expires shortly.",

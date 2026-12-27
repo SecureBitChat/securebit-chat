@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798339697639"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798339697639">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798339697639">
-    <script defer src="/src/scripts/public-header.js?v=1798339697639"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798401784266"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798401784266">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798401784266">
+    <script defer src="/src/scripts/public-header.js?v=1798401784266"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -212,7 +212,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     <h2>Concepts</h2>
     <a href="/docs/architecture/">Architecture</a>
     <a href="/docs/cryptography/">Encryption</a>
-    <a href="/docs/descriptor-sbq2/">SBQ2 descriptor</a>
+    <a href="/docs/descriptor-sbq2/">SBQ2 (legacy)</a>
     <h2>Operate</h2>
     <a href="/docs/configuration/">Configuration</a>
     <a href="/docs/calls/">Voice and video calls</a>
@@ -235,9 +235,8 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         you use it.</p>
 
 <section class="chapter"><h2 id="what-it-protects">What it protects</h2>
-        <p>Message content between two verified peers, against anyone observing or
-        manipulating the network between them. That is a real guarantee and it is what
-        the design is built around.</p></section>
+        <p>The verified SB3 channel protects chat messages, transfer records and call signalling in transit. Live calls add SFrame to DTLS-SRTP for each pair of participants. Group members are recipients of group content. Compare the safety code with every participant before sharing sensitive information.</p>
+        <p>The hybrid handshake does not make every part of the system post-quantum. Ongoing ratchet updates and group signatures still use classical cryptography. See <a href="/docs/cryptography/">Encryption</a>.</p></section>
 <section class="chapter"><h2 id="what-it-does-not-protect">What it does not protect</h2>
         <p>Be clear about these before relying on the software for anything that matters.</p>
         <p><strong>A compromised device.</strong> Malware, a hostile browser extension, a keylogger or

@@ -45,8 +45,10 @@ let stage='start',browser,browser2;
    const transform=window.RTCRtpScriptTransform;
    try{
      window.RTCRtpScriptTransform=undefined;
-     await m.startCall(false).catch(()=>{});
-     if(m.callState.active||m.callState.error!=='sframe_unavailable'||m.localMediaStream)throw Error();
+     for(const video of [false,true]){
+       await m.startCall(video).catch(()=>{});
+       if(m.callState.active||m.callState.error!=='sframe_unavailable'||m.localMediaStream)throw Error();
+     }
    }finally{window.RTCRtpScriptTransform=transform}
  })
  console.log('SFrame required')
@@ -55,7 +57,45 @@ let stage='start',browser,browser2;
  await wait(b,()=>window.testManager.callState.phase==="incoming");
  await b.page.evaluate(()=>window.testManager.acceptCall());
  for(const n of [a,b])await wait(n,()=>window.testManager.remoteMediaStream?.getVideoTracks().some(t=>!t.muted));
+ for(const n of [a,b])await wait(n,async()=>{
+    const m=window.testManager;
+    if(!m.callState.sframe || m.callState.phase!=='active' || m.peerConnection.getSenders().length)return false;
+    const media=window.testConnections.find(pc=>pc.connectionState==='connected'&&pc.getSenders().length===2);
+    if(!media?.getTransceivers().every(t=>t.sender.transform&&t.receiver.transform))return false;
+    return [...(await media.getStats()).values()].some(r=>r.type==='inbound-rtp'&&r.kind==='video'&&r.framesDecoded>2);
+ });
+ await a.page.evaluate(async()=>{
+    const m=window.testManager;
+    await m.setCameraEnabled(false);
+    if(m.localMediaStream.getVideoTracks()[0].enabled)throw Error();
+    await m.switchCamera();
+    await m.setCameraEnabled(true);
+    if(!m.callState.sframe||!m.localMediaStream.getVideoTracks()[0].enabled)throw Error();
+ });
  console.log("video ok");
  await a.page.evaluate(()=>window.testManager.endCall());
+ stage='wrong video key';
+ for(const n of [a,b])await wait(n,()=>!window.testManager.callState.active);
+ await b.page.evaluate(()=>{
+    window.RTCRtpScriptTransform=class extends RTCRtpScriptTransform{
+        constructor(worker,opts){
+            if(opts.usage==='decrypt' && opts.kid===3)opts.base[0]^=1;
+            super(worker,opts);
+        }
+    };
+ });
+ await a.page.evaluate(()=>window.testManager.startCall(true));
+ await wait(b,()=>window.testManager.callState.phase==='incoming');
+ await b.page.evaluate(()=>window.testManager.acceptCall());
+ for(const n of [a,b])await wait(n,()=>!!window.testManager.localMediaStream);
+ await new Promise(resolve=>setTimeout(resolve,1700));
+ for(const n of [a,b]){
+    await n.page.evaluate(()=>{
+        const m=window.testManager;
+        if(m.remoteMediaStream||m.localMediaStream.getTracks().some(t=>t.enabled))throw Error('media enabled');
+    });
+ }
+ for(const n of [a,b])await wait(n,()=>!window.testManager.callState.active && window.testManager.isVerified);
+ console.log('Wrong video key stopped both tracks');
 })().catch(async e=>{console.log('FAIL',stage,e.name,e.stack?.match(/cjs:\d+/g));process.exitCode=1;
  }).finally(()=>Promise.all([browser?.close(),browser2?.close()]))

@@ -111,12 +111,12 @@ function prerenderShell(site, code, docs = []) {
         `    <h1>${headline.map(esc).join('<br>')}</h1>`,
         `    <p class="sb-pre-lead">${esc(s('hero.subheading'))}</p>`,
         '    </div>',
-        `    <div class="sb-pre-badges">${['ECDH P-384', 'AES-256-GCM', s('sec.pfsShort')].map(label => `<span>${esc(label)}</span>`).join('')}</div>`,
+        `    <div class="sb-pre-badges">${['SB3 · ML-KEM-1024', 'AES-256-GCM', 'SFrame', s('sec.pfsShort')].map(label => `<span>${esc(label)}</span>`).join('')}</div>`,
         '  </header>'
     );
 
     // What the product is, in its own terms. These five cards are the densest piece of
-    // vocabulary the site owns — ECDH, DTLS, forward secrecy, packet padding — and the
+    // vocabulary the site owns — SB3, DTLS, forward secrecy, SFrame — and the
     // only place a category search has anything to match on.
     const cards = ['s1', 's2', 's3', 's4', 's5']
         .map((id) => {
