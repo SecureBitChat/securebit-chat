@@ -6,16 +6,16 @@
   "abbr": "ES",
   "meta": {
     "title": "Chat cifrado sin registro – SecureBit.chat",
-    "description": "Abre un chat con cifrado de extremo a extremo en el navegador. Comparte archivos y haz llamadas o videollamadas sin cuenta, número de teléfono ni instalación.",
+    "description": "Chatea en el navegador sin cuenta ni teléfono. SB3 protege mensajes y archivos, y SFrame cifra el audio y el vídeo de las llamadas.",
     "ogTitle": "SecureBit.chat - Chat entre pares cifrado de extremo a extremo",
-    "ogDescription": "Un mensajero seguro que funciona por completo en tu navegador. Sin cuentas y sin servidores que guarden tus mensajes. Usa tus propios servidores STUN/TURN: no te imponemos nada.",
+    "ogDescription": "Chatea en el navegador sin cuenta ni teléfono. SB3 protege mensajes y archivos, y SFrame cifra el audio y el vídeo de las llamadas.",
     "ogImageAlt": "SecureBit.chat - chat entre pares cifrado de extremo a extremo",
     "twitterTitle": "SecureBit.chat - Chat entre pares cifrado de extremo a extremo",
-    "twitterDescription": "Un mensajero seguro que funciona por completo en tu navegador. Sin cuentas y sin servidores que guarden tus mensajes.",
+    "twitterDescription": "Chatea en el navegador sin cuenta ni teléfono. SB3 protege mensajes y archivos, y SFrame cifra el audio y el vídeo de las llamadas.",
     "twitterImageAlt": "SecureBit.chat - chat entre pares cifrado de extremo a extremo"
   },
   "schema": {
-    "siteDescription": "Chat entre pares cifrado de extremo a extremo que funciona por completo en el navegador.",
+    "siteDescription": "Chatea en el navegador sin cuenta ni teléfono. SB3 protege mensajes y archivos, y SFrame cifra el audio y el vídeo de las llamadas.",
     "appDescription": "Chatea sin cuenta. SB3 protege mensajes y archivos. SFrame protege las llamadas de voz y vídeo, también en grupo.",
     "operatingSystem": "Cualquiera (navegador web moderno)",
     "browserRequirements": "Requiere WebRTC y la API Web Crypto",

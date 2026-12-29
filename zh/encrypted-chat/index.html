@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="浏览器中的端到端加密聊天 | SecureBit.chat">
     <meta name="twitter:description" content="浏览器会在发送前加密每条消息。与对方核对安全码，确认连接对象后再分享文件或通话。">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"六位数字相同。 这样就够了吗？","description":"浏览器会在发送前加密每条消息。与对方核对安全码，确认连接对象后再分享文件或通话。","inLanguage":"zh-Hans","mainEntityOfPage":"https://securebit.chat/zh/encrypted-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"六位数字相同。 这样就够了吗？","description":"浏览器会在发送前加密每条消息。与对方核对安全码，确认连接对象后再分享文件或通话。","inLanguage":"zh-Hans","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/zh/encrypted-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -342,7 +342,7 @@ figcaption { text-align: center; font-size: 13px; color: var(--sb-text-7); margi
         </div>
     </section><section class="wrap faq" id="faq">
         <h2>常见问题</h2><div>
-        <details><summary>只有一位数字不同，能确认吗？</summary><p>请断开连接，拨打你熟悉的号码。重新建立会话后，从头到尾核对新代码。</p></details><details><summary>为什么要通过其他渠道核对？</summary><p>安全码由会话密钥生成。通过独立渠道核对有助于发现邀请被替换的情况。</p></details><details><summary>密钥如何更新？</summary><p>浏览器协商会话密钥，通过双棘轮算法为消息派生新密钥。私钥保留在设备上。 <a href="/docs/cryptography/" hreflang="en">消息加密原理</a></p></details>
+        <details><summary>只有一位数字不同，能确认吗？</summary><p>请断开连接，拨打你熟悉的号码。重新建立会话后，从头到尾核对新代码。</p></details><details><summary>为什么要通过其他渠道核对？</summary><p>安全码由会话密钥生成。通过独立渠道核对有助于发现邀请被替换的情况。</p></details><details><summary>密钥如何更新？</summary><p>浏览器协商会话密钥，通过双棘轮算法为消息派生新密钥。私钥保留在设备上。SB3 使用 ECDH P-384 和 ML-KEM-1024 交换密钥，并要求同时验证 ECDSA 和 ML-DSA-87 两种签名。 <a href="/docs/cryptography/" hreflang="en">消息加密原理</a></p></details>
         </div></section>
     </main>
     <footer class="sbf" id="guides"><div class="sbf-wrap">

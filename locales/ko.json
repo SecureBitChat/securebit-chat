@@ -6,16 +6,16 @@
   "abbr": "KO",
   "meta": {
     "title": "가입 없이 쓰는 종단간 암호화 채팅 – SecureBit.chat",
-    "description": "브라우저에서 바로 종단간 암호화 채팅을 시작하세요. 계정이나 전화번호 없이 파일을 공유하고 음성 및 영상 통화를 할 수 있습니다. 앱을 설치할 필요가 없습니다.",
+    "description": "계정이나 전화번호 없이 브라우저에서 대화하세요. SB3가 메시지와 파일을 보호하고 SFrame이 통화 음성과 영상을 암호화합니다.",
     "ogTitle": "SecureBit.chat - 종단 간 암호화 P2P 채팅",
-    "ogDescription": "브라우저 안에서만 동작하는 안전한 메신저입니다. 계정도 없고 메시지를 보관하는 서버도 없습니다. 직접 운영하는 STUN/TURN 서버를 쓸 수 있습니다 - 무엇도 강요하지 않습니다.",
+    "ogDescription": "계정이나 전화번호 없이 브라우저에서 대화하세요. SB3가 메시지와 파일을 보호하고 SFrame이 통화 음성과 영상을 암호화합니다.",
     "ogImageAlt": "SecureBit.chat - 종단 간 암호화 P2P 채팅",
     "twitterTitle": "SecureBit.chat - 종단 간 암호화 P2P 채팅",
-    "twitterDescription": "브라우저 안에서만 동작하는 안전한 메신저입니다. 계정도 없고 메시지를 보관하는 서버도 없습니다.",
+    "twitterDescription": "계정이나 전화번호 없이 브라우저에서 대화하세요. SB3가 메시지와 파일을 보호하고 SFrame이 통화 음성과 영상을 암호화합니다.",
     "twitterImageAlt": "SecureBit.chat - 종단 간 암호화 P2P 채팅"
   },
   "schema": {
-    "siteDescription": "브라우저 안에서만 동작하는 종단 간 암호화 P2P 채팅입니다.",
+    "siteDescription": "계정이나 전화번호 없이 브라우저에서 대화하세요. SB3가 메시지와 파일을 보호하고 SFrame이 통화 음성과 영상을 암호화합니다.",
     "appDescription": "가입 없이 대화하세요. SB3가 메시지와 파일을, SFrame이 개인 및 그룹 음성·영상 통화를 보호합니다.",
     "operatingSystem": "제한 없음 (최신 웹 브라우저)",
     "browserRequirements": "WebRTC와 Web Crypto API가 필요합니다",

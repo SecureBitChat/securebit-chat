@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="WebRTC से P2P चैट | SecureBit.chat">
     <meta name="twitter:description" content="दो ब्राउज़र सीधे संदेश भेज सकते हैं। अगर नेटवर्क सीधा कनेक्शन रोकता है तो TURN सर्वर एन्क्रिप्टेड पैकेट आगे भेज सकता है।">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"WebRTC से P2P चैट","description":"दो ब्राउज़र सीधे संदेश भेज सकते हैं। अगर नेटवर्क सीधा कनेक्शन रोकता है तो TURN सर्वर एन्क्रिप्टेड पैकेट आगे भेज सकता है।","inLanguage":"hi","mainEntityOfPage":"https://securebit.chat/hi/p2p-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"WebRTC से P2P चैट","description":"दो ब्राउज़र सीधे संदेश भेज सकते हैं। अगर नेटवर्क सीधा कनेक्शन रोकता है तो TURN सर्वर एन्क्रिप्टेड पैकेट आगे भेज सकता है।","inLanguage":"hi","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/hi/p2p-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -272,7 +272,7 @@ main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: 
         <ol class="guide-body">
             <li class="card">
                 <div class="bar" aria-hidden="true"><i class="stop"></i><i class="pending"></i><i class="pending"></i></div>
-                <span class="num">01</span><h3>निमंत्रण अस्वीकार हुआ</h3><p>पूरा कोड कॉपी करें और देखें कि निमंत्रण 30 मिनट से कम पुराना है।</p>
+                <span class="num">01</span><h3>निमंत्रण अस्वीकार हुआ</h3><p>पूरा कोड कॉपी करें और देखें कि निमंत्रण 10 मिनट से कम पुराना है।</p>
             </li>
             <li class="card">
                 <div class="bar" aria-hidden="true"><i class="done"></i><i class="stop"></i><i class="pending"></i></div>
@@ -296,7 +296,7 @@ main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: 
     </section>
     <section class="wrap faq" id="faq">
         <h2>आम सवाल</h2><div>
-        <details><summary>STUN और TURN में क्या अंतर है?</summary><p>STUN सार्वजनिक पता जानने में मदद करता है। TURN एन्क्रिप्टेड पैकेट आगे भेजता है।</p></details><details><summary>क्या ऑफ़लाइन संदेश मिलेगा?</summary><p>दोनों ब्राउज़र कनेक्ट होने चाहिए। कोई केंद्रीय इनबॉक्स नहीं है।</p></details><details><summary>सिर्फ़ रिले वाला मोड क्यों नहीं चलता?</summary><p>इस मोड में सीधे कनेक्शन का विकल्प नहीं होता। जाँचें कि TURN सर्वर उपलब्ध है और लॉगिन विवरण की अवधि बाकी है।</p></details>
+        <details><summary>STUN और TURN में क्या अंतर है?</summary><p>STUN सार्वजनिक पता जानने में मदद करता है। TURN एन्क्रिप्टेड पैकेट आगे भेजता है। दोनों रास्तों पर SB3 संदेशों की सुरक्षा करता है। TURN सर्वर को चैट की कुंजियाँ नहीं चाहिए।</p></details><details><summary>क्या ऑफ़लाइन संदेश मिलेगा?</summary><p>दोनों ब्राउज़र कनेक्ट होने चाहिए। कोई केंद्रीय इनबॉक्स नहीं है।</p></details><details><summary>सिर्फ़ रिले वाला मोड क्यों नहीं चलता?</summary><p>इस मोड में सीधे कनेक्शन का विकल्प नहीं होता। जाँचें कि TURN सर्वर उपलब्ध है और लॉगिन विवरण की अवधि बाकी है।</p></details>
         </div></section>
     </main>
     <footer class="sbf" id="guides"><div class="sbf-wrap">

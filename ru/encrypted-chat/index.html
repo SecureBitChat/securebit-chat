@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="Чат со сквозным шифрованием | SecureBit.chat">
     <meta name="twitter:description" content="Как сверить код безопасности в SecureBit, заметить несовпадение и проверить собеседника до отправки первого сообщения.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Шесть цифр совпали. Этого достаточно?","description":"Как сверить код безопасности в SecureBit, заметить несовпадение и проверить собеседника до отправки первого сообщения.","inLanguage":"ru","mainEntityOfPage":"https://securebit.chat/ru/encrypted-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Шесть цифр совпали. Этого достаточно?","description":"Как сверить код безопасности в SecureBit, заметить несовпадение и проверить собеседника до отправки первого сообщения.","inLanguage":"ru","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/ru/encrypted-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -342,7 +342,7 @@ figcaption { text-align: center; font-size: 13px; color: var(--sb-text-7); margi
         </div>
     </section><section class="wrap faq" id="faq">
         <h2>Что именно защищает шифрование?</h2><div>
-        <details><summary>Можно переслать скриншот кода вместе с приглашением?</summary><p>Если кто-то подменил приглашение, он может заменить и картинку в той же переписке. Проверьте код другим способом, например при личной встрече.</p></details><details><summary>Увидит ли документ сервер, через который идёт связь?</summary><p>Ретранслятор TURN пересылает зашифрованные пакеты. Ему видны сетевые адреса и время передачи, но у него нет ключей для чтения сообщений.</p></details><details><summary>Удалится ли файл у собеседника после закрытия чата?</summary><p>Если собеседник сохранил файл, у него останется копия. Перед отправкой проверьте вложение и уберите из него лишние страницы.</p></details>
+        <details><summary>Можно переслать скриншот кода вместе с приглашением?</summary><p>Если кто-то подменил приглашение, он может заменить и картинку в той же переписке. Проверьте код другим способом, например при личной встрече. SB3 сочетает ECDH P-384 и ML-KEM-1024 при обмене ключами. Оба участника проверяют подписи ECDSA и ML-DSA-87.</p></details><details><summary>Увидит ли документ сервер, через который идёт связь?</summary><p>Ретранслятор TURN пересылает зашифрованные пакеты. Ему видны сетевые адреса и время передачи, но у него нет ключей для чтения сообщений.</p></details><details><summary>Удалится ли файл у собеседника после закрытия чата?</summary><p>Если собеседник сохранил файл, у него останется копия. Перед отправкой проверьте вложение и уберите из него лишние страницы.</p></details>
         </div></section>
     </main>
     <footer class="sbf" id="guides"><div class="sbf-wrap">

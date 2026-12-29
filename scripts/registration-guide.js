@@ -4,7 +4,7 @@ function previews(ui) {
     const label = (key, accent = false) =>
         `<span class="mock${accent ? ' on' : ''}">${esc(ui[key])}</span>`;
     const field = content => `<span class="field">${content}</span>`;
-    const invitation = field('<bdi dir="ltr">SB2: A7k3…9pQ</bdi>');
+    const invitation = field('<bdi dir="ltr">SB3:01:Ag…9pQ</bdi>');
     return [
         label('intro.createCta', true) + invitation,
         label('intro.joinTitle') + invitation + label('intro.connect', true),

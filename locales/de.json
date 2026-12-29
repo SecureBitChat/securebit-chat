@@ -6,16 +6,16 @@
   "abbr": "DE",
   "meta": {
     "title": "Verschlüsselter Chat ohne Anmeldung – SecureBit.chat",
-    "description": "Starte einen Ende-zu-Ende-verschlüsselten Chat im Browser. Teile Dateien und telefoniere mit oder ohne Video, ganz ohne Konto, Telefonnummer oder Installation.",
+    "description": "Browser-Chat ohne Konto oder Telefonnummer. SB3 schützt Nachrichten und Dateien, SFrame verschlüsselt Ton und Bild bei Anrufen.",
     "ogTitle": "SecureBit.chat - Ende-zu-Ende-verschlüsselter Peer-to-Peer-Chat",
-    "ogDescription": "Ein sicherer Messenger, der vollständig in Ihrem Browser läuft. Keine Konten, keine Server, die Ihre Nachrichten speichern. Bringen Sie Ihre eigenen STUN/TURN-Server mit - wir schreiben Ihnen nichts vor.",
+    "ogDescription": "Browser-Chat ohne Konto oder Telefonnummer. SB3 schützt Nachrichten und Dateien, SFrame verschlüsselt Ton und Bild bei Anrufen.",
     "ogImageAlt": "SecureBit.chat - Ende-zu-Ende-verschlüsselter Peer-to-Peer-Chat",
     "twitterTitle": "SecureBit.chat - Ende-zu-Ende-verschlüsselter Peer-to-Peer-Chat",
-    "twitterDescription": "Ein sicherer Messenger, der vollständig in Ihrem Browser läuft. Keine Konten, keine Server, die Ihre Nachrichten speichern.",
+    "twitterDescription": "Browser-Chat ohne Konto oder Telefonnummer. SB3 schützt Nachrichten und Dateien, SFrame verschlüsselt Ton und Bild bei Anrufen.",
     "twitterImageAlt": "SecureBit.chat - Ende-zu-Ende-verschlüsselter Peer-to-Peer-Chat"
   },
   "schema": {
-    "siteDescription": "Ende-zu-Ende-verschlüsselter Peer-to-Peer-Chat, der vollständig im Browser läuft.",
+    "siteDescription": "Browser-Chat ohne Konto oder Telefonnummer. SB3 schützt Nachrichten und Dateien, SFrame verschlüsselt Ton und Bild bei Anrufen.",
     "appDescription": "Chatten ohne Konto. SB3 schützt Nachrichten und Dateien, SFrame schützt Sprach- und Videoanrufe auch in Gruppen.",
     "operatingSystem": "Beliebig (moderner Webbrowser)",
     "browserRequirements": "Erfordert WebRTC und die Web-Crypto-API",

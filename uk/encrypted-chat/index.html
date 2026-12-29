@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="Чат із наскрізним шифруванням | SecureBit.chat">
     <meta name="twitter:description" content="Браузер шифрує повідомлення перед надсиланням. Звірте код безпеки зі співрозмовником, перш ніж обмінюватися файлами або телефонувати.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Шість цифр збіглися. Цього досить?","description":"Браузер шифрує повідомлення перед надсиланням. Звірте код безпеки зі співрозмовником, перш ніж обмінюватися файлами або телефонувати.","inLanguage":"uk","mainEntityOfPage":"https://securebit.chat/uk/encrypted-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Шість цифр збіглися. Цього досить?","description":"Браузер шифрує повідомлення перед надсиланням. Звірте код безпеки зі співрозмовником, перш ніж обмінюватися файлами або телефонувати.","inLanguage":"uk","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/uk/encrypted-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -342,7 +342,7 @@ figcaption { text-align: center; font-size: 13px; color: var(--sb-text-7); margi
         </div>
     </section><section class="wrap faq" id="faq">
         <h2>Поширені запитання</h2><div>
-        <details><summary>Різниться лише одна цифра. Підтвердити?</summary><p>Розірвіть з’єднання. Зателефонуйте за знайомим номером, почніть новий сеанс і звірте новий код повністю.</p></details><details><summary>Навіщо звіряти код окремо?</summary><p>Він залежить від ключів сеансу. Незалежний канал допомагає виявити підміну запрошення.</p></details><details><summary>Як оновлюються ключі?</summary><p>Браузери узгоджують ключі сеансу й отримують нові ключі повідомлень через Double Ratchet. Приватний ключ залишається на пристрої. <a href="/docs/cryptography/" hreflang="en">Як працює шифрування</a></p></details>
+        <details><summary>Різниться лише одна цифра. Підтвердити?</summary><p>Розірвіть з’єднання. Зателефонуйте за знайомим номером, почніть новий сеанс і звірте новий код повністю.</p></details><details><summary>Навіщо звіряти код окремо?</summary><p>Він залежить від ключів сеансу. Незалежний канал допомагає виявити підміну запрошення.</p></details><details><summary>Як оновлюються ключі?</summary><p>Браузери узгоджують ключі сеансу й отримують нові ключі повідомлень через Double Ratchet. Приватний ключ залишається на пристрої. У SB3 обмін ключами поєднує ECDH P-384 та ML-KEM-1024. Обидва учасники перевіряють підписи ECDSA та ML-DSA-87. <a href="/docs/cryptography/" hreflang="en">Як працює шифрування</a></p></details>
         </div></section>
     </main>
     <footer class="sbf" id="guides"><div class="sbf-wrap">

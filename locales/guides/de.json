@@ -40,7 +40,7 @@
         ],
         [
           "Wie wechseln die Schlüssel?",
-          "Die Browser vereinbaren Sitzungsschlüssel und leiten mit Double Ratchet neue Nachrichtenschlüssel ab. Private Schlüssel bleiben lokal.",
+          "Die Browser vereinbaren Sitzungsschlüssel und leiten mit Double Ratchet neue Nachrichtenschlüssel ab. Private Schlüssel bleiben lokal. SB3 kombiniert ECDH P-384 und ML-KEM-1024 für den Schlüsselaustausch und verlangt Signaturen mit ECDSA und ML-DSA-87.",
           "cryptography"
         ]
       ],
@@ -105,7 +105,7 @@
       "faq": [
         [
           "Warum ist die Einladung ungültig?",
-          "Sie gilt 30 Minuten. Erstelle danach eine neue und nutze die dazugehörige Antwort."
+          "Eine SB3-Einladung gilt höchstens 10 Minuten. Lass den Tab offen. Ist die Zeit abgelaufen, erstelle eine neue Einladung und bitte um eine neue Antwort."
         ],
         [
           "Geht es ohne Kamera?",
@@ -144,7 +144,7 @@
       "steps": [
         [
           "Einladung abgelehnt",
-          "Prüfe, ob die Einladung vollständig und weniger als 30 Minuten alt ist."
+          "Prüfe, ob die Einladung vollständig und weniger als 10 Minuten alt ist."
         ],
         [
           "Nach der Antwort passiert nichts",
@@ -161,7 +161,7 @@
       "faq": [
         [
           "Was machen STUN und TURN?",
-          "STUN hilft, die öffentliche Adresse zu ermitteln. TURN leitet verschlüsselte Pakete weiter."
+          "STUN hilft, die öffentliche Adresse zu ermitteln. TURN leitet verschlüsselte Pakete weiter. SB3 schützt Nachrichten auf beiden Wegen. Der TURN-Server braucht keine Chat-Schlüssel."
         ],
         [
           "Geht die Zustellung offline?",
@@ -265,7 +265,7 @@
       "faq": [
         [
           "Wer schickt mir die SMS?",
-          "Niemand. Beide Geräte berechnen den Code für diese Sitzung selbst."
+          "Niemand. Beide Geräte berechnen den Code für diese Sitzung selbst. Die sieben Ziffern gelten nur für diese SB3-Sitzung. Vergleicht sie bei einer neuen Verbindung erneut."
         ],
         [
           "Funktioniert ein Tablet ohne SIM?",
@@ -332,7 +332,7 @@
         ],
         [
           "Abbruch?",
-          "Prüft den Empfang und sendet die Datei bei Bedarf nach erneuter Verifizierung noch einmal."
+          "Prüft den Empfang und sendet die Datei bei Bedarf nach erneuter Verifizierung noch einmal. Eine neue SB3-Sitzung hat neue Schlüssel. Die Dateiblöcke sind zusätzlich mit AES-256-GCM verschlüsselt."
         ],
         [
           "Löscht der Chat die Kopie?",
@@ -424,7 +424,7 @@
         ],
         [
           "Erst schreiben?",
-          "Nach dem Abgleich geht das ohne Kamera."
+          "Nach dem Abgleich geht das ohne Kamera. Nach der SB3-Prüfung schützt SFrame Ton und Bild getrennt. Ohne Schutz für beide Spuren startet der Videoanruf nicht."
         ],
         [
           "Schwarzes Bild?",
@@ -485,7 +485,7 @@
       "faq": [
         [
           "Wir nutzen beide Signal?",
-          "Für laufende Gespräche passt das. SecureBit hilft bei einmaligen Treffen ohne Konto."
+          "Für laufende Gespräche passt das. SecureBit hilft bei einmaligen Treffen ohne Konto. Für ein einmaliges Gespräch vergleicht ihr die sieben Ziffern der SB3-Sitzung über einen vertrauenswürdigen Kanal."
         ],
         [
           "Am Arbeitsrechner?",
@@ -600,7 +600,7 @@
       "faq": [
         [
           "Kann TURN mitlesen?",
-          "Das Relais sieht Adressen und Zeiten, aber nur verschlüsselte Pakete."
+          "Das Relais sieht Adressen und Zeiten, aber nur verschlüsselte Pakete. In einer SecureBit-Gruppe nutzt jedes Paar SB3. Eine signierte Bestätigung belegt den Empfang am Gerät. Die Nachricht kann noch ungelesen sein."
         ],
         [
           "Ohne App?",
@@ -706,7 +706,7 @@
         ],
         [
           "Mit Kollegen besprechen?",
-          "Nutze einen Gruppenanruf und sende die Datei separat."
+          "Nutze einen Gruppenanruf und sende die Datei separat. Die Mitglieder verbinden sich über SB3. SFrame schützt den Gruppenanruf. Die Datei bleibt im privaten Chat, in dem du sie gesendet hast."
         ],
         [
           "Welche Geräte?",

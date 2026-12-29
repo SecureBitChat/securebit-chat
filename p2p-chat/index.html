@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="P2P Chat with WebRTC and TURN Relays | SecureBit.chat">
     <meta name="twitter:description" content="Use P2P chat in your browser. See how WebRTC connects two devices, when a TURN relay helps and what a direct connection reveals about your network.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"P2P chat with WebRTC","description":"Use P2P chat in your browser. See how WebRTC connects two devices, when a TURN relay helps and what a direct connection reveals about your network.","inLanguage":"en","mainEntityOfPage":"https://securebit.chat/p2p-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"P2P chat with WebRTC","description":"Use P2P chat in your browser. See how WebRTC connects two devices, when a TURN relay helps and what a direct connection reveals about your network.","inLanguage":"en","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/p2p-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -272,7 +272,7 @@ main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: 
         <ol class="guide-body">
             <li class="card">
                 <div class="bar" aria-hidden="true"><i class="stop"></i><i class="pending"></i><i class="pending"></i></div>
-                <span class="num">01</span><h3>The invitation was rejected</h3><p>Check whether you copied the whole invitation and whether it is less than 30 minutes old. The browser needs a valid invitation before it can try a route.</p>
+                <span class="num">01</span><h3>The invitation was rejected</h3><p>Check whether you copied the whole invitation and whether it is less than 10 minutes old. The browser needs a valid invitation before it can try a route.</p>
             </li>
             <li class="card">
                 <div class="bar" aria-hidden="true"><i class="done"></i><i class="stop"></i><i class="pending"></i></div>
@@ -296,7 +296,7 @@ main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: 
     </section>
     <section class="wrap faq" id="faq">
         <h2>What happens on the network?</h2><div>
-        <details><summary>Does P2P chat work behind a firewall?</summary><p>It depends on the network. Some firewalls prevent direct connections. A reachable TURN relay may help if both networks allow traffic to it.</p></details><details><summary>Can I send a message to an offline peer?</summary><p>Both browsers need a live connection for delivery. SecureBit has no central mailbox to hold messages for an offline recipient.</p></details><details><summary>What is the difference between STUN and TURN?</summary><p>STUN helps discover how a browser appears on the network. TURN carries traffic between peers when they need a relay. Only the latter forwards the conversation’s encrypted packets.</p></details>
+        <details><summary>Does P2P chat work behind a firewall?</summary><p>It depends on the network. Some firewalls prevent direct connections. A reachable TURN relay may help if both networks allow traffic to it.</p></details><details><summary>Can I send a message to an offline peer?</summary><p>Both browsers need a live connection for delivery. SecureBit has no central mailbox to hold messages for an offline recipient.</p></details><details><summary>What is the difference between STUN and TURN?</summary><p>STUN helps discover how a browser appears on the network. TURN carries traffic between peers when they need a relay. Only the latter forwards the conversation’s encrypted packets. SB3 protects messages on either route. A TURN relay never needs your chat keys.</p></details>
         </div></section>
     </main>
     <footer class="sbf" id="guides"><div class="sbf-wrap">

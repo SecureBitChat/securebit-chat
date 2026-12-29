@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="P2P-Chat mit WebRTC | SecureBit.chat">
     <meta name="twitter:description" content="Zwei Browser können Nachrichten direkt austauschen. Wenn das Netzwerk diese Verbindung blockiert, kann ein TURN-Relais die verschlüsselten Pakete weiterleiten.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"P2P-Chat mit WebRTC","description":"Zwei Browser können Nachrichten direkt austauschen. Wenn das Netzwerk diese Verbindung blockiert, kann ein TURN-Relais die verschlüsselten Pakete weiterleiten.","inLanguage":"de","mainEntityOfPage":"https://securebit.chat/de/p2p-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"P2P-Chat mit WebRTC","description":"Zwei Browser können Nachrichten direkt austauschen. Wenn das Netzwerk diese Verbindung blockiert, kann ein TURN-Relais die verschlüsselten Pakete weiterleiten.","inLanguage":"de","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/de/p2p-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -272,7 +272,7 @@ main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: 
         <ol class="guide-body">
             <li class="card">
                 <div class="bar" aria-hidden="true"><i class="stop"></i><i class="pending"></i><i class="pending"></i></div>
-                <span class="num">01</span><h3>Einladung abgelehnt</h3><p>Prüfe, ob die Einladung vollständig und weniger als 30 Minuten alt ist.</p>
+                <span class="num">01</span><h3>Einladung abgelehnt</h3><p>Prüfe, ob die Einladung vollständig und weniger als 10 Minuten alt ist.</p>
             </li>
             <li class="card">
                 <div class="bar" aria-hidden="true"><i class="done"></i><i class="stop"></i><i class="pending"></i></div>
@@ -296,7 +296,7 @@ main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: 
     </section>
     <section class="wrap faq" id="faq">
         <h2>Häufige Fragen</h2><div>
-        <details><summary>Was machen STUN und TURN?</summary><p>STUN hilft, die öffentliche Adresse zu ermitteln. TURN leitet verschlüsselte Pakete weiter.</p></details><details><summary>Geht die Zustellung offline?</summary><p>Beide Browser müssen verbunden sein. Es gibt kein Postfach auf einem Server.</p></details><details><summary>Warum scheitert nur der Relaismodus?</summary><p>Er schließt direkte Wege aus. Prüft, ob der TURN-Server erreichbar ist und die Zugangsdaten noch gelten.</p></details>
+        <details><summary>Was machen STUN und TURN?</summary><p>STUN hilft, die öffentliche Adresse zu ermitteln. TURN leitet verschlüsselte Pakete weiter. SB3 schützt Nachrichten auf beiden Wegen. Der TURN-Server braucht keine Chat-Schlüssel.</p></details><details><summary>Geht die Zustellung offline?</summary><p>Beide Browser müssen verbunden sein. Es gibt kein Postfach auf einem Server.</p></details><details><summary>Warum scheitert nur der Relaismodus?</summary><p>Er schließt direkte Wege aus. Prüft, ob der TURN-Server erreichbar ist und die Zugangsdaten noch gelten.</p></details>
         </div></section>
     </main>
     <footer class="sbf" id="guides"><div class="sbf-wrap">

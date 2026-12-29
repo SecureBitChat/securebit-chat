@@ -10,7 +10,7 @@ function tablet(data, ui) {
     const tabs = [data.invite, ui['msg.code'], ui['call.video']];
     const screens = [
         `<span class="mock on">${esc(ui['intro.joinTitle'])}</span>
-        <span class="field" dir="ltr">SB2: A7k3…9pQ</span>
+        <span class="field" dir="ltr">SB3:01:Ag…9pQ</span>
         <span class="mock">${esc(ui['handshake.sendAnswerTitle'])}</span>`,
         `<span>${esc(ui['sas.safetyNumber'])}</span>
         <b dir="ltr">482 7163</b><span>${esc(data.readCode)}</span>`,

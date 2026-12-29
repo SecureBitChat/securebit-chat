@@ -40,7 +40,7 @@
         ],
         [
           "¿Cómo cambian las claves?",
-          "Los navegadores acuerdan claves de sesión y derivan nuevas claves para los mensajes con Double Ratchet. La clave privada permanece en tu dispositivo.",
+          "Los navegadores acuerdan claves de sesión y derivan nuevas claves para los mensajes con Double Ratchet. La clave privada permanece en tu dispositivo. SB3 combina ECDH P-384 y ML-KEM-1024 para intercambiar claves y exige ambas firmas, ECDSA y ML-DSA-87.",
           "cryptography"
         ]
       ],
@@ -105,7 +105,7 @@
       "faq": [
         [
           "¿Por qué falla la invitación?",
-          "Caduca a los 30 minutos. Crea otra y utiliza la respuesta correspondiente."
+          "La invitación SB3 dura como máximo 10 minutos. Mantén la pestaña abierta. Si caduca, crea otra invitación y pide una respuesta nueva."
         ],
         [
           "¿Puedo hacerlo sin cámara?",
@@ -144,7 +144,7 @@
       "steps": [
         [
           "Invitación rechazada",
-          "Comprueba que la invitación esté completa y tenga menos de 30 minutos."
+          "Comprueba que la invitación esté completa y tenga menos de 10 minutos."
         ],
         [
           "La respuesta llegó pero sigues esperando",
@@ -161,7 +161,7 @@
       "faq": [
         [
           "¿En qué se diferencian STUN y TURN?",
-          "STUN ayuda a descubrir la dirección pública. TURN retransmite los paquetes cifrados."
+          "STUN ayuda a descubrir la dirección pública. TURN retransmite los paquetes cifrados. SB3 protege los mensajes en ambas rutas. El servidor TURN no necesita las claves del chat."
         ],
         [
           "¿Se entregan mensajes sin conexión?",
@@ -265,7 +265,7 @@
       "faq": [
         [
           "¿Cuándo llega el SMS?",
-          "No se envía ningún SMS. Cada dispositivo calcula el código de la sesión."
+          "No se envía ningún SMS. Cada dispositivo calcula el código de la sesión. Los siete dígitos corresponden a esta sesión SB3. Vuelve a compararlos al reconectar."
         ],
         [
           "¿Funciona una tableta sin SIM?",
@@ -332,7 +332,7 @@
         ],
         [
           "¿Y si se corta?",
-          "Confirma la recepción. Si hace falta, conecta de nuevo, verifica el código y repite el envío."
+          "Confirma la recepción. Si hace falta, conecta de nuevo, verifica el código y repite el envío. Cada sesión SB3 tiene claves nuevas. Los bloques del archivo también se cifran con AES-256-GCM."
         ],
         [
           "¿Se borra la copia?",
@@ -424,7 +424,7 @@
         ],
         [
           "¿Podemos escribir antes?",
-          "Sí, tras verificar el código, sin usar la cámara."
+          "Sí, tras verificar el código, sin usar la cámara. Tras verificar la sesión SB3, SFrame protege el audio y el vídeo por separado. Si una pista queda sin protección, la videollamada no se inicia."
         ],
         [
           "¿Pantalla negra?",
@@ -485,7 +485,7 @@
       "faq": [
         [
           "¿Ya usamos Signal?",
-          "Para el día a día es práctico. SecureBit permite invitar a alguien sin cuenta."
+          "Para el día a día es práctico. SecureBit permite invitar a alguien sin cuenta. Para una charla puntual, compara con tu invitado los siete dígitos de la sesión SB3 por un canal de confianza."
         ],
         [
           "¿En el trabajo?",
@@ -600,7 +600,7 @@
       "faq": [
         [
           "¿Puede leerlo el relé?",
-          "TURN ve direcciones y horarios, pero recibe paquetes cifrados."
+          "TURN ve direcciones y horarios, pero recibe paquetes cifrados. Cada pareja del grupo de SecureBit usa SB3. El acuse firmado confirma que el dispositivo recibió el mensaje, aunque la persona aún no lo haya leído."
         ],
         [
           "¿Sin instalar nada?",
@@ -706,7 +706,7 @@
         ],
         [
           "¿Con compañeros?",
-          "Organiza una llamada grupal y envía el archivo por separado."
+          "Organiza una llamada grupal y envía el archivo por separado. Los participantes se conectan por SB3. SFrame protege la llamada de grupo y el archivo queda en el chat privado donde lo enviaste."
         ],
         [
           "¿Qué versiones hay?",

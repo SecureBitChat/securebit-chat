@@ -6,16 +6,16 @@
   "abbr": "FR",
   "meta": {
     "title": "Chat chiffré sans inscription – SecureBit.chat",
-    "description": "Ouvrez un chat chiffré de bout en bout dans votre navigateur. Partagez des fichiers et passez des appels audio et vidéo sans compte ni numéro de téléphone.",
+    "description": "Discutez dans votre navigateur sans compte ni numéro. SB3 protège les messages et les fichiers, SFrame chiffre le son et la vidéo des appels.",
     "ogTitle": "SecureBit.chat - Chat pair-à-pair chiffré de bout en bout",
-    "ogDescription": "Une messagerie sécurisée qui fonctionne entièrement dans votre navigateur. Aucun compte, aucun serveur ne conserve vos messages. Utilisez vos propres serveurs STUN/TURN : nous ne vous imposons rien.",
+    "ogDescription": "Discutez dans votre navigateur sans compte ni numéro. SB3 protège les messages et les fichiers, SFrame chiffre le son et la vidéo des appels.",
     "ogImageAlt": "SecureBit.chat - chat pair-à-pair chiffré de bout en bout",
     "twitterTitle": "SecureBit.chat - Chat pair-à-pair chiffré de bout en bout",
-    "twitterDescription": "Une messagerie sécurisée qui fonctionne entièrement dans votre navigateur. Aucun compte, aucun serveur ne conserve vos messages.",
+    "twitterDescription": "Discutez dans votre navigateur sans compte ni numéro. SB3 protège les messages et les fichiers, SFrame chiffre le son et la vidéo des appels.",
     "twitterImageAlt": "SecureBit.chat - chat pair-à-pair chiffré de bout en bout"
   },
   "schema": {
-    "siteDescription": "Chat pair-à-pair chiffré de bout en bout, fonctionnant entièrement dans le navigateur.",
+    "siteDescription": "Discutez dans votre navigateur sans compte ni numéro. SB3 protège les messages et les fichiers, SFrame chiffre le son et la vidéo des appels.",
     "appDescription": "Discutez sans compte. SB3 protège les messages et les fichiers. SFrame protège les appels audio et vidéo, même en groupe.",
     "operatingSystem": "Toute plateforme (navigateur web moderne)",
     "browserRequirements": "Nécessite WebRTC et l'API Web Crypto",

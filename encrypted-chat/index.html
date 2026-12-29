@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="End-to-End Encrypted Chat in Your Browser | SecureBit.chat">
     <meta name="twitter:description" content="Start an encrypted chat with SecureBit. Learn how to verify the safety code together, share files and understand what end-to-end encryption protects.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Six digits match. Is that enough?","description":"Start an encrypted chat with SecureBit. Learn how to verify the safety code together, share files and understand what end-to-end encryption protects.","inLanguage":"en","mainEntityOfPage":"https://securebit.chat/encrypted-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Six digits match. Is that enough?","description":"Start an encrypted chat with SecureBit. Learn how to verify the safety code together, share files and understand what end-to-end encryption protects.","inLanguage":"en","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/encrypted-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -342,7 +342,7 @@ figcaption { text-align: center; font-size: 13px; color: var(--sb-text-7); margi
         </div>
     </section><section class="wrap faq" id="faq">
         <h2>Where does the protection end?</h2><div>
-        <details><summary>Can we just exchange screenshots of the code?</summary><p>No. Someone who can replace your invitation may also be able to replace an image. Compare in person, or on a call to a number you have used with this person before.</p></details><details><summary>What happens to the encryption keys?</summary><p>The two browsers set up session keys and derive a fresh key for every message with a Double Ratchet. You do not create a password and you never exchange private keys. <a href="/docs/cryptography/" hreflang="en">How message encryption works</a></p></details><details><summary>Can I recall a contract after it was downloaded?</summary><p>No. A saved copy belongs to the recipient, and closing the session does not erase it. If they only need the signature page, send only that page.</p></details>
+        <details><summary>Can we just exchange screenshots of the code?</summary><p>No. Someone who can replace your invitation may also be able to replace an image. Compare in person, or on a call to a number you have used with this person before.</p></details><details><summary>What happens to the encryption keys?</summary><p>The two browsers set up session keys and derive a fresh key for every message with a Double Ratchet. You do not create a password and you never exchange private keys. SB3 combines P-384 ECDH with ML-KEM-1024 and requires both ECDSA and ML-DSA-87 signatures. <a href="/docs/cryptography/" hreflang="en">How message encryption works</a></p></details><details><summary>Can I recall a contract after it was downloaded?</summary><p>No. A saved copy belongs to the recipient, and closing the session does not erase it. If they only need the signature page, send only that page.</p></details>
         </div></section>
     </main>
     <footer class="sbf" id="guides"><div class="sbf-wrap">

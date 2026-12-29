@@ -6,16 +6,16 @@
   "abbr": "ZH",
   "meta": {
     "title": "免注册的端到端加密在线聊天 – SecureBit.chat",
-    "description": "直接在浏览器中开启端到端加密聊天，分享文件，进行语音或视频通话。无需提供手机号码、创建账户或安装应用。",
+    "description": "无需注册或手机号，即可在浏览器中聊天。SB3 保护消息和文件，SFrame 分别加密通话中的音频和视频。",
     "ogTitle": "SecureBit.chat - 端到端加密的点对点聊天",
-    "ogDescription": "完全在浏览器中运行的安全通讯工具。无需账号，没有服务器保存你的消息。可以接入你自己的 STUN/TURN 服务器 —— 我们不做任何强制。",
+    "ogDescription": "无需注册或手机号，即可在浏览器中聊天。SB3 保护消息和文件，SFrame 分别加密通话中的音频和视频。",
     "ogImageAlt": "SecureBit.chat - 端到端加密的点对点聊天",
     "twitterTitle": "SecureBit.chat - 端到端加密的点对点聊天",
-    "twitterDescription": "完全在浏览器中运行的安全通讯工具。无需账号，没有服务器保存你的消息。",
+    "twitterDescription": "无需注册或手机号，即可在浏览器中聊天。SB3 保护消息和文件，SFrame 分别加密通话中的音频和视频。",
     "twitterImageAlt": "SecureBit.chat - 端到端加密的点对点聊天"
   },
   "schema": {
-    "siteDescription": "完全在浏览器中运行的端到端加密点对点聊天。",
+    "siteDescription": "无需注册或手机号，即可在浏览器中聊天。SB3 保护消息和文件，SFrame 分别加密通话中的音频和视频。",
     "appDescription": "无需注册即可聊天。SB3 保护消息和文件，SFrame 保护一对一和群组语音及视频通话。",
     "operatingSystem": "任意系统（现代网页浏览器）",
     "browserRequirements": "需要 WebRTC 与 Web Crypto API",

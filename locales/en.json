@@ -6,16 +6,16 @@
   "abbr": "EN",
   "meta": {
     "title": "Encrypted Chat Without Sign-Up – SecureBit.chat",
-    "description": "Start an end-to-end encrypted chat in your browser. Share files or make voice and video calls without an account, phone number or app download.",
+    "description": "Start an encrypted browser chat without an account or phone number. SB3 protects messages and files, and SFrame protects voice and video calls.",
     "ogTitle": "SecureBit.chat - End-to-End Encrypted Peer-to-Peer Chat",
-    "ogDescription": "A secure messenger that runs entirely in your browser. No accounts, no servers storing your messages. Bring your own STUN/TURN servers - we don't impose anything.",
+    "ogDescription": "Start an encrypted browser chat without an account or phone number. SB3 protects messages and files, and SFrame protects voice and video calls.",
     "ogImageAlt": "SecureBit.chat - end-to-end encrypted, peer-to-peer chat",
     "twitterTitle": "SecureBit.chat - End-to-End Encrypted Peer-to-Peer Chat",
-    "twitterDescription": "A secure messenger that runs entirely in your browser. No accounts, no servers storing your messages.",
+    "twitterDescription": "Start an encrypted browser chat without an account or phone number. SB3 protects messages and files, and SFrame protects voice and video calls.",
     "twitterImageAlt": "SecureBit.chat - end-to-end encrypted, peer-to-peer chat"
   },
   "schema": {
-    "siteDescription": "End-to-end encrypted, peer-to-peer chat that runs entirely in your browser.",
+    "siteDescription": "Start an encrypted browser chat without an account or phone number. SB3 protects messages and files, and SFrame protects voice and video calls.",
     "appDescription": "Chat without an account. SB3 protects messages and files. SFrame protects voice and video calls, including group calls.",
     "operatingSystem": "Any (modern web browser)",
     "browserRequirements": "Requires WebRTC and the Web Crypto API",

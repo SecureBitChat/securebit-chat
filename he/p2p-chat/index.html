@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="צ׳אט P2P באמצעות WebRTC | SecureBit.chat">
     <meta name="twitter:description" content="שני הדפדפנים יכולים להעביר הודעות ישירות. אם הרשת חוסמת חיבור ישיר, שרת TURN יכול להעביר את התעבורה המוצפנת.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"צ׳אט P2P באמצעות WebRTC","description":"שני הדפדפנים יכולים להעביר הודעות ישירות. אם הרשת חוסמת חיבור ישיר, שרת TURN יכול להעביר את התעבורה המוצפנת.","inLanguage":"he","mainEntityOfPage":"https://securebit.chat/he/p2p-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"צ׳אט P2P באמצעות WebRTC","description":"שני הדפדפנים יכולים להעביר הודעות ישירות. אם הרשת חוסמת חיבור ישיר, שרת TURN יכול להעביר את התעבורה המוצפנת.","inLanguage":"he","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/he/p2p-chat/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -272,7 +272,7 @@ main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: 
         <ol class="guide-body">
             <li class="card">
                 <div class="bar" aria-hidden="true"><i class="stop"></i><i class="pending"></i><i class="pending"></i></div>
-                <span class="num">01</span><h3>ההזמנה נדחתה</h3><p>בדקו שהקוד הועתק במלואו ושעברו פחות מ-30 דקות.</p>
+                <span class="num">01</span><h3>ההזמנה נדחתה</h3><p>בדקו שהקוד הועתק במלואו ושעברו פחות מ-10 דקות.</p>
             </li>
             <li class="card">
                 <div class="bar" aria-hidden="true"><i class="done"></i><i class="stop"></i><i class="pending"></i></div>
@@ -296,7 +296,7 @@ main .eyebrow { font: 700 12px/1.65 Inter,system-ui,sans-serif; letter-spacing: 
     </section>
     <section class="wrap faq" id="faq">
         <h2>שאלות נפוצות</h2><div>
-        <details><summary>מה ההבדל בין STUN ל־TURN?</summary><p>STUN מסייע לזהות כתובת ציבורית. TURN מעביר חבילות מוצפנות.</p></details><details><summary>אפשר לקבל הודעות ללא חיבור?</summary><p>שני הדפדפנים צריכים להיות מחוברים. אין תיבת דואר מרכזית.</p></details><details><summary>למה החיבור נכשל רק במצב ממסר בלבד?</summary><p>המצב הזה שולל חיבור ישיר. בדקו ששרת TURN זמין ושפרטי הגישה עדיין בתוקף.</p></details>
+        <details><summary>מה ההבדל בין STUN ל־TURN?</summary><p>STUN מסייע לזהות כתובת ציבורית. TURN מעביר חבילות מוצפנות. SB3 מגן על ההודעות בשני המסלולים. שרת TURN אינו זקוק למפתחות השיחה.</p></details><details><summary>אפשר לקבל הודעות ללא חיבור?</summary><p>שני הדפדפנים צריכים להיות מחוברים. אין תיבת דואר מרכזית.</p></details><details><summary>למה החיבור נכשל רק במצב ממסר בלבד?</summary><p>המצב הזה שולל חיבור ישיר. בדקו ששרת TURN זמין ושפרטי הגישה עדיין בתוקף.</p></details>
         </div></section>
     </main>
     <footer class="sbf" id="guides"><div class="sbf-wrap">

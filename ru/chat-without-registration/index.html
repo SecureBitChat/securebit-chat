@@ -35,15 +35,15 @@
     <meta name="twitter:title" content="Чат без регистрации | SecureBit.chat">
     <meta name="twitter:description" content="Как открыть чат без аккаунта, если оба создали приглашение. Разбираем на двух экранах, кто отправляет ответ и где его вставить.">
     <meta name="twitter:image" content="https://securebit.chat/assets/social-card.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Чат без регистрации","description":"Как открыть чат без аккаунта, если оба создали приглашение. Разбираем на двух экранах, кто отправляет ответ и где его вставить.","inLanguage":"ru","mainEntityOfPage":"https://securebit.chat/ru/chat-without-registration/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
-    <link rel="preload" href="/src/styles/theme.css?v=1798507170193" as="style">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Чат без регистрации","description":"Как открыть чат без аккаунта, если оба создали приглашение. Разбираем на двух экранах, кто отправляет ответ и где его вставить.","inLanguage":"ru","mentions":{"@type":"Thing","name":"SecureBit SB3","url":"https://securebit.chat/docs/cryptography/"},"mainEntityOfPage":"https://securebit.chat/ru/chat-without-registration/","image":"https://securebit.chat/assets/social-card.png","isPartOf":{"@id":"https://securebit.chat/#website"},"publisher":{"@type":"Organization","@id":"https://securebit.chat/#organization","name":"SecureBit.chat"}}</script>
+    <link rel="preload" href="/src/styles/theme.css?v=1798507647133" as="style">
     <link rel="preload" href="/assets/fonts/inter/files/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
-    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
-    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507170193">
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script src="/src/scripts/theme-boot.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507647133">
+    <script defer src="/src/scripts/public-header.js?v=1798507647133"></script>
+    <link rel="stylesheet" href="/src/styles/public-footer.css?v=1798507647133">
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507647133">
     <style>* { box-sizing: border-box }
 body {
     --rule: 1px solid rgba(var(--sb-ink), .1);
@@ -211,12 +211,12 @@ main .wrap:not(.faq) { width: min(1072px, 100% - 48px) }
                 <div><span class="num"><bdi>01</bdi> · Аня</span>
                     <h3>Создать приглашение</h3><p>Аня нажимает «Создать ключи и приглашение», отправляет приглашение Льву в личном сообщении и оставляет вкладку открытой.</p>
                 </div>
-                <div class="preview" aria-hidden="true"><span class="mock on">Создать ключи и приглашение</span><span class="field"><bdi dir="ltr">SB2: A7k3…9pQ</bdi></span></div>
+                <div class="preview" aria-hidden="true"><span class="mock on">Создать ключи и приглашение</span><span class="field"><bdi dir="ltr">SB3:01:Ag…9pQ</bdi></span></div>
             </li><li>
                 <div><span class="num"><bdi>02</bdi> · Лев</span>
                     <h3>Подключиться по приглашению</h3><p>Лев выбирает «Присоединиться к каналу», вставляет приглашение Ани и нажимает «Соединиться». Если они рядом, можно отсканировать QR-код с её экрана.</p>
                 </div>
-                <div class="preview" aria-hidden="true"><span class="mock">Присоединиться к каналу</span><span class="field"><bdi dir="ltr">SB2: A7k3…9pQ</bdi></span><span class="mock on">Соединиться</span></div>
+                <div class="preview" aria-hidden="true"><span class="mock">Присоединиться к каналу</span><span class="field"><bdi dir="ltr">SB3:01:Ag…9pQ</bdi></span><span class="mock on">Соединиться</span></div>
             </li><li>
                 <div><span class="num"><bdi>03</bdi> · Оба</span>
                     <h3>Передать ответ и сверить код</h3><p>Лев отправляет Ане полученный ответ. Она вставляет его в исходной вкладке. Теперь они сверяют все семь цифр кода безопасности лично или по отдельному звонку. <a href="/ru/encrypted-chat/">Как сверить код безопасности</a></p>
@@ -257,7 +257,7 @@ main .wrap:not(.faq) { width: min(1072px, 100% - 48px) }
     </div>
     <section class="wrap faq" id="faq">
         <h2>Если вы всё ещё ждёте ответа</h2><div>
-        <details><summary>В чём разница между ответом и кодом безопасности?</summary><p>Ответ нужно передать создателю, чтобы соединить устройства. Код безопасности появляется у обоих для сравнения. Его не нужно вставлять в поле ответа.</p></details><details><summary>Моему приглашению уже больше получаса. Оно сработает?</summary><p>Приглашение действует 30 минут. Создайте новое и попросите собеседника сформировать ответ заново. Старый ответ к нему не подойдёт.</p></details><details><summary>Можно всё сделать на одном телефоне со своей стороны?</summary><p>Да. Переключайтесь между вкладкой и приложением, где вы обмениваетесь кодами. Копируйте текст целиком. Сканировать QR-код с собственного экрана не придётся.</p></details>
+        <details><summary>В чём разница между ответом и кодом безопасности?</summary><p>Ответ нужно передать создателю, чтобы соединить устройства. Код безопасности появляется у обоих для сравнения. Его не нужно вставлять в поле ответа.</p></details><details><summary>Прошло больше десяти минут. Приглашение ещё сработает?</summary><p>Приглашение SB3 действует до 10 минут. Оставьте вкладку открытой. Если время вышло, создайте новое приглашение и попросите новый ответ.</p></details><details><summary>Можно всё сделать на одном телефоне со своей стороны?</summary><p>Да. Переключайтесь между вкладкой и приложением, где вы обмениваетесь кодами. Копируйте текст целиком. Сканировать QR-код с собственного экрана не придётся.</p></details>
         </div></section>
     <p class="setup-link"><a href="/docs/faq/" hreflang="en">Вопросы и ответы (EN) <span aria-hidden="true">↗</span></a></p>
     </main>

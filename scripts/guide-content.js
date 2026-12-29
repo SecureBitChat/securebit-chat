@@ -39,7 +39,7 @@ module.exports = {
             ],
             [
                 "What happens to the encryption keys?",
-                "The two browsers set up session keys and derive a fresh key for every message with a Double Ratchet. You do not create a password and you never exchange private keys.",
+                "The two browsers set up session keys and derive a fresh key for every message with a Double Ratchet. You do not create a password and you never exchange private keys. SB3 combines P-384 ECDH with ML-KEM-1024 and requires both ECDSA and ML-DSA-87 signatures.",
                 "cryptography"
             ],
             [
@@ -118,7 +118,7 @@ module.exports = {
             ],
             [
                 "Why did my invitation stop working?",
-                "Invitations expire after 30 minutes. Create a new invitation, keep the original tab open and use the response for that invitation."
+                "An SB3 invitation expires within 10 minutes. Keep the original tab open. If time runs out, create a new invitation and ask for a fresh answer."
             ],
             [
                 "Can I join without a camera?",
@@ -154,7 +154,7 @@ module.exports = {
         "steps": [
             [
                 "The invitation was rejected",
-                "Check whether you copied the whole invitation and whether it is less than 30 minutes old. The browser needs a valid invitation before it can try a route."
+                "Check whether you copied the whole invitation and whether it is less than 10 minutes old. The browser needs a valid invitation before it can try a route."
             ],
             [
                 "The response went through but you are still waiting",
@@ -184,7 +184,7 @@ module.exports = {
             ],
             [
                 "What is the difference between STUN and TURN?",
-                "STUN helps discover how a browser appears on the network. TURN carries traffic between peers when they need a relay. Only the latter forwards the conversation’s encrypted packets."
+                "STUN helps discover how a browser appears on the network. TURN carries traffic between peers when they need a relay. Only the latter forwards the conversation’s encrypted packets. SB3 protects messages on either route. A TURN relay never needs your chat keys."
             ]
         ],
         "faqTitle": "What happens on the network?",
@@ -294,7 +294,7 @@ module.exports = {
             ],
             [
                 "Is a safety code the same as an SMS code?",
-                "No. Both devices calculate a code for the session. Compare it directly with the other person. SecureBit does not send this code to a telephone number."
+                "No. Both devices calculate a code for the session. Compare it directly with the other person. SecureBit does not send this code to a telephone number. The seven digits identify this SB3 session and change when you reconnect."
             ]
         ],
         "faqTitle": "Using a tablet without a SIM",

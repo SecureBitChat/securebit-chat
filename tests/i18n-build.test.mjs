@@ -167,6 +167,10 @@ for (const slug of ['encrypted-file-transfer', 'video-call-without-registration'
     for (const code of site.locales) {
         const prefix = code === site.defaultLocale ? '' : code + '/';
         const home = read(pageFor(code));
+        for (const term of ['SB3', 'ML-KEM-1024', 'ML-DSA-87', 'SFrame']) {
+            assert.ok(home.includes(term), code + ' missing ' + term);
+        }
+        assert.match(home, /<meta name="description" content="[^"]*SB3/, code);
         const footer = home.match(/<footer>([\s\S]*?)<\/footer>/)?.[1];
         assert.ok(footer && !footer.includes('<details'), code + ' landing links must be visible');
         assert.ok(footer.includes(localeFile(code).ui['guides.compare']), code);
@@ -189,6 +193,20 @@ for (const slug of ['encrypted-file-transfer', 'video-call-without-registration'
             assert.doesNotMatch(html, /noindex|src="\/dist\/|BUILD_VERSION|undefined/);
             const schema = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
             assert.equal(schema.mainEntityOfPage, url, file);
+            assert.equal(schema.mentions.name, 'SecureBit SB3', file);
+            const faq = html.match(/<section class="wrap faq"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+            assert.ok(faq?.includes('SB3'), file);
+            assert.doesNotMatch(html, /SB(?:1|2):|SBQ2/, file);
+            if (slug === 'video-call-without-registration' || slug === 'chat-without-registration') {
+                assert.ok(html.includes('SB3:01:'), file);
+            }
+            if (slug === 'video-call-without-registration') assert.ok(faq.includes('SFrame'), file);
+            if (slug === 'chat-without-registration' || slug === 'p2p-chat') {
+                const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1].replace(/<[^>]*>/g, '');
+                const minutes = /(?:10|۱۰|עשר)\s*(?:min|мин|хв|دق|دقیق|דק|मिनट|분|منٹ|分钟)/iu;
+                assert.match(main, minutes, file);
+                assert.doesNotMatch(main, /(?:30|۳۰|٣٠|३०|三十)\s*(?:min|мин|хв|دق|דק|मिनट|분|منٹ|分钟)/iu, file);
+            }
             assert.equal(schema.inLanguage, localeFile(code).htmlLang, file);
             assert.ok(html.includes(`dir="${localeFile(code).dir}"`), file);
             assert.ok(html.includes(`hreflang="x-default" href="${site.baseUrl}/${slug}/"`), file);

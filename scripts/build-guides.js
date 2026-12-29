@@ -69,6 +69,7 @@ function guidePage(site, code, slug, version, copy, alternates) {
     const schema = {
         '@context': 'https://schema.org', '@type': 'Article',
         headline: heading, description: data.description, inLanguage: locale.htmlLang,
+        mentions: { '@type': 'Thing', name: 'SecureBit SB3', url: site.baseUrl + '/docs/cryptography/' },
         mainEntityOfPage: url, image: site.baseUrl + site.socialCard,
         isPartOf: { '@id': site.baseUrl + '/#website' },
         publisher: { '@type': 'Organization', '@id': site.baseUrl + '/#organization', name: site.siteName }

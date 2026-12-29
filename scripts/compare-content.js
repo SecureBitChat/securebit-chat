@@ -30,7 +30,7 @@ const signal = {
         sources: signalSources,
         faqTitle: 'Перед встречей',
         faq: [
-            ['У нас обоих уже есть Signal. Зачем открывать SecureBit?', 'Для постоянного диалога можно остаться в Signal. SecureBit пригодится, если вы хотите провести отдельную встречу в браузере, пригласить человека без аккаунта или обойтись без серверной очереди сообщений.'],
+            ['У нас обоих уже есть Signal. Зачем открывать SecureBit?', 'Для постоянного диалога можно остаться в Signal. SecureBit пригодится, если вы хотите провести отдельную встречу в браузере, пригласить человека без аккаунта или обойтись без серверной очереди сообщений. Для разовой беседы сверьте с гостем семь цифр сеанса SB3 по надёжному каналу.'],
             ['Как подключиться с рабочего компьютера?', 'Если правила организации разрешают, откройте SecureBit в совместимом браузере. Привязывать компьютер к телефону не нужно. Для использования Signal Desktop компьютер связывают с основным устройством Signal.'],
             ['Что нужно сохранить до выхода?', 'Скачайте нужную версию документа и запишите согласованные правки. В следующем сеансе сервер не восстановит переписку. У собеседника останутся файлы, которые он сохранил у себя.']
         ]
@@ -61,7 +61,7 @@ const signal = {
         sources: signalSources,
         faqTitle: 'Before you meet',
         faq: [
-            ['We both use Signal already. Why open SecureBit?', 'For an ongoing conversation, staying in Signal may be easier. SecureBit is useful for a separate browser session, a guest without an account or an exchange without a server delivery queue.'],
+            ['We both use Signal already. Why open SecureBit?', 'For an ongoing conversation, staying in Signal may be easier. SecureBit is useful for a separate browser session, a guest without an account or an exchange without a server delivery queue. For a one-off chat, compare the seven digits of the SB3 session with your guest over a trusted channel.'],
             ['Can I join on my work computer?', 'If your workplace allows it, open SecureBit in a compatible browser. You do not need to link the computer to your phone. Signal Desktop requires linking the computer to your primary Signal device.'],
             ['What should I save before leaving?', 'Download the version you need and record any agreed edits. The next SecureBit session cannot restore the conversation from a server. Your contact keeps any files they saved locally.']
         ]
@@ -111,7 +111,7 @@ module.exports = {
             reference: ['architecture','Как устроен SecureBit (EN)'], sources: telegram,
             faqTitle: 'Кто ещё может прочитать разговор?',
             faq: [
-                ['Увидит ли оператор сервера текст сообщений?', 'Нет. Если для связи нужен ретранслятор TURN, через него проходят зашифрованные пакеты. Оператор может видеть сетевые адреса и время передачи. Ключи для чтения сообщений остаются у участников.'],
+                ['Увидит ли оператор сервера текст сообщений?', 'Нет. Если для связи нужен ретранслятор TURN, через него проходят зашифрованные пакеты. Оператор может видеть сетевые адреса и время передачи. Ключи для чтения сообщений остаются у участников. В группе SecureBit каждая пара участников использует SB3. Подписанное подтверждение означает, что устройство получило сообщение, хотя человек мог его ещё не прочитать.'],
                 ['Можно ли провести встречу без установки приложения?', 'Да. Участники могут открыть веб-версию SecureBit в совместимом браузере и присоединиться без регистрации. Для звонков на Linux используйте браузер.'],
                 ['Останется ли копия у участника?', 'Участник может сохранить файл, скопировать сообщение или сделать снимок экрана. Поэтому перед обсуждением проверьте, кто вошёл в группу.']
             ]
@@ -147,7 +147,7 @@ module.exports = {
             faqTitle: 'Перед первым обменом',
             faq: [
                 ['Можно ли не показывать номер, если мы в разных городах?', 'Да. Отправьте приглашение через личный канал, в котором ваш номер скрыт. Проверьте подпись в письме и данные профиля. Сам SecureBit номер не запрашивает.'],
-                ['Что делать, если документ нужно обсудить с коллегами?', 'В SecureBit можно создать защищённую группу и провести голосовой звонок или видеоконференцию. Если сам документ нужен одному человеку, отправьте его отдельно в личном чате.'],
+                ['Что делать, если документ нужно обсудить с коллегами?', 'В SecureBit можно создать защищённую группу и провести голосовой звонок или видеоконференцию. Если сам документ нужен одному человеку, отправьте его отдельно в личном чате. Участники подключаются через SB3. SFrame защищает групповой звонок, а документ остаётся в личном чате, куда вы его отправили.'],
                 ['Обязательно каждый раз открывать сайт?', 'Нет. У SecureBit есть приложения для Windows, Linux и macOS, а также нативные клиенты Android и iOS. Для разового обмена достаточно браузера.']
             ]
         }
@@ -185,7 +185,7 @@ module.exports = {
             reference: ['architecture','SecureBit architecture'], sources: telegram,
             faqTitle: 'Who else can read the discussion?',
             faq: [
-                ['Can a relay operator read messages?', 'No. A TURN relay forwards encrypted packets when a direct connection is unavailable. Its operator can see network addresses and timing. The participants hold the keys needed to read messages.'],
+                ['Can a relay operator read messages?', 'No. A TURN relay forwards encrypted packets when a direct connection is unavailable. Its operator can see network addresses and timing. The participants hold the keys needed to read messages. Each pair in a SecureBit group uses SB3. A signed receipt confirms that a device accepted the message, even if nobody has read it yet.'],
                 ['Can guests join without installing anything?', 'Yes. Open SecureBit in a compatible browser and join without registering. Use the browser for calls on Linux.'],
                 ['Can someone keep a copy?', 'A participant can save a file, copy text or take a screenshot. Check who is present before sharing sensitive details.']
             ]
@@ -221,7 +221,7 @@ module.exports = {
             faqTitle: 'Before your first exchange',
             faq: [
                 ['Can I keep my number private from someone in another city?', 'Yes. Send the invitation through a private channel that hides your phone number. Check your email signature and profile details. SecureBit itself does not ask for a number.'],
-                ['What if several colleagues need to discuss the document?', 'Start a secure group in SecureBit and talk over a voice call or video conference. If only one person needs the document, send it separately in a private chat.'],
+                ['What if several colleagues need to discuss the document?', 'Start a secure group in SecureBit and talk over a voice call or video conference. If only one person needs the document, send it separately in a private chat. Each participant connects over SB3. SFrame protects the group call, while the document stays in the private chat where you sent it.'],
                 ['Do I have to open the website every time?', 'No. SecureBit has desktop apps for Windows, Linux and macOS and native clients for Android and iOS. A browser is enough for a one-time exchange.']
             ]
         }

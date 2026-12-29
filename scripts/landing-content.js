@@ -68,7 +68,7 @@ module.exports = {
                 ],
                 [
                     "Что делать, если связь оборвалась?",
-                    "Уточните, сохранился ли полный документ. Если нет, восстановите соединение, проверьте код и повторите отправку."
+                    "Уточните, сохранился ли полный документ. Если нет, восстановите соединение, проверьте код и повторите отправку. Новый сеанс SB3 использует новые ключи. Фрагменты файла дополнительно шифруются с помощью AES-256-GCM."
                 ],
                 [
                     "Удалится ли сохранённый файл при закрытии чата?",
@@ -140,7 +140,7 @@ module.exports = {
                 ],
                 [
                     "Могу я сначала написать сообщение?",
-                    "Да. После проверки кода можно обсудить в чате, когда включать видео. Доступ к камере для текста не нужен."
+                    "Да. После проверки кода можно обсудить в чате, когда включать видео. Доступ к камере для текста не нужен. После проверки SB3 технология SFrame отдельно защищает звук и видео. Если хотя бы один поток нельзя защитить, видеозвонок не начнётся."
                 ],
                 [
                     "Что делать, если я отклонил запрос камеры?",
@@ -244,7 +244,7 @@ module.exports = {
                 ],
                 [
                     "What if the connection drops?",
-                    "Ask whether the complete document arrived. If it did not, reconnect, compare the new code and send it again."
+                    "Ask whether the complete document arrived. If it did not, reconnect, compare the new code and send it again. A fresh SB3 session uses new keys. File chunks also have their own layer of AES-256-GCM encryption."
                 ],
                 [
                     "Does closing the tab delete downloaded copies?",
@@ -316,7 +316,7 @@ module.exports = {
                 ],
                 [
                     "Can we text first?",
-                    "Yes. Once you verify the code, agree on a time to switch on video. Text messages do not require camera access."
+                    "Yes. Once you verify the code, agree on a time to switch on video. Text messages do not require camera access. After SB3 verification, SFrame protects audio and video separately. If either track cannot be protected, the video call will not start."
                 ],
                 [
                     "What if I denied camera access?",
