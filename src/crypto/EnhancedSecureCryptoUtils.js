@@ -1,3 +1,4 @@
+import { sb3Report } from '../sb3/report.mjs';
 import createDOMPurify from 'dompurify';
 
 class EnhancedSecureCryptoUtils {
@@ -274,6 +275,9 @@ class EnhancedSecureCryptoUtils {
 
     // Real security level calculation with actual verification
     static async calculateSecurityLevel(securityManager) {
+        if (securityManager?._handshakeMode === 'sb3' || securityManager?._sb3) {
+            return sb3Report(securityManager, EnhancedSecureCryptoUtils);
+        }
         let score = 0;
         const maxScore = 100; // Fixed: Changed from 110 to 100 for cleaner percentage
         const verificationResults = {};

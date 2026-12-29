@@ -100,6 +100,12 @@ if(require.main===module)(async()=>{
             await x.fill('text',body);await x.click('send');
             await y.page.waitForFunction(t=>document.body.textContent.includes(t),{polling:100},body);
         }
+        await b.page.evaluate(()=>document.querySelector('.sb-secpill').click());
+        await b.page.waitForSelector('#sb-security-report');
+        const summary=await b.page.$eval('#sb-security-report',e=>e.textContent);
+        for(const name of ['SB3','ML-KEM-1024','ML-DSA-87','Double Ratchet','11 / 11'])assert.ok(summary.includes(name),name);
+        assert.ok(!summary.includes('SFrame'));
+        console.log('PASS production SB3 report');
         await a.page.evaluate(()=>window.testRoutes.at(-1).close());
         await b.page.waitForFunction(()=>!document.querySelector('#sb3-text'),{polling:100});
         assert.ok(!await b.page.$('#sb3-send'));

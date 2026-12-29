@@ -317,7 +317,10 @@ const EnhancedMinimalHeader = ({
         message += '=' + '='.repeat(40) + '\n';
         
         if (securityData.verificationResults) {
-            const features = {
+            const features = securityData.protocol === 'SB3'
+                ? Object.fromEntries(Object.entries(securityData.verificationResults).map(([key, result]) =>
+                    [(key === 'SFrame' ? key : t(`secTest.${key}`)) + (result.details ? ' · ' + result.details : ''), result.passed]))
+                : {
                 'ECDSA Digital Signatures': securityData.verificationResults.verifyECDSASignatures?.passed || false,
                 'ECDH Key Exchange': securityData.verificationResults.verifyECDHKeyExchange?.passed || false,
                 'AES-GCM Encryption': securityData.verificationResults.verifyEncryption?.passed || false,

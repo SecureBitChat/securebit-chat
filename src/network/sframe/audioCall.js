@@ -435,6 +435,10 @@ export function createAudioCall(m, id, caller, video = false) {
     }
     const api = {
         id, end,
+        hasLiveTransforms(withVideo) {
+            if (closed || !established || video !== withVideo || endpoints.length !== kinds.length) return false;
+            try { intact(); return healthy(media); } catch { return false; }
+        },
         start() {
             const listen = (target, type, fn) => target.addEventListener(type, fn, {signal:events.signal});
             listen(document,'visibilitychange', () => {

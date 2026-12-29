@@ -5,12 +5,12 @@
 // The tag is pinned rather than using /releases/latest/download/: the filenames
 // carry the version, so a `latest` link 404s the moment a newer release exists,
 // whereas a pinned tag keeps serving a working (if older) installer.
-const DESKTOP_VERSION = '1.0.7';
+const DESKTOP_VERSION = '1.0.8';
 const DESKTOP_RELEASE = `https://github.com/SecureBitChat/securebit-desktop/releases/download/v${DESKTOP_VERSION}`;
 
 // The Android APK is served from this site (/downloads/, see deploy/nginx.conf).
 // Keep in step with src/app.jsx and CommunityCTA.jsx.
-const ANDROID_APK_VERSION = '0.8.2';
+const ANDROID_APK_VERSION = '0.8.3';
 
 const DownloadApps = () => {
     const apps = [

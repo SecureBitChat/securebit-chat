@@ -4444,6 +4444,7 @@ this._secureLog('info', '🔒 Enhanced Mutex system fully initialized and valida
      * the header display "Secure undefined%".
      */
     async getRealSecurityLevel() {
+        if (this._handshakeMode === 'sb3' || this._sb3) return this.calculateSecurityLevel();
         try {
             const featureFlags = {
                 // Basic security features

@@ -264,7 +264,11 @@ export async function createPeer(role) {
                 await ratchet.init({sharedSecret:keys.ratchetRoot,sessionSalt:salt,
                     selfPrivateKey:dh.privateKey,remotePublicKey:remoteDH,isInitiator:role===0});
             } finally { keys.ratchetRoot.fill(0); }
+            requireValid(keys.postQuantum === true);
             return Object.freeze({
+                // The report runs in a separate bundle. Expose only a live binding
+                // predicate after both signatures and mutual confirmation passed.
+                isBoundTo: pc => phase === 'ready' && !!pc && pc === transport && pc.connectionState === 'connected',
                 get canEncrypt(){return phase==='ready' && ratchet.canEncrypt},
                 get isInitialised(){return phase==='ready' && ratchet.isInitialised},
                 destroy: close,

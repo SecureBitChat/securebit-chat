@@ -71,7 +71,7 @@ const CommunityCTA = () => {
 
     // Keep ANDROID_APK_VERSION in step with src/app.jsx and DownloadApps.jsx —
     // tests/desktop-download-links.test.mjs fails the build if they disagree.
-    const ANDROID_APK_VERSION = '0.8.2';
+    const ANDROID_APK_VERSION = '0.8.3';
     const ANDROID_APK_URL = `/downloads/SecureBit-${ANDROID_APK_VERSION}.apk`;
     const storeButton = (link, action, name, icon, arrow) => (
         <a className="sb-store-link" {...link}>

@@ -38,3 +38,30 @@ test('only a STUN-only configuration can finish early on a reflexive candidate',
     assert.equal((await simulate([[100,'host']],false,'all',5000,50000,[stun])).time,5000);
     await assert.rejects(simulate(candidates,true,'relay',40000,50000,[stun]),/Relay required/);
 });
+
+test('restart waits for new ICE gathering when complete belongs to the old SDP', async () => {
+    async function restart(mode) {
+        let time = 0;
+        const link = {
+            currentLocalDescription: { sdp: 'old' },
+            async setLocalDescription() {},
+            getConfiguration: () => ({ iceTransportPolicy: 'relay' }),
+            get iceGatheringState() {
+                return mode !== 'empty' && time >= 50 && time < 300 ? 'gathering' : 'complete';
+            },
+            get localDescription() {
+                const kind = mode === 'mixed' ? 'host' : 'relay';
+                const sdp = time >= 200 && mode !== 'empty'
+                    ? 'a=candidate:1 1 udp 1 192.0.2.1 1234 typ ' + kind + '\r\n' : '';
+                return { toJSON: () => ({ sdp, time }) };
+            },
+        };
+        return gatherMedia(link, true, () => {
+            if (time > 1000 || (time && mode === 'lost')) throw Error('session lost');
+        }, () => time, async () => { time += 50; });
+    }
+    assert.equal((await restart('normal')).time, 300);
+    await assert.rejects(restart('empty'), /No media candidates/);
+    await assert.rejects(restart('mixed'), /Relay required/);
+    await assert.rejects(restart('lost'), /session lost/);
+});

@@ -230,3 +230,33 @@ test('consumed offer cache rejects at capacity and frees expired entries',async 
     now+=120001;
     await accept(256);
 });
+
+test('SB3 report follows the confirmed transport and never trusts capability flags alone',async()=>{
+    const {EnhancedSecureCryptoUtils: Crypto}=await import('../../src/crypto/EnhancedSecureCryptoUtils.js');
+    const {a,b,proof}=await exchange();
+    const x=await a.receiveProof(proof[1]), y=await b.receiveProof(proof[0]);
+    await a.confirm(y);
+    const m={_handshakeMode:'sb3',securityFeatures:{hasPostQuantumKeyExchange:true},
+        peerConnection:pcs[0],dataChannel:{readyState:'open'},isVerified:true,
+        localVerificationConfirmed:true,remoteVerificationConfirmed:true,bothVerificationsConfirmed:true};
+    const report=()=>Crypto.calculateSecurityLevel(m);
+    assert.equal((await report()).score,0);
+    const s=await a.finish(await b.confirm(x));
+    Object.assign(m,{_sb3:s,_ratchet:s,keyFingerprint:s.fingerprint,
+        encryptionKey:s.keys.messageKey,macKey:s.keys.macKey,metadataKey:s.keys.metadataKey});
+    const ready=await report();
+    assert.equal(ready.verificationResults.verifySignature.passed,true);
+    assert.equal(ready.verificationResults.verifyPostQuantumKeyExchange.passed,true);
+    assert.equal(ready.verificationResults.verifyPerfectForwardSecrecy.passed,true);
+    assert.equal(JSON.stringify(ready).includes(s.fingerprint),false);
+    m.getCallState=()=>({phase:'active',sframe:true,callId:'test'});
+    assert.equal((await report()).verificationResults.SFrame.passed,false);
+    m.remoteVerificationConfirmed=false;
+    assert.equal((await report()).verificationResults.verifySASVerification.passed,false);
+    m.peerConnection=pcs[1];
+    assert.equal((await report()).score,0);
+    m.peerConnection=pcs[0];
+    const pending=report();
+    a.close();b.close();
+    assert.equal((await pending).score,0);
+});

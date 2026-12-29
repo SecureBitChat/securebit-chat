@@ -13,8 +13,28 @@ let stage='start',browser,browser2;
  await a.create();await b.join(await a.value('descriptor'));await a.fill('answer',await b.value('descriptor'));await a.click('apply');
  if(await a.value('sas')!==await b.value('sas'))throw Error();
  await a.click('confirm');await b.click('confirm');
+ const checkReport=async(n,media)=>{
+    const failures=await n.page.evaluate(async expected=>{
+        const m=window.testManager;
+        const report=await m.getRealSecurityLevel();
+        const checks=report.verificationResults;
+        if(report.protocol!=='SB3'||!checks.verifySignature.details.includes('ML-DSA-87')||
+            !checks.verifyPostQuantumKeyExchange.details.includes('ML-KEM-1024')||
+            Boolean(checks.SFrame)!==Boolean(expected)||
+            (expected&&!checks.SFrame.details.includes(expected)))return ['suite'];
+        return Object.keys(checks).filter(k=>!checks[k].passed);
+    },media);
+    if(failures.length){console.log('Report failures',failures);throw Error();}
+ };
  stage='attached'
  for(const n of [a,b])await n.wait('text');
+ for(const n of [a,b])await checkReport(n);
+ await a.page.evaluate(()=>document.querySelector('.sb-secpill').click());
+ await wait(a,()=>document.querySelector('#sb-security-report')?.textContent.includes('ML-DSA-87'));
+ await a.page.evaluate(()=>document.querySelector('.sv-rerun').click());
+ await wait(a,()=>document.querySelector('#sb-security-report')?.textContent.includes('ML-KEM-1024'));
+ await a.page.evaluate(()=>document.querySelector('.sv-close').click());
+ console.log('SB3 report and rerun ok');
  for(const [x,y] of [[a,b],[b,a]]){
   stage='message'
   const s=crypto.randomUUID()
@@ -35,9 +55,11 @@ let stage='start',browser,browser2;
  await b.page.bringToFront();
  await b.page.evaluate(()=>window.testManager.acceptCall());console.log('accepted')
  for(const n of [a,b])await wait(n,()=>window.testManager.callState.phase==='active'&&window.testManager.callState.sframe)
+ for(const n of [a,b])await checkReport(n,'Audio');
  console.log('audio ok')
  await a.page.evaluate(()=>window.testManager.endCall())
  for(const n of [a,b])await wait(n,()=>!window.testManager.callState.active&&window.testManager.isVerified)
+ await checkReport(a);
  console.log('end ok')
  stage='unsupported SFrame'
  await a.page.evaluate(async()=>{
@@ -72,7 +94,8 @@ let stage='start',browser,browser2;
     await m.setCameraEnabled(true);
     if(!m.callState.sframe||!m.localMediaStream.getVideoTracks()[0].enabled)throw Error();
  });
- console.log("video ok");
+ for(const n of [a,b])await checkReport(n,'Video');
+ console.log('video ok');
  await a.page.evaluate(()=>window.testManager.endCall());
  stage='wrong video key';
  for(const n of [a,b])await wait(n,()=>!window.testManager.callState.active);

@@ -1793,12 +1793,12 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     // /download/v0.3.0/SecureBit.Chat_0.1.0_x64-setup.exe, a file that never
                     // existed, and the download 404s. A pinned tag keeps serving a real
                     // installer instead.
-                    const SB_DESKTOP_VERSION = '1.0.7';
+                    const SB_DESKTOP_VERSION = '1.0.8';
                     const SB_DESKTOP_RELEASE = `https://github.com/SecureBitChat/securebit-desktop/releases/download/v${SB_DESKTOP_VERSION}`;
                     // The Android APK is served from this site (/downloads/, see
                     // deploy/nginx.conf), not from a store. Keep ANDROID_APK_VERSION in
                     // step with CommunityCTA.jsx and DownloadApps.jsx.
-                    const ANDROID_APK_VERSION = '0.8.2';
+                    const ANDROID_APK_VERSION = '0.8.3';
                     const DOWNLOADS = {
                         android: { name: 'Android', format: '.apk · Android 8.0+', icon: 'fab fa-android', url: `/downloads/SecureBit-${ANDROID_APK_VERSION}.apk` },
                         mac: { name: 'macOS', format: '.dmg · Apple Silicon & Intel', icon: 'fab fa-apple', url: `${SB_DESKTOP_RELEASE}/SecureBit.Chat_${SB_DESKTOP_VERSION}_x64.dmg` },
@@ -2122,6 +2122,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     return named === `secTest.${k}` ? pretty(k) : named;
                 };
                 const pretty = (k) => {
+                    if (k === 'SFrame') return k;
                     let s = String(k).replace(/^verify/i, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').trim();
                     s = s.replace(/\b(ecdh|ecdsa|aes|gcm|hmac|pfs|sas|mitm|asn|dtls|hkdf|spki|oid|p384)\b/gi, (m) => m.toUpperCase());
                     return s.charAt(0).toUpperCase() + s.slice(1);
@@ -2131,7 +2132,9 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                 const xIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--sb-red-solid)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
                 const testsHTML = entries.map(([k, r], i) => {
                     const passed = !!(r && r.passed);
-                    const raw = (r && r.details) || (passed ? t('sec.testPassed') : t('sec.testFailed'));
+                    const raw = k === 'SFrame'
+                        ? t(r.details.includes('Video') ? 'call.videoPrefix' : 'call.voicePrefix') + 'DTLS-SRTP'
+                        : (r && r.details) || (passed ? t('sec.testPassed') : t('sec.testFailed'));
                     // The crypto layer reports in English; translate by the sentence itself,
                     // which leaves anything not yet translated readable rather than blank.
                     const looked = t(`secDetail.${raw}`);
@@ -2174,8 +2177,8 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                       <div style="flex:1; min-width:240px;">
                         <div style="font-family:${MONO}; font-size:11px; font-weight:600; color:var(--sb-text-9); text-transform:uppercase; letter-spacing:1.6px; margin-bottom:10px;">${t('report.title')}</div>
                         <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
-                          <h2 style="margin:0; font-size:26px; font-weight:800; letter-spacing:-0.7px; color:var(--sb-text-1);">Security level: ${esc(level)}</h2>
-                          <span style="display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:9px; background:rgba(${accentRGB},0.12); border:1px solid rgba(${accentRGB},0.3); font-family:${MONO}; font-size:11px; font-weight:700; color:${accent}; text-transform:uppercase; letter-spacing:0.6px;"><span style="width:7px; height:7px; border-radius:50%; background:${accentSolid}; animation:svPulse 2s ease-in-out infinite;"></span>${t('report.active')}</span>
+                          <h2 style="margin:0; font-size:26px; font-weight:800; letter-spacing:-0.7px; color:var(--sb-text-1);">${esc(t('sec.security'))} · ${esc(securityData.protocol === 'SB3' ? 'SB3 · ' + t(`secLevel.${level}`) : level)}</h2>
+                          <span style="display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:9px; background:rgba(${accentRGB},0.12); border:1px solid rgba(${accentRGB},0.3); font-family:${MONO}; font-size:11px; font-weight:700; color:${accent}; text-transform:uppercase; letter-spacing:0.6px;"><span style="width:7px; height:7px; border-radius:50%; background:${accentSolid}; animation:svPulse 2s ease-in-out infinite;"></span>${securityData.protocol === 'SB3' && score < 100 ? t('secLevel.ERROR') : t('report.active')}</span>
                         </div>
                         <div style="display:flex; gap:28px; flex-wrap:wrap;">
                           <div><div style="font-family:${MONO}; font-size:10px; font-weight:600; color:var(--sb-text-faint); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">${t('report.testsPassed')}</div><div style="font-size:15px; font-weight:700; color:var(--sb-text-2);"><span style="color:${accent};">${passedCount}</span> / ${totalCount}</div></div>
@@ -2196,7 +2199,17 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                   </div>`;
 
                 const onKey = (e) => { if (e.key === 'Escape') close(); };
-                const close = () => { if (modal.parentNode) modal.remove(); document.removeEventListener('keydown', onKey); };
+                const pc = webrtcManager.peerConnection;
+                const close = () => {
+                    if (modal.parentNode) modal.remove();
+                    document.removeEventListener('keydown', onKey);
+                    pc?.removeEventListener?.('connectionstatechange', close);
+                    unsubscribe?.();
+                };
+                const unsubscribe = webrtcManager.addCallStateListener?.(state => {
+                    if (securityData.protocol === 'SB3' && (state.phase === 'active') !== !!securityData.verificationResults.SFrame) close();
+                });
+                if (securityData.protocol === 'SB3') pc?.addEventListener?.('connectionstatechange', close);
                 modal.querySelector('.sv-close').addEventListener('click', close);
                 modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
                 document.addEventListener('keydown', onKey);
@@ -2219,6 +2232,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
 
                 React.useEffect(() => {
                     let alive = true;
+                    setSec(null);
                     const fetchSec = async () => {
                         try {
                             if (!webrtcManager) return;
@@ -2230,10 +2244,15 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                         } catch (e) { /* ignore */ }
                     };
                     fetchSec();
-                    const onCalc = (e) => { if (alive && e.detail && e.detail.securityData) setSec(e.detail.securityData); };
+                    let activeCall = webrtcManager?.getCallState?.().phase === 'active';
+                    const unsubscribe = webrtcManager?.addCallStateListener?.(state => {
+                        const active = state.phase === 'active';
+                        if (active !== activeCall) { activeCall = active; fetchSec(); }
+                    });
+                    const onCalc = (e) => { if (alive && e.detail?.webrtcManager === webrtcManager && e.detail.securityData) setSec(e.detail.securityData); };
                     document.addEventListener('real-security-calculated', onCalc);
                     const iv = setInterval(fetchSec, 15000);
-                    return () => { alive = false; clearInterval(iv); document.removeEventListener('real-security-calculated', onCalc); };
+                    return () => { alive = false; unsubscribe?.(); clearInterval(iv); document.removeEventListener('real-security-calculated', onCalc); };
                 }, [webrtcManager]);
 
                 // Offline (our device lost connectivity) takes precedence over the P2P state —
@@ -2400,7 +2419,7 @@ import { GroupCallMedia, mediaErrorCode } from './group/groupCallMedia.js';
                     [
                         [t('sec.transport'), 'WebRTC · DTLS'],
                         [t('sec.cipher'), 'AES-256-GCM'],
-                        [t('sec.keyExchange'), 'ECDH P-384'],
+                        [t('sec.keyExchange'), webrtcManager?._handshakeMode === 'sb3' ? (sec?.verificationResults?.verifyPostQuantumKeyExchange?.passed ? 'ECDH P-384 + ML-KEM-1024' : '—') : 'ECDH P-384'],
                         [t('sec.security'), scoreLabel + (sec ? (' · ' + sec.score + '%') : '')]
                     ].map(([k, v], i) => React.createElement('div', { key: 'nf' + i }, [
                         React.createElement('div', { key: 'k', style: { fontSize: '10px', color: 'var(--sb-text-9)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: '4px' } }, k),
