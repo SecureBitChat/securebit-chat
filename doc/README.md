@@ -20,7 +20,7 @@ Read [Encryption](CRYPTOGRAPHY.md) for the limits of this protection or [Voice a
 | Document | What it covers |
 | --- | --- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How a session is established, verified and torn down, and where each guarantee comes from |
-| [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) | Key schedule, the Double Ratchet, SAS verification, memory handling |
+| [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) | SB3 verification, the Double Ratchet, SFrame and signed group receipts |
 | [DESCRIPTOR-SBQ2.md](DESCRIPTOR-SBQ2.md) | Historical invitation format through 6.9.1: wire layout, why it is small, the in-band key exchange, decoder rules |
 | [CONFIGURATION.md](CONFIGURATION.md) | Deployment, ICE and TURN setup, privacy modes, file transfer policy |
 | [CALLS.md](CALLS.md) | Voice and video calls, browser requirements, group participation and recovery |

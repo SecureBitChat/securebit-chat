@@ -29,7 +29,7 @@ The Fly deployment enables managed TURN in the production ICE configuration. Whe
 
 Standard ICE gathers potential relay paths alongside direct ones so the invitation can carry both. This may contact the relay even when the selected route is direct. Standard mode can still connect directly during an issuer outage. Relay-only cannot. A custom list takes precedence. This setting applies to the web client and installed PWA.
 
-The private Node service runs behind nginx. The two HTTPS POST endpoints are /audio-lab/api/enroll and /audio-lab/api/turn-credentials. The shared path also serves the preview. Only short-lived ICE credentials reach the browser. Key possession does not identify a person. Limits apply per process and do not cap bandwidth. See the [operator guide](https://github.com/SecureBitChat/securebit-chat/blob/main/deploy/relay/README.md) for deployment requirements.
+The private Node service runs behind nginx. The two HTTPS POST endpoints are /audio-lab/api/enroll and /audio-lab/api/turn-credentials. The path name is historical. Normal SB3 chats request relay access here. The issuer does not verify a chat partner or receive media keys. Only short-lived ICE credentials reach the browser. Key possession does not identify a person. Limits apply per process and do not cap bandwidth. See the [operator guide](https://github.com/SecureBitChat/securebit-chat/blob/main/deploy/relay/README.md) for deployment requirements.
 
 ## ICE and TURN
 

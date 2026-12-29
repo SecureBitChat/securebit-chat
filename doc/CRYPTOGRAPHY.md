@@ -2,15 +2,19 @@
 
 ## Web 6.10.0 · SB3 suite 01
 
-The browser accepts only the SB3:01: invitation format for new chats. The compact invitation reuses a descriptor codec. The old SBQ2 handshake is never negotiated. See the [wire format and test vector](https://github.com/SecureBitChat/securebit-chat/tree/main/tests/auth-v3).
+The browser accepts only the SB3:01: invitation format for new chats. The compact invitation reuses the SBQ2 codec for connection details. This inner encoding does not select an older protocol. The old SBQ2 handshake is never negotiated. See the [wire format](https://github.com/SecureBitChat/securebit-chat/blob/main/tests/auth-v3/SB3-01.md).
 
 ## Session establishment
 
-Each attempt generates ephemeral ECDH P-384, ML-KEM-1024, ECDSA P-384 and ML-DSA-87 keys. The peers check the WebRTC certificate fingerprints and bind the roles, descriptors and exchanged key material to the handshake transcript. They require both signatures. HKDF-SHA-384 combines the ECDH secret and both KEM contributions.
+Each attempt generates ephemeral ECDH P-384, ML-KEM-1024, ECDSA P-384 and ML-DSA-87 keys. The peers check the WebRTC certificate fingerprints and bind the roles, descriptors and exchanged key material to the handshake transcript. They require both signatures. HKDF-SHA-384 derives the seven-digit code and a separate confirmation key from the ECDH secret, both KEM contributions and the transcript hash. Each side checks an HMAC-SHA-384 tag bound to the other role and this transcript.
 
 ## Verification
 
 Fresh signatures alone cannot identify the person at the other end. Compare all seven digits over a trusted channel before approving. Both people must confirm. Each client checks a keyed confirmation from the other side. Failure closes the attempt. A new connection needs new keys and a new comparison.
+
+## What is post-quantum here?
+
+SB3 uses ML-KEM-1024 for the initial exchange and ML-DSA-87 for the handshake proofs alongside their classical counterparts. Later ratchet steps use P-384, and group members sign with ECDSA P-384. A new message does not trigger a new ML-KEM exchange.
 
 ## Messages and files
 

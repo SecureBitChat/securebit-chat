@@ -18,7 +18,7 @@ You exchange the invitation and answer yourself by QR code or copied text. Compa
 
 ## What encryption does SecureBit.chat use?
 
-Web 6.10.0 requires SB3. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See [Cryptography](CRYPTOGRAPHY.md).
+Web 6.10.0 requires SB3. You do not need to enable a post-quantum setting. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See [Cryptography](CRYPTOGRAPHY.md).
 
 ## What is the safety code, and why do I have to compare it?
 

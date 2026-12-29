@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798505250138"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798505250138">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798505250138">
-    <script defer src="/src/scripts/public-header.js?v=1798505250138"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
+    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -251,7 +251,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
 <section class="chapter"><h2 id="hosted-web-defaults-in-6100">Hosted web defaults in 6.10.0</h2>
         <p>The Fly deployment enables managed TURN in the production ICE configuration. When creating or restarting a connection, the browser obtains a 60-second challenge, signs it with a per-tab P-256 key and requests a five-minute credential. Parallel sessions share the request. A new connection renews it when less than 90 seconds remain. No renewal runs just because the homepage is open.</p>
         <p>Standard ICE gathers potential relay paths alongside direct ones so the invitation can carry both. This may contact the relay even when the selected route is direct. Standard mode can still connect directly during an issuer outage. Relay-only cannot. A custom list takes precedence. This setting applies to the web client and installed PWA.</p>
-        <p>The private Node service runs behind nginx. The two HTTPS POST endpoints are /audio-lab/api/enroll and /audio-lab/api/turn-credentials. The shared path also serves the preview. Only short-lived ICE credentials reach the browser. Key possession does not identify a person. Limits apply per process and do not cap bandwidth. See the <a href="https://github.com/SecureBitChat/securebit-chat/blob/main/deploy/relay/README.md">operator guide</a> for deployment requirements.</p></section>
+        <p>The private Node service runs behind nginx. The two HTTPS POST endpoints are /audio-lab/api/enroll and /audio-lab/api/turn-credentials. The path name is historical. Normal SB3 chats request relay access here. The issuer does not verify a chat partner or receive media keys. Only short-lived ICE credentials reach the browser. Key possession does not identify a person. Limits apply per process and do not cap bandwidth. See the <a href="https://github.com/SecureBitChat/securebit-chat/blob/main/deploy/relay/README.md">operator guide</a> for deployment requirements.</p></section>
 <section class="chapter"><h2 id="ice-and-turn">ICE and TURN</h2>
         <p>WebRTC needs to discover network paths between the two browsers. STUN is enough
         to learn a public address; TURN is needed when a direct path cannot be

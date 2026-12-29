@@ -67,7 +67,7 @@
       "name": "What encryption does SecureBit.chat use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "<p>Web 6.10.0 requires SB3. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See <a href=\"/docs/cryptography/\">Cryptography</a>.</p>"
+        "text": "<p>Web 6.10.0 requires SB3. You do not need to enable a post-quantum setting. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See <a href=\"/docs/cryptography/\">Cryptography</a>.</p>"
       }
     },
     {
@@ -169,10 +169,10 @@
   ]
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798505250138"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798505250138">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798505250138">
-    <script defer src="/src/scripts/public-header.js?v=1798505250138"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
+    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -312,8 +312,8 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
     .chapter { padding:16px }
 }
     </style>
-    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798505250138">
-    <script defer src="/src/scripts/faq-anchor.js?v=1798505250138"></script>
+    <link rel="stylesheet" href="/src/styles/public-faq.css?v=1798507170193">
+    <script defer src="/src/scripts/faq-anchor.js?v=1798507170193"></script>
 </head>
 <body>
     <header class="sb-public">
@@ -367,7 +367,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         <p>Sometimes. When a direct connection fails, Cloudflare TURN can forward encrypted packets. It can observe addresses, timing and traffic volume. The browsers keep the keys. In relay-only mode every connection must use a relay.</p>
         <p>You exchange the invitation and answer yourself by QR code or copied text. Compare the safety code over a trusted channel before confirming. See <a href="/docs/architecture/">ARCHITECTURE.md</a>.</p>
         </details><details id="what-encryption-does-securebitchat-use"><summary><h2>What encryption does SecureBit.chat use?</h2></summary>
-        <p>Web 6.10.0 requires SB3. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See <a href="/docs/cryptography/">Cryptography</a>.</p>
+        <p>Web 6.10.0 requires SB3. You do not need to enable a post-quantum setting. Both peers use ECDH P-384 with ML-KEM-1024 and sign with ECDSA and ML-DSA-87. The Double Ratchet protects messages. Older clients cannot join. Use the current web version on both devices. See <a href="/docs/cryptography/">Cryptography</a>.</p>
         </details><details id="what-is-the-safety-code-and-why-do-i-have-to-compare-it"><summary><h2>What is the safety code, and why do I have to compare it?</h2></summary>
         <p>The seven digits represent the current key exchange. Compare them in person or over a trusted independent channel. Both people enter and confirm the matching code. If the numbers differ, reject the attempt. Never accept a replacement code sent by someone whose identity you have not checked.</p>
         </details><details id="why-does-an-old-invitation-fail"><summary><h2>Why does an old invitation fail?</h2></summary>

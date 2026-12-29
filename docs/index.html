@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798505250138"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798505250138">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798505250138">
-    <script defer src="/src/scripts/public-header.js?v=1798505250138"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
+    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -192,7 +192,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
   <main>
     <span class="eyebrow">Documentation</span>
     <h1>How SecureBit keeps your chats private</h1>
-    <p class="lead">Technical documentation for SecureBit.chat. Looking for an overview or a quick start? Begin with the project <a href="https://github.com/SecureBitChat/securebit-chat#readme">README</a>.</p>
+    <p class="lead">New chats use SB3. Learn how to verify a contact and protect messages, files and calls. Looking for an overview or a quick start? Begin with the project <a href="https://github.com/SecureBitChat/securebit-chat#readme">README</a>.</p>
 
     <div class="start">
       <a class="sc" href="/docs/architecture/">
@@ -203,7 +203,7 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
       <a class="sc" href="/docs/cryptography/">
         <div class="n">2</div>
         <h2>How it is protected</h2>
-        <p>Key schedule, Double Ratchet, SAS.</p>
+        <p>SB3, Double Ratchet and SFrame.</p>
       </a>
       <a class="sc" href="/docs/configuration/">
         <div class="n">3</div>
@@ -220,12 +220,12 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
       </a>
       <a class="row" href="/docs/cryptography/">
         <h3>Cryptography <code class="mono">CRYPTOGRAPHY.md</code></h3>
-        <p>Key schedule, the Double Ratchet, SAS verification and memory handling.</p>
+        <p>How SB3 verifies both peers, how message keys change and how SFrame protects calls.</p>
         <div class="tags"><span>Key schedule</span><span>Double Ratchet</span><span>SAS</span></div><span class="arr" aria-hidden="true">→</span>
       </a>
       <a class="row" href="/docs/descriptor-sbq2/">
-        <h3>SBQ2 descriptor <code class="mono">DESCRIPTOR-SBQ2.md</code></h3>
-        <p>The invitation format: wire layout, why it is small, the in-band key exchange and decoder rules.</p>
+        <h3>SBQ2 descriptor (legacy) <code class="mono">DESCRIPTOR-SBQ2.md</code></h3>
+        <p>Historical reference through web 6.9.1. Current chats require a fresh SB3 invitation.</p>
         <div class="tags"><span>Wire layout</span><span>Key exchange</span><span>Decoder</span></div><span class="arr" aria-hidden="true">→</span>
       </a>
     </div></section>

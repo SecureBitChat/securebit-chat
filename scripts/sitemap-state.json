@@ -52,28 +52,28 @@
     "date": "2026-12-27"
   },
   "/docs/": {
-    "digest": "eebee1d2cfdfa877d30f6cfa84cf1279b0595888322e97fc95f5c17ae0b46001",
-    "date": "2026-12-27"
+    "digest": "50d65f626e176b72eda55ec943ac95f3e73855890a1a28df352d642667a9d861",
+    "date": "2026-12-29"
   },
   "/docs/faq/": {
-    "digest": "2c3b61262ebdc25a63d7b1c8d8d9cba588847dd9671b7da797da36a40a017ebd",
-    "date": "2026-12-27"
+    "digest": "af2ba97eef42408a77967de90b2960efdbfda6cb2df357985b1e88050f21ce43",
+    "date": "2026-12-29"
   },
   "/docs/architecture/": {
     "digest": "460aa4fa2a3317b2c8b64afffcd3c97cc37348c561f1d9d307914b8c2cd6482e",
     "date": "2026-12-27"
   },
   "/docs/cryptography/": {
-    "digest": "29e1be98f9d3b3a80ef81378080365136d1dd50a05708d918d8cca89f2398752",
-    "date": "2026-12-27"
+    "digest": "18ac4f153d0cf8bfeae32517aee26e2cae159e7dbaab758d18c8b77c540dfbaa",
+    "date": "2026-12-29"
   },
   "/docs/descriptor-sbq2/": {
     "digest": "bcbf7990e22fba40078eb67dc2fe25f1eb3e67735fcece54680cd1e01b6c5017",
     "date": "2026-12-27"
   },
   "/docs/configuration/": {
-    "digest": "9257b60b1b8f434c589b2d22cde9dedfd7cc18a1e9ec31259302ef6f7a63475e",
-    "date": "2026-12-27"
+    "digest": "6bbad214019054ff64076bb0fcfdf81c7eebd091adbbca8d9a7ccbc089d4187c",
+    "date": "2026-12-29"
   },
   "/docs/calls/": {
     "digest": "192a51ee8d2fa6f02fcd27ce98d9ce38a82aff6bdcddc1f9755732fe41d4538e",
@@ -84,8 +84,8 @@
     "date": "2026-12-27"
   },
   "/docs/contributing/": {
-    "digest": "19975ee1111c1f8b9dae3b74dd2beb4bb783da43759ba03a106ff4c2d613ce3e",
-    "date": "2026-12-15"
+    "digest": "57f9c54a3edc9fe42325751072095c1914318be23d7e41b4e502a1d922a5d886",
+    "date": "2026-12-29"
   },
   "/docs/use-policy/": {
     "digest": "da40e3086b2bf4c53d6a4f5f2e7470d93fb16e839485c8a0d11b59cf1df3864c",

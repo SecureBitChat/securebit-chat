@@ -41,10 +41,10 @@
   }
 }
     </script>
-    <script src="/src/scripts/theme-boot.js?v=1798505250138"></script>
-    <link rel="stylesheet" href="/src/styles/theme.css?v=1798505250138">
-    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798505250138">
-    <script defer src="/src/scripts/public-header.js?v=1798505250138"></script>
+    <script src="/src/scripts/theme-boot.js?v=1798507170193"></script>
+    <link rel="stylesheet" href="/src/styles/theme.css?v=1798507170193">
+    <link rel="stylesheet" href="/src/styles/public-header.css?v=1798507170193">
+    <script defer src="/src/scripts/public-header.js?v=1798507170193"></script>
     <style>*{box-sizing:border-box}
 body{margin:0;background:var(--sb-bg);color:var(--sb-text-1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 :where(.layout) a{color:inherit;text-decoration:none}
@@ -231,11 +231,13 @@ footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:v
         <h1>Cryptography</h1>
 
 <section class="chapter"><h2 id="web-6100-sb3-suite-01">Web 6.10.0 · SB3 suite 01</h2>
-        <p>The browser accepts only the SB3:01: invitation format for new chats. The compact invitation reuses a descriptor codec. The old SBQ2 handshake is never negotiated. See the <a href="https://github.com/SecureBitChat/securebit-chat/tree/main/tests/auth-v3">wire format and test vector</a>.</p></section>
+        <p>The browser accepts only the SB3:01: invitation format for new chats. The compact invitation reuses the SBQ2 codec for connection details. This inner encoding does not select an older protocol. The old SBQ2 handshake is never negotiated. See the <a href="https://github.com/SecureBitChat/securebit-chat/blob/main/tests/auth-v3/SB3-01.md">wire format</a>.</p></section>
 <section class="chapter"><h2 id="session-establishment">Session establishment</h2>
-        <p>Each attempt generates ephemeral ECDH P-384, ML-KEM-1024, ECDSA P-384 and ML-DSA-87 keys. The peers check the WebRTC certificate fingerprints and bind the roles, descriptors and exchanged key material to the handshake transcript. They require both signatures. HKDF-SHA-384 combines the ECDH secret and both KEM contributions.</p></section>
+        <p>Each attempt generates ephemeral ECDH P-384, ML-KEM-1024, ECDSA P-384 and ML-DSA-87 keys. The peers check the WebRTC certificate fingerprints and bind the roles, descriptors and exchanged key material to the handshake transcript. They require both signatures. HKDF-SHA-384 derives the seven-digit code and a separate confirmation key from the ECDH secret, both KEM contributions and the transcript hash. Each side checks an HMAC-SHA-384 tag bound to the other role and this transcript.</p></section>
 <section class="chapter"><h2 id="verification">Verification</h2>
         <p>Fresh signatures alone cannot identify the person at the other end. Compare all seven digits over a trusted channel before approving. Both people must confirm. Each client checks a keyed confirmation from the other side. Failure closes the attempt. A new connection needs new keys and a new comparison.</p></section>
+<section class="chapter"><h2 id="what-is-post-quantum-here">What is post-quantum here?</h2>
+        <p>SB3 uses ML-KEM-1024 for the initial exchange and ML-DSA-87 for the handshake proofs alongside their classical counterparts. Later ratchet steps use P-384, and group members sign with ECDSA P-384. A new message does not trigger a new ML-KEM exchange.</p></section>
 <section class="chapter"><h2 id="messages-and-files">Messages and files</h2>
         <p>The hybrid session seeds the Double Ratchet. The initiator sends the first encrypted synchronization record. The messenger then routes authenticated text, file records and call control through the same ordered channel. The ratchet uses AES-256-GCM and classical DH updates. File transfer also uses per-file encryption and integrity checks. There is no static-key fallback in the SB3 chat.</p></section>
 <section class="chapter"><h2 id="files-and-voice-notes">Files and voice notes</h2>

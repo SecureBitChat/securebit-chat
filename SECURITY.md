@@ -9,30 +9,16 @@ Report privately, before public disclosure.
   proof-of-concept material
 - Please allow time for a fix to reach users before publishing details
 
-There is no server to patch centrally. Every user has to load a new build, so
-early publication exposes exactly the people who have not updated yet. That is
-the only reason for the delay, and it is not indefinite: if you do not get a
-response within a reasonable time, say so and set your own timeline.
+Client fixes take effect when people load the updated build. An installed
+PWA may still be running cached code. Close old tabs and reopen the app
+before checking a fix. Report deployment-specific issues to the operator.
 
-Reports about a specific deployment (someone else's hosted instance, a TURN
-server) should go to whoever operates it.
+## Web protocol compatibility
 
-## Supported versions
-
-| Release | Status |
-| --- | --- |
-| 5.7.x | Supported |
-| 5.6.x | Superseded, update recommended |
-| 5.5.x and earlier | Unsupported |
-
-Because the application is served fresh from the network on each load, most users
-are on the current release automatically. Installed progressive web app instances
-update on the next launch after a new build is deployed.
-
-Forward secrecy applies only when both peers are on 5.7.0 or later. The feature
-is negotiated, and a session with an older peer falls back to the previous scheme.
-The security panel in the application shows which is in force for the current
-connection.
+Web 6.10.0 requires SB3 suite 01. Legacy SB2 invitations and answers are
+rejected. Update both clients and create a fresh invitation if versions
+differ. A network failure or a missing capability must never trigger a
+downgrade to a previous handshake, static message keys or an unprotected call.
 
 ## What the software guarantees
 
@@ -51,8 +37,8 @@ impersonate.
 - Behaviour of the person you are talking to. View-once and disappearing messages
   are cooperative, not enforced against a determined recipient.
 - Network privacy by default. A direct connection reveals your IP address to the
-  peer. Relay-only mode with your own TURN server prevents that, at the cost of
-  the relay operator seeing both addresses and traffic timing.
+  peer. Relay-only mode restricts ICE to relay candidates. The relay can
+  observe network addresses and traffic timing.
 - The fact that you are using the software. That is visible to anyone watching
   your network.
 
@@ -60,19 +46,19 @@ impersonate.
 
 ## Current behaviour
 
-**Verification.** The safety code is derived deterministically from shared
-session material and both DTLS fingerprints, and is compared manually out of
-band. A session becomes verified only after both peers confirm. Three incorrect
-entries end it. Until verification completes, the session refuses control
-messages from the peer: reconnection signalling, call setup, message deletion and
-delivery receipts.
+**Verification.** Each attempt uses fresh ECDH P-384 and ML-KEM-1024
+key material. Both ECDSA P-384 and ML-DSA-87 proofs are required. Compare
+all seven digits independently before confirming. A peer must verify the
+other side's confirmation tag before opening the chat.
 
-**Message protection.** Chat content is encrypted with a per-message key from the
-Double Ratchet when both peers support it, and with per-session keys otherwise.
-Ratchet message keys are destroyed after a single use, and each change of
-direction re-keys the session root. Content reaches the interface through one
-authenticated path; unauthenticated frames are dropped rather than displayed.
-Decrypted text is sanitized before rendering.
+**Messages and groups.** The Double Ratchet protects private records with
+AES-256-GCM. Each group link uses SB3. Compare the group code separately.
+Group signatures and ratchet DH updates remain classical. A signed receipt
+indicates client acceptance, without proving a person read the message.
+
+**Calls.** Every private and group media link requires SFrame over
+DTLS-SRTP. Audio and video use separate keys. If a requested track cannot
+be protected, the call must fail. TURN only changes the route.
 
 **File transfer.** Metadata is validated before the user is prompted, every
 transfer requires explicit consent, and no receive buffer is allocated before
